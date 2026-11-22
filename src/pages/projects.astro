@@ -5,10 +5,10 @@ import { ProjectsData } from "@modules/Projects/data/ProjectsData";
 ---
 
 <Layout
-    title="Projects"
-    description="Una colección de proyectos en los que he trabajado, que van desde contribuciones de código abierto hasta proyectos personales y trabajos de clientes."
+    title="Proyectos & Casos de Éxito"
+    description="Explora nuestra cartera de plataformas web empresariales, aplicaciones SaaS, arquitecturas frontend y desarrollo full stack."
 >
     <main class="page-content">
-        <ProjectsModule data={ProjectsData} client:load />
+        <ProjectsModule data={ProjectsData} client:only="react" />
     </main>
 </Layout>

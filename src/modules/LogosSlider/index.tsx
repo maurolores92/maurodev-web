@@ -44,7 +44,7 @@ export const LogosSlider: FC = () => {
         <S.LogosSliderStyled>
             <Container>
                 <FadeIn>
-                    <h2>Tecnologias y Herramientas</h2>
+                    <h2>Tecnologías y Herramientas</h2>
                 </FadeIn>
             </Container>
             <SwiperSlider

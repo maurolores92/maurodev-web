@@ -34,8 +34,8 @@ export const NavigationListWrapper = styled.nav<{
 
         width: clamp(300px, 80%, 300px);
 
-        ${({ $isOpen }) =>
-            $isOpen &&
+        ${(props: any) =>
+            props.$isOpen &&
             css`
                 right: 0;
                 transform: translateX(0);

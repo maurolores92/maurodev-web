@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
 import { Theme } from "@styles/colors";
-import type { TextBoxProps } from ".";
+import type { TextBoxProps } from "./index";
 import { css } from "@emotion/react";
 import { MediaQuery } from "@styles/mediaQuery";
 
@@ -14,7 +14,7 @@ export const TextBotStyed = styled.div<{
     display: block;
     height: 100%;
 
-    ${(props) =>
+    ${(props: any) =>
         props.$variant === "background-text" && TextBoxBackgroundTextVariant}
 `;
 

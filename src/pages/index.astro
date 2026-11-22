@@ -1,6 +1,7 @@
 ---
 import { Hero } from "@modules/Hero";
 import Layout from "../layouts/Layout.astro";
+import { Services } from "@modules/Services";
 import { About } from "@modules/About";
 import { Projects } from "@modules/Projects";
 import { LogosSlider } from "@modules/LogosSlider";
@@ -11,18 +12,18 @@ import Chatbot from "@modules/ChatBot/ChatBox";
 ---
 
 <Layout
-    title="Desarrollador Web Full Stack | MauroDev"
-    description="Portfolio de MauroDev, experto en desarrollo web con React, Node.js y TypeScript. Soluciones modernas para tu empresa."
+    title="Ingeniería de Software, Automatizaciones & Soluciones con IA"
+    description="Desarrollo de aplicaciones web escalables, flujos de automatización e integraciones con IA y WhatsApp para empresas de alto rendimiento."
 >
     <main class="page-content">
-        <Hero client:load />
-        <LogosSlider client:visible />
-        <About client:visible />
-        <Projects data={HomepageData} client:visible />
-        <Contact client:visible />
-        <div style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
-            <Chatbot client:load />
+        <Hero client:only="react" />
+        <LogosSlider client:only="react" />
+        <Services client:only="react" />
+        <About client:only="react" />
+        <Projects data={HomepageData} client:only="react" />
+        <Contact client:only="react" />
+        <div style="position: fixed; bottom: 24px; right: 24px; z-index: 1000;">
+            <Chatbot client:only="react" />
         </div>
     </main>
-    
 </Layout>

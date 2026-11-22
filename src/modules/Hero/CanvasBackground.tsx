@@ -2,7 +2,7 @@ import { type FC, useEffect, useRef, useState } from "react";
 import * as S from "./styled";
 
 interface CanvasBackgroundProps {
-    parentRef: React.RefObject<HTMLElement | null>;
+    parentRef?: React.RefObject<HTMLElement | null>;
 }
 
 class Particle {
@@ -22,10 +22,14 @@ class Particle {
         this.originX = this.x;
         this.originY = this.y;
 
+        // Velocidades ágiles y orgánicas para mayor dinamismo
         this.vx = (Math.random() - 0.5) * 0.65;
         this.vy = (Math.random() - 0.5) * 0.65;
+
+        // Radios variados para una red sumamente fina y discreta
         this.radius = Math.random() * 1.2 + 0.6;
-        
+
+        // Opacidad base balanceada
         this.baseAlpha = Math.random() * 0.4 + 0.4;
         this.alpha = this.baseAlpha;
     }
@@ -37,11 +41,15 @@ class Particle {
         width: number,
         height: number
     ) {
+        // Movimiento base constante
         this.x += this.vx;
         this.y += this.vy;
+
+        // Mantener actualizado el origen ideal de movimiento
         this.originX += this.vx;
         this.originY += this.vy;
 
+        // Comportamiento de rebote suave en bordes
         if (this.x < 0 || this.x > width) {
             this.vx *= -1;
             this.originX = this.x;
@@ -51,33 +59,45 @@ class Particle {
             this.originY = this.y;
         }
 
+        // Interacción física con el cursor (Repulsión con retorno elástico suave)
         if (isHovering) {
             const dx = mouseX - this.x;
             const dy = mouseY - this.y;
             const distance = Math.sqrt(dx * dx + dy * dy);
-            const forceRadius = 120;
+            const forceRadius = 120; // Distancia de influencia
 
             if (distance < forceRadius) {
+                // Fuerza inversamente proporcional a la distancia
                 const force = (forceRadius - distance) / forceRadius;
                 const angle = Math.atan2(dy, dx);
+
+                // Vector de repulsión
                 const pushX = Math.cos(angle) * force * 3.5;
                 const pushY = Math.sin(angle) * force * 3.5;
 
+                // Desplazamiento dinámico
                 this.x -= pushX;
                 this.y -= pushY;
+
+                // La partícula brilla más con la proximidad del cursor
                 this.alpha = Math.min(0.95, this.baseAlpha + force * 0.45);
             } else {
+                // Retorno elástico amortiguado a la trayectoria original
                 const dxOrigin = this.originX - this.x;
                 const dyOrigin = this.originY - this.y;
                 this.x += dxOrigin * 0.05;
                 this.y += dyOrigin * 0.05;
+
+                // Desvanecimiento suave al brillo original
                 this.alpha += (this.baseAlpha - this.alpha) * 0.05;
             }
         } else {
+            // Retorno a la trayectoria original en ausencia del cursor
             const dxOrigin = this.originX - this.x;
             const dyOrigin = this.originY - this.y;
             this.x += dxOrigin * 0.05;
             this.y += dyOrigin * 0.05;
+
             this.alpha += (this.baseAlpha - this.alpha) * 0.05;
         }
     }
@@ -89,6 +109,7 @@ class Particle {
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
         ctx.fillStyle = color;
 
+        // Efecto Glow (Resplandor sutil de nodo)
         ctx.shadowBlur = 14;
         ctx.shadowColor = color;
         ctx.fill();
@@ -98,21 +119,23 @@ class Particle {
 
 export const CanvasBackground: FC<CanvasBackgroundProps> = ({ parentRef }) => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
-    const [themeColor, setThemeColor] = useState<string>("#778DA9");
+    const [themeColor, setThemeColor] = useState<string>("#FFFFFF");
     const mouseRef = useRef({ x: 0, y: 0, isHovering: false });
 
+    // Función para obtener el color dinámico del tema
     const updateThemeColors = () => {
         if (typeof window === "undefined") return;
 
-        const currentTheme = document.documentElement.getAttribute("data-theme");
+        const currentTheme =
+            document.body?.getAttribute("data-theme") ||
+            document.documentElement?.getAttribute("data-theme") ||
+            "dark";
         const isDark = currentTheme === "dark" || !currentTheme;
 
         if (isDark) {
-            setThemeColor("#FFFFFF");
+            setThemeColor("#FFFFFF"); // Blanco brillante de alta visibilidad en modo oscuro
         } else {
-            const computedStyles = getComputedStyle(document.documentElement);
-            const secondaryColor = computedStyles.getPropertyValue("--secondary").trim();
-            setThemeColor(secondaryColor || "#1B263B");
+            setThemeColor("#1B263B"); // Contraste oscuro premium en modo claro
         }
     };
 
@@ -120,14 +143,16 @@ export const CanvasBackground: FC<CanvasBackgroundProps> = ({ parentRef }) => {
         updateThemeColors();
 
         // Monitor theme modifications in real-time
-        const observer = new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
-                if (mutation.attributeName === "data-theme") {
-                    updateThemeColors();
-                }
-            });
+        const observer = new MutationObserver(() => {
+            updateThemeColors();
         });
 
+        if (document.body) {
+            observer.observe(document.body, {
+                attributes: true,
+                attributeFilter: ["data-theme"],
+            });
+        }
         observer.observe(document.documentElement, {
             attributes: true,
             attributeFilter: ["data-theme"],
@@ -140,8 +165,15 @@ export const CanvasBackground: FC<CanvasBackgroundProps> = ({ parentRef }) => {
 
     useEffect(() => {
         const canvas = canvasRef.current;
-        const parent = parentRef.current;
-        if (!canvas || !parent) return;
+        if (!canvas) return;
+
+        // Robust resolution: parentRef, closest section, or parentElement
+        const parent =
+            parentRef?.current ||
+            (canvas.closest("section") as HTMLElement) ||
+            canvas.parentElement;
+
+        if (!parent) return;
 
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
@@ -149,19 +181,26 @@ export const CanvasBackground: FC<CanvasBackgroundProps> = ({ parentRef }) => {
         let animationFrameId: number;
         let particles: Particle[] = [];
 
+        // Función para calcular densidad de partículas según tamaño de pantalla
         const getParticlesCount = (width: number) => {
             if (width < 768) return 80;
             if (width < 1200) return 150;
             return 220;
         };
 
+        // Redimensionamiento y regeneración de partículas
         const resizeCanvas = () => {
             const rect = parent.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+
             canvas.width = rect.width;
             canvas.height = rect.height;
 
             const count = getParticlesCount(rect.width);
-            particles = Array.from({ length: count }, () => new Particle(rect.width, rect.height));
+            particles = Array.from(
+                { length: count },
+                () => new Particle(rect.width, rect.height)
+            );
         };
 
         const resizeObserver = new ResizeObserver(() => {
@@ -171,6 +210,7 @@ export const CanvasBackground: FC<CanvasBackgroundProps> = ({ parentRef }) => {
 
         resizeCanvas();
 
+        // Captura de movimientos del mouse sobre el contenedor padre
         const handleMouseMove = (e: MouseEvent) => {
             const rect = parent.getBoundingClientRect();
             mouseRef.current.x = e.clientX - rect.left;
@@ -182,19 +222,21 @@ export const CanvasBackground: FC<CanvasBackgroundProps> = ({ parentRef }) => {
             mouseRef.current.isHovering = false;
         };
 
-        parent.addEventListener("mousemove", handleMouseMove);
-        parent.addEventListener("mouseleave", handleMouseLeave);
+        parent.addEventListener("mousemove", handleMouseMove, { passive: true });
+        parent.addEventListener("mouseleave", handleMouseLeave, { passive: true });
 
+        // Bucle de animación (60 FPS)
         const animate = () => {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
             const { x, y, isHovering } = mouseRef.current;
 
+            // 1. Actualizar posiciones
             particles.forEach((particle) => {
                 particle.update(x, y, isHovering, canvas.width, canvas.height);
             });
 
-            // Draw inter-particle lines
+            // 2. Trazar conexiones (Red de partículas conectadas)
             const maxConnectDistance = 95;
             for (let i = 0; i < particles.length; i++) {
                 for (let j = i + 1; j < particles.length; j++) {
@@ -219,7 +261,7 @@ export const CanvasBackground: FC<CanvasBackgroundProps> = ({ parentRef }) => {
                 }
             }
 
-            // Draw connections from the cursor
+            // 3. Trazar conexiones finas entre el mouse y las partículas cercanas
             if (isHovering) {
                 const maxMouseDistance = 145;
                 particles.forEach((p) => {
@@ -242,6 +284,7 @@ export const CanvasBackground: FC<CanvasBackgroundProps> = ({ parentRef }) => {
                 });
             }
 
+            // 4. Dibujar partículas (con resplandor)
             particles.forEach((particle) => {
                 particle.draw(ctx, themeColor);
             });
@@ -249,8 +292,10 @@ export const CanvasBackground: FC<CanvasBackgroundProps> = ({ parentRef }) => {
             animationFrameId = requestAnimationFrame(animate);
         };
 
+        // Iniciar ciclo de animación
         animate();
 
+        // Limpieza de eventos y observers
         return () => {
             cancelAnimationFrame(animationFrameId);
             resizeObserver.disconnect();
@@ -261,7 +306,15 @@ export const CanvasBackground: FC<CanvasBackgroundProps> = ({ parentRef }) => {
 
     return (
         <S.CanvasContainer>
-            <canvas ref={canvasRef} style={{ display: "block", width: "100%", height: "100%" }} />
+            <canvas
+                ref={canvasRef}
+                style={{
+                    display: "block",
+                    width: "100%",
+                    height: "100%",
+                    pointerEvents: "none",
+                }}
+            />
         </S.CanvasContainer>
     );
 };

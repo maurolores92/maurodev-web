@@ -4,10 +4,10 @@ import { Contact as ContactModule } from "@modules/Contact";
 ---
 
 <Layout
-    title="Contacto"
-    description="Contacta conmigo para cualquier duda o pregunta que tengas."
+    title="Contacto & Nuevos Proyectos"
+    description="Inicia tu proyecto de software y desarrollo web. Cuéntanos tu idea y recibe una propuesta técnica personalizada."
 >
     <main class="page-content">
-        <ContactModule client:load />
+        <ContactModule client:only="react" />
     </main>
 </Layout>

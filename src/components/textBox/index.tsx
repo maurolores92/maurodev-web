@@ -11,7 +11,7 @@ export type TextBoxProps = {
     variant?: "normal" | "background-text";
     bgText?: string;
     boxAsLink?: boolean;
-    style?: React.CSSProperties; 
+    style?: React.CSSProperties;
 } & TextBoxLinkProps;
 
 export const TextBox: FC<TextBoxProps> = ({
@@ -21,9 +21,6 @@ export const TextBox: FC<TextBoxProps> = ({
     boxAsLink,
     ...rest
 }) => {
-    /**
-     * box can appear as a link if needed
-     */
     const TextBoxComponent = boxAsLink ? S.TextBoxLinkStyled : S.TextBotStyed;
 
     return (

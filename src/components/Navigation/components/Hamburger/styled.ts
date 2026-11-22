@@ -22,8 +22,8 @@ export const HamburgerMenuButton = styled.button<{
         display: none;
     }
 
-    ${({ $open }) =>
-        $open &&
+    ${(props: any) =>
+        props.$open &&
         css`
             border-color: transparent;
         `}
@@ -47,8 +47,8 @@ export const HamburgerMenuButtonLine = styled.span<{
         height: 2px;
     }
 
-    ${({ $open }) =>
-        $open
+    ${(props: any) =>
+        props.$open
             ? css`
                   transform: translate(-50%, -50%) rotate(45deg);
                   top: 50%;
@@ -58,8 +58,8 @@ export const HamburgerMenuButtonLine = styled.span<{
               `}
 
     &:not(:first-of-type) {
-        ${({ $open }) =>
-            $open
+        ${(props: any) =>
+            props.$open
                 ? css`
                       transform: translate(-49%, -50%) rotate(-45deg);
                       top: 50%;

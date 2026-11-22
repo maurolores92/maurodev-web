@@ -1,4 +1,4 @@
-import {  TECHapp, lacostillita, thewinenation, Lumiflowca, Sagcomstore, BlueWaveEnergy, CrealabStudio, ViaViajes, SolarComfortUSA, PreferredEnergyPower, TaskFlowAI, Allsafebackflow  } from "@static/images";
+import { TECHapp, lacostillita, thewinenation, Lumiflowca, Sagcomstore, BlueWaveEnergy, CrealabStudio, ViaViajes, SolarComfortUSA, PreferredEnergyPower, Allsafebackflow } from "@static/images";
 
 export const ProjectsData = [
     {        

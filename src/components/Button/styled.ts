@@ -5,7 +5,7 @@ export const ButtonWrapper = styled.div<{
     $align?: "left" | "center" | "right";
 }>`
     display: flex;
-    justify-content: ${({ $align }) => $align || "flex-start"};
+    justify-content: ${(props: any) => props.$align || "flex-start"};
     margin-top: 20px;
 `;
 

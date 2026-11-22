@@ -22,8 +22,8 @@ export const ImageModalContent = styled.div<{
     flex-direction: column;
     align-items: center;
 
-    ${({ $isOpen }) =>
-        $isOpen &&
+    ${(props: any) =>
+        props.$isOpen &&
         `
             display: flex;
             opacity: 1;

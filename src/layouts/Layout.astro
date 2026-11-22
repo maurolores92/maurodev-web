@@ -10,13 +10,13 @@ interface Props {
     description: string;
 }
 
-const googleAnalyticsID = 'G-R4GEWJJ1P7';
+const googleAnalyticsID = "G-R4GEWJJ1P7";
 
 const { title, description } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,47 +26,53 @@ const { title, description } = Astro.props;
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
         <meta name="generator" content={Astro.generator} />
-        <meta name="description" content="Desarrollador web en Argentina. Portfolio de MauroDev, experto en React, Node.js y TypeScript para empresas y emprendedores." />
+        <meta name="description" content={description} />
         <meta
             name="robots"
             content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
         />
         <meta
             name="keywords"
-            content="mauroDev, portfolio, portafolio,  programmer, programador, desarrollador FullStack, 
-            back-end, Desarrollo web, diseño web, html, css, javascript"
+            content="MauroDev, soluciones de software, desarrollo web full stack, React, TypeScript, Node.js, arquitectura de software, aplicaciones escalables"
         />
-        <meta name="color-scheme" content="light only" />
+        <meta name="color-scheme" content="light dark" />
         <meta property="og:url" content="https://maurodev.online" />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="MauroDev" />
-        <meta property="og:image" content="http://imgfz.com/i/f17VCYT.png" />
+        <meta property="og:title" content={`${title} | MauroDev - Soluciones de Software`} />
+        <meta property="og:image" content={Preview.src} />
         <meta property="og:description" content={description} />
-        <meta property="og:site_name" content="Desarrollador Full Stack | MauroDev" />
+        <meta property="og:site_name" content="MauroDev - Soluciones de Software" />
         <meta property="og:locale" content="es_ES" />
-        <meta name="card" content="summary_large_image" />
-        <meta name="title" content="MauroDev" />
-        <meta name="description" content={description} />
-        <meta name="image" content={Preview.src} />
-        <meta property="domain" content="maurodev.online" />
-        <meta property="url" content="https://maurodev.online" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${title} | MauroDev - Soluciones de Software`} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={Preview.src} />
         <link rel="canonical" href="https://www.maurodev.online/" />
-        <title>{title}</title>
-                <Global styles={NormalizeCSS} />
-                <script type="application/ld+json">
-                {JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "Person",
-                    "name": "MauroDev",
-                    "jobTitle": "Desarrollador Web Full Stack",
-                    "url": "https://maurodev.online",
-                    "image": "http://imgfz.com/i/f17VCYT.png",
-                    "sameAs": [
-                        "https://www.linkedin.com/in/maurolores92/",
-                        "https://github.com/maurolores92"
-                    ]
-                })}
-                </script>
+        <title>{title} | MauroDev - Soluciones de Software</title>
+        <Global client:only="react" styles={NormalizeCSS} />
+        <script type="application/ld+json">
+        {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ProfessionalService",
+            "name": "MauroDev - Soluciones de Software",
+            "description": "Desarrollo de software de alto impacto, plataformas web escalables, arquitecturas limpias e ingeniería full stack.",
+            "url": "https://maurodev.online",
+            "areaServed": "Global",
+            "knowsAbout": [
+                "Full Stack Web Development",
+                "React",
+                "Next.js",
+                "TypeScript",
+                "Node.js",
+                "Software Architecture",
+                "Cloud Systems"
+            ],
+            "sameAs": [
+                "https://www.linkedin.com/in/maurolores92/",
+                "https://github.com/maurolores92"
+            ]
+        })}
+        </script>
         <fragment set:html={`<script async src="https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsID}"></script>
         <script>
           window.dataLayer = window.dataLayer || [];
@@ -74,17 +80,18 @@ const { title, description } = Astro.props;
           gtag('js', new Date());
           gtag('config', '${googleAnalyticsID}');
         </script>`} />
-        <!-- jquery and datatables.net JS removed -->
-            <script>
-                (function() {
-                    var theme = localStorage.getItem("theme") || "dark";
-                    document.body.setAttribute("data-theme", theme);
-                })();
-            </script>
+        <script is:inline>
+            (function () {
+                var theme = localStorage.getItem("theme") || "dark";
+                document.body.setAttribute("data-theme", theme);
+            })();
+        </script>
     </head>
-    <body data-theme="light">
-        <Header client:load />
-        <slot />
-        <Footer />
+    <body data-theme="dark" style="min-height: 100vh; display: flex; flex-direction: column;">
+        <Header client:only="react" />
+        <div style="flex: 1 0 auto; width: 100%;">
+            <slot />
+        </div>
+        <Footer client:only="react" />
     </body>
 </html>

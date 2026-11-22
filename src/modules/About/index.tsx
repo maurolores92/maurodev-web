@@ -1,113 +1,220 @@
-import { type FC } from "react";
+import type { FC } from "react";
 import * as S from "./styled";
 import { Container } from "@components/Container";
-import { Image } from "@static/images";
 import { Button } from "@components/Button";
-import { TextBox } from "@components/textBox";
 import { FadeIn } from "@utils/animations/FadeIn";
+import { ArchitecturePanel } from "./ArchitecturePanel";
+import { ThemeRegistry } from "@components/ThemeRegistry";
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import Typography from "@mui/material/Typography";
+import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
+import CodeRoundedIcon from "@mui/icons-material/CodeRounded";
+import SpeedRoundedIcon from "@mui/icons-material/SpeedRounded";
+import SecurityRoundedIcon from "@mui/icons-material/SecurityRounded";
+import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
 
 type AboutProps = {
     hideExp?: boolean;
 };
 
-// Hide exp is for hiding the commercial experience - on the about page cuz there is a separate section for that
+const engineeringPillars = [
+    {
+        icon: CodeRoundedIcon,
+        title: "Clean Architecture & Modularidad",
+        description:
+            "Desacoplamiento estricto, inyección de dependencias y patrones de diseño (Domain-Driven Design) para garantizar que el código sea testeable y fácil de escalar.",
+        color: "#3B82F6",
+    },
+    {
+        icon: SpeedRoundedIcon,
+        title: "Rendimiento Extremo & Core Web Vitals",
+        description:
+            "Tiempos de carga mínimos (< 1s), optimización de bundles, consultas SQL indexadas y uso estratégico de SSR y SSG para la mejor experiencia de usuario.",
+        color: "#10B981",
+    },
+    {
+        icon: SecurityRoundedIcon,
+        title: "Seguridad Robusta & Resiliencia Cloud",
+        description:
+            "Validación estricta de datos con Zod, control de acceso basado en roles (RBAC), sanitización exhaustiva de inputs y contenedores Docker para producción.",
+        color: "#F59E0B",
+    },
+    {
+        icon: VerifiedRoundedIcon,
+        title: "Testing, Calidad & Entrega Continua (CI/CD)",
+        description:
+            "Pruebas unitarias e integración, tipado estricto con TypeScript en toda la aplicación y pipelines automatizados para despliegues sin tiempo de inactividad.",
+        color: "#8B5CF6",
+    },
+];
+
 export const About: FC<AboutProps> = ({ hideExp }) => {
     return (
-        <S.AboutStyled>
-            <Container>
-                <FadeIn>
-                    <S.AboutTitle>Sobre Mi</S.AboutTitle>
-                </FadeIn>
-                <S.AboutContent>
-                    <S.AboutContentText>
-                        <FadeIn>
-                            <p>
-                            Soy desarrollador full stack y trabajo creando sitios web, eCommerce y plataformas personalizadas para negocios y marcas. Me enfoco en desarrollar productos rápidos, funcionales y fáciles de administrar, combinando diseño, experiencia de usuario y desarrollo backend.
-                            </p>
+        <ThemeRegistry>
+            <S.AboutStyled id="ingenieria">
+                <Container>
+                    <FadeIn>
+                        <Box sx={{ mb: 6 }}>
+                            <Typography
+                                component="span"
+                                sx={{
+                                    color: "primary.main",
+                                    fontWeight: 700,
+                                    fontSize: "0.82rem",
+                                    textTransform: "uppercase",
+                                    letterSpacing: "1.8px",
+                                    display: "inline-block",
+                                    px: 1.8,
+                                    py: 0.6,
+                                    mb: 2,
+                                    borderRadius: "30px",
+                                    backgroundColor: (theme: any) =>
+                                        theme.palette.mode === "dark"
+                                            ? "rgba(59, 130, 246, 0.12)"
+                                            : "rgba(59, 130, 246, 0.08)",
+                                    border: (theme: any) =>
+                                        theme.palette.mode === "dark"
+                                            ? "1px solid rgba(59, 130, 246, 0.25)"
+                                            : "1px solid rgba(59, 130, 246, 0.2)",
+                                }}
+                            >
+                                Metodología & Calidad de Código
+                            </Typography>
+                            <Typography
+                                variant="h2"
+                                sx={{
+                                    fontWeight: 800,
+                                    fontSize: { xs: "2rem", sm: "2.5rem", md: "2.8rem" },
+                                    letterSpacing: "-0.8px",
+                                    lineHeight: 1.25,
+                                    mb: 2,
+                                }}
+                            >
+                                Especialización Técnica & Enfoque de Ingeniería
+                            </Typography>
+                            <Typography
+                                variant="body1"
+                                sx={{
+                                    color: "text.secondary",
+                                    maxWidth: 720,
+                                    fontSize: { xs: "0.98rem", md: "1.08rem" },
+                                    lineHeight: 1.7,
+                                }}
+                            >
+                                Creemos que el software no solo debe funcionar hoy, sino ser fácil de mantener, seguro y
+                                escalable mañana. Aplicamos principios de ingeniería de software reconocidos internacionalmente.
+                            </Typography>
+                        </Box>
+                    </FadeIn>
 
-                            <h3>¿Que puedo hacer?</h3>
-                            <p>
-                            Trabajo principalmente con React, Next.js, TypeScript, Node.js y MySQL, además de WordPress y WooCommerce para soluciones comerciales. Me interesa crear proyectos modernos, optimizados y pensados para resolver necesidades reales.
-                            </p>
-                        </FadeIn>
-                        <FadeIn>
-                            <S.AboutContentBoxesWrapper>
-                                
-                                <TextBox>
-                                    <h4>Desarrollador Web</h4>
-                                    <p>
-                                        Desarrollo sitios web dinámicos y responsivos, enfocados en rendimiento 
-                                        y experiencia de usuario.
-                                    </p>
-                                </TextBox>
-
-                                <TextBox>
-                                    <h4>Diseñador UX/UI</h4>
-                                    <p>
-                                    Diseño interfaces intuitivas y atractivas que mejoran la experiencia del usuario.
-                                    </p>
-                                </TextBox>
-
-                                <TextBox>
-                                    <h4>Administrador de Redes<p>de internet</p></h4>
-                                    <p>
-                                    Gestiono y optimizo redes de internet, asegurando su seguridad y eficiencia.
-                                    </p>
-                                </TextBox>
-                            </S.AboutContentBoxesWrapper>
-                        </FadeIn>
-                        {!hideExp && (
+                    <S.AboutContent>
+                        {/* Left column: 4 Engineering Pillars */}
+                        <S.AboutContentText>
                             <FadeIn>
-                                <h3>Certificaciones y Experiencia Profesional</h3>
-                                <S.AboutContentBoxesWrapper>
-                                    <a href="https://developer.mozilla.org/docs/Web/JavaScript" target="_blank" rel="noopener" style={{textDecoration:'none'}}>
-                                        <TextBox variant="background-text" bgText="Javascript">
-                                            <h4>Javascript</h4>
-                                            <p>4 años</p>
-                                        </TextBox>
-                                    </a>
-                                    <a href="https://react.dev/" target="_blank" rel="noopener" style={{textDecoration:'none'}}>
-                                        <TextBox variant="background-text" bgText="React">
-                                            <h4>React</h4>
-                                            <p>3 años</p>
-                                        </TextBox>
-                                    </a>
-                                    <a href="https://nextjs.org/" target="_blank" rel="noopener" style={{textDecoration:'none'}}>
-                                        <TextBox variant="background-text" bgText="Next">
-                                            <h4>Next.js</h4>
-                                            <p>3 años</p>
-                                        </TextBox>
-                                    </a>
-                                    <a href="https://docs.nestjs.com/" target="_blank" rel="noopener" style={{textDecoration:'none'}}>
-                                        <TextBox variant="background-text" bgText="NestJs">
-                                            <h4>Next.js</h4>
-                                            <p>3 años</p>
-                                        </TextBox>
-                                    </a>
-                                    <a href="https://docs.nestjs.com/" target="_blank" rel="noopener" style={{textDecoration:'none'}}>
-                                        <TextBox variant="background-text" bgText="NestJs">
-                                            <h4>NestJs</h4>
-                                            <p>1 año</p>
-                                        </TextBox>
-                                    </a>
-                                </S.AboutContentBoxesWrapper>
-                                <Button link="/about">Ver mas</Button>
+                                <Box
+                                    sx={{
+                                        display: "flex",
+                                        flexDirection: "column",
+                                        gap: 2.2,
+                                        mb: 4,
+                                    }}
+                                >
+                                    {engineeringPillars.map((pillar, idx) => (
+                                        <Card
+                                            key={idx}
+                                            sx={{
+                                                borderRadius: "14px",
+                                                border: (theme: any) =>
+                                                    theme.palette.mode === "dark"
+                                                        ? "1px solid rgba(255, 255, 255, 0.08)"
+                                                        : "1px solid rgba(0, 0, 0, 0.06)",
+                                                bgcolor: (theme: any) =>
+                                                    theme.palette.mode === "dark"
+                                                        ? "rgba(17, 24, 39, 0.6)"
+                                                        : "rgba(255, 255, 255, 0.8)",
+                                                backdropFilter: "blur(10px)",
+                                                transition: "all 0.25s ease",
+                                                "&:hover": {
+                                                    borderColor: pillar.color,
+                                                    transform: "translateX(6px)",
+                                                    boxShadow: `0 8px 24px ${pillar.color}20`,
+                                                },
+                                            }}
+                                        >
+                                            <CardContent sx={{ p: "18px !important" }}>
+                                                <Box
+                                                    sx={{
+                                                        display: "flex",
+                                                        alignItems: "center",
+                                                        gap: 1.5,
+                                                        mb: 1,
+                                                    }}
+                                                >
+                                                    <Box
+                                                        sx={{
+                                                            width: 36,
+                                                            height: 36,
+                                                            borderRadius: "8px",
+                                                            display: "flex",
+                                                            alignItems: "center",
+                                                            justifyContent: "center",
+                                                            backgroundColor: `${pillar.color}15`,
+                                                            color: pillar.color,
+                                                        }}
+                                                    >
+                                                        <pillar.icon sx={{ fontSize: "1.3rem" }} />
+                                                    </Box>
+                                                    <Typography
+                                                        variant="subtitle1"
+                                                        sx={{
+                                                            fontWeight: 700,
+                                                            fontSize: "1.02rem",
+                                                        }}
+                                                    >
+                                                        {pillar.title}
+                                                    </Typography>
+                                                </Box>
+                                                <Typography
+                                                    variant="body2"
+                                                    sx={{
+                                                        color: "text.secondary",
+                                                        lineHeight: 1.55,
+                                                        fontSize: "0.88rem",
+                                                        pl: "48px",
+                                                    }}
+                                                >
+                                                    {pillar.description}
+                                                </Typography>
+                                            </CardContent>
+                                        </Card>
+                                    ))}
+                                </Box>
+
+                                {!hideExp && (
+                                    <Box sx={{ mt: 3 }}>
+                                        <Button
+                                            link="/about"
+                                            variant="outlined"
+                                            endIcon={<ArrowForwardRoundedIcon />}
+                                        >
+                                            Conocer Más del Ecosistema Técnico
+                                        </Button>
+                                    </Box>
+                                )}
                             </FadeIn>
-                        )}
-                    </S.AboutContentText>
-                    <S.AboutContentImage>
-                        <FadeIn delay={0.3}>
-                            <Image
-                                srcLocal="MauroDev"
-                                alt="MauroDev"
-                                width={500}
-                                height={500}
-                                loading="lazy"
-                            />
-                        </FadeIn>
-                    </S.AboutContentImage>
-                </S.AboutContent>
-            </Container>
-        </S.AboutStyled>
+                        </S.AboutContentText>
+
+                        {/* Right column: Interactive Architecture Panel */}
+                        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+                            <FadeIn delay={0.2}>
+                                <ArchitecturePanel />
+                            </FadeIn>
+                        </Box>
+                    </S.AboutContent>
+                </Container>
+            </S.AboutStyled>
+        </ThemeRegistry>
     );
 };

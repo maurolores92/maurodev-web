@@ -1,11 +1,10 @@
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import CompressionPlugin from "vite-plugin-compression";
+
 // https://astro.build/config
 export default defineConfig({
     integrations: [react()],
-    renderers: ["@astrojs/renderer-react"],
-    prerender: true,
     output: 'static',
     vite: {
         plugins: [CompressionPlugin()],

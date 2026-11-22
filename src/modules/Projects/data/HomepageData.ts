@@ -1,4 +1,4 @@
-import { thewinenation, Lumiflowca, Sagcomstore, BlueWaveEnergy, CrealabStudio, ViaViajes, PreferredEnergyPower, SolarComfortUSA, Allsafebackflow } from "@static/images";
+import { SolarComfortUSA, PreferredEnergyPower, CrealabStudio } from "@static/images";
 
 export const HomepageData = [
     {        
