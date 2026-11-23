@@ -1,0 +1,13 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { FAQList } from "@modules/FAQ";
+---
+
+<Layout
+    title="Preguntas Frecuentes & Metodología de Trabajo"
+    description="Respuestas claras sobre tiempos de entrega, propiedad del código, integración de sistemas con IA y presupuestos en MauroDev."
+>
+    <main class="page-content">
+        <FAQList client:only="react" />
+    </main>
+</Layout>

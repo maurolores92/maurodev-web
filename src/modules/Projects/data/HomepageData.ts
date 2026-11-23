@@ -17,6 +17,10 @@ export const HomepageData = [
   ],
   extraInfo: [
     {
+      title: "Impacto",
+      description: "+45% Conversión de Leads • < 1.2s Carga",
+    },
+    {
       title: "Tecnologías y Herramientas",
       description: "WordPress, PHP, Elementor, WPForms, TranslatePress, Yoast SEO, HTML-CSS, JavaScript, Google Analytics",
     },
@@ -76,6 +80,10 @@ export const HomepageData = [
               },
             ],
             extraInfo: [
+              {
+                title: "Impacto",
+                description: "+80% Leads • Calculadora Solar Interactiva",
+              },
               {
                 "title": "Tecnologías y Herramientas",
                 "description": "WordPress, PHP, Elementor, WPForms, Contact Form 7, Yoast SEO, HTML-CSS, JavaScript, Google Analytics"
@@ -138,6 +146,10 @@ export const HomepageData = [
           },
         ],
         extraInfo: [
+          {
+            title: "Impacto",
+            description: "+60% Eficiencia Operativa • API REST + Dashboard",
+          },
           {
             "title": "Tecnologías y Herramientas",
             "description": "WordPress, WooCommerce, PHP, WPForms, Yoast SEO, HTML-CSS, Google Analytics, TypeScript, React, Node.js, Express, MySQL, REST API, Vercel, Netlify"

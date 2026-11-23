@@ -56,7 +56,7 @@ export const Projects: FC<ProjectsProps> = ({ data }) => {
                             <p>
                                 Plataformas web empresariales, sistemas SaaS y aplicaciones
                                 a medida. Cada desarrollo refleja nuestro estándar de
-                                ingeniería: arquitectura limpia, rendimiento superior y
+                                desarrollo: arquitectura limpia, rendimiento superior y
                                 experiencia de usuario intuitiva.
                             </p>
                         </FadeIn>

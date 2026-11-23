@@ -99,9 +99,19 @@ flowchart TD
 - [x] Retirar imagen personal y crear [CodeShowcase.tsx](file:///d:/MauroLP/Proyectos/maurodev/src/modules/Hero/CodeShowcase.tsx) con simulación de terminal interactiva macOS y métricas de producción.
 - [x] Enfoque en: *"Ingeniería de Software & Soluciones con IA & Automatización"*.
 
-### ✅ Fase 6: Footer Estructural & Armonización con Chatbot
+### ✅ Fase 6: Footer Estructural & Asistente Interactivo (Chatbot Opción A)
 - [x] Retirar `position: fixed` en [Footer/styled.ts](file:///d:/MauroLP/Proyectos/maurodev/src/modules/Footer/styled.ts) y diseñar grid de 3 columnas en [Footer/index.tsx](file:///d:/MauroLP/Proyectos/maurodev/src/modules/Footer/index.tsx).
-- [x] Copyright actualizado a 2026 y Chatbot flotante independiente.
+- [x] Copyright actualizado a 2026.
+- [x] **Chatbot Moderno (Opción A)**:
+  - Eliminación de la dependencia obsoleta `react-simple-chatbot`.
+  - Construcción de módulo 100% nativo con Material-UI (`@mui/material`), desacoplado en componentes de menos de 150-200 líneas:
+    - [ChatTrigger.tsx](file:///d:/MauroLP/Proyectos/maurodev/src/modules/ChatBot/ChatTrigger.tsx): Botón flotante FAB con halo pulsante "Online" y animación de levitación.
+    - [ChatWindow.tsx](file:///d:/MauroLP/Proyectos/maurodev/src/modules/ChatBot/ChatWindow.tsx): Ventana de diálogo moderna con efecto glassmorphism, avatar, badge de estado, botón de reinicio y botón de cierre.
+    - [ChatMessageItem.tsx](file:///d:/MauroLP/Proyectos/maurodev/src/modules/ChatBot/ChatMessageItem.tsx): Burbujas de mensaje formateadas con soporte de negritas, viñetas y marcas de tiempo.
+    - [ChatOptions.tsx](file:///d:/MauroLP/Proyectos/maurodev/src/modules/ChatBot/ChatOptions.tsx): Opciones táctiles interactivas con navegación a sub-ramas y enlaces directos con mensaje prellenado a WhatsApp, formulario de contacto y correo.
+    - [chatbotData.ts](file:///d:/MauroLP/Proyectos/maurodev/src/modules/ChatBot/chatbotData.ts): Árbol de decisiones guiadas para los 5 servicios (Automatizaciones, WhatsApp IA, SaaS, Páginas Web, Soluciones IA), trayectoria de Mauro (Clean Architecture, sin intermediarios) y cotizaciones inmediatas.
+  - Sincronización automática de tema (Dark/Light mode) con `ThemeRegistry`.
+  - Integrado a nivel global en [Layout.astro](file:///d:/MauroLP/Proyectos/maurodev/src/layouts/Layout.astro) para disponibilidad en todas las páginas.
 
 ### ✅ Fase 7: Servicios & Capacidades Empresariales (Nueva Sección Dedicada)
 - [x] Crear [src/modules/Services/data.ts](file:///d:/MauroLP/Proyectos/maurodev/src/modules/Services/data.ts) con los 5 servicios estratégicos:
@@ -131,6 +141,15 @@ flowchart TD
 - [x] Diagnóstico `astro check` completado en 66 archivos con **0 errores, 0 warnings y 0 hints**.
 - [x] Compilación estática de producción `pnpm run build` completada con éxito en 8.18s generando todas las páginas estáticas.
 - [x] Verificación de rutas en desarrollo (`pnpm run dev`): 200 OK en todas las páginas.
+
+### ✅ Fase 11: Transformación Integral Full Stack, Casos de Estudio & Herramientas Interactivas
+- [x] **Ajuste de Identidad y Tono**: Eliminación completa de términos como "ingeniero" / "ingeniería" en todo el sitio, adoptando *"Desarrollador Full Stack & Especialista en Soluciones con IA"*.
+- [x] **Simulador Visual de Automatizaciones en Vivo**: [src/modules/AutomationSimulator/](file:///d:/MauroLP/Proyectos/maurodev/src/modules/AutomationSimulator/index.tsx) con selector de escenarios interactivos (Lead WhatsApp, Sincronización CRM/ERP), diagramas con animación en tiempo real y consola de telemetría de eventos.
+- [x] **Calculadora Interactiva de Alcance & Estimador de Proyectos**: [src/modules/ProjectEstimator/](file:///d:/MauroLP/Proyectos/maurodev/src/modules/ProjectEstimator/ProjectEstimator.tsx) con cálculo automático de semanas, recomendación de stack y cotización instantánea prellenada hacia WhatsApp.
+- [x] **Metodología Ágil en 4 Pasos ("Cómo Trabajamos")**: [src/modules/WorkProcess/](file:///d:/MauroLP/Proyectos/maurodev/src/modules/WorkProcess/index.tsx) con entregables claros por etapa (Diagnóstico, MVP Ágil, Desarrollo & Calidad, Despliegue & Hand-off).
+- [x] **Casos de Estudio con Métricas de Negocio**: Enriquecimiento de [HomepageData.ts](file:///d:/MauroLP/Proyectos/maurodev/src/modules/Projects/data/HomepageData.ts) y [ImageModal](file:///d:/MauroLP/Proyectos/maurodev/src/components/ImageModal/index.tsx) con badges de impacto comercial (+45% Leads, +80% Cotizaciones, +60% Eficiencia Operativa).
+- [x] **Página Dedicada de Preguntas Frecuentes (/faq)**: [src/pages/faq.astro](file:///d:/MauroLP/Proyectos/maurodev/src/pages/faq.astro) con acordeones interactivos, buscador en tiempo real, filtros por categoría y [FAQBanner.tsx](file:///d:/MauroLP/Proyectos/maurodev/src/modules/FAQ/FAQBanner.tsx) integrado en la Home.
+- [x] Enlace a FAQ añadido al menú principal de navegación [Navigation/index.tsx](file:///d:/MauroLP/Proyectos/maurodev/src/components/Navigation/index.tsx) y al Footer.
 
 ---
 

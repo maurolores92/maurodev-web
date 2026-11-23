@@ -31,7 +31,7 @@ export const Footer: FC = () => {
                                 maxWidth: "380px",
                             }}
                         >
-                            Ingeniería de software, automatizaciones de procesos,
+                            Desarrollo de software, automatizaciones de procesos,
                             agentes de WhatsApp con IA y aplicaciones web escalables
                             con arquitecturas modernas y alto rendimiento.
                         </Typography>
@@ -76,6 +76,7 @@ export const Footer: FC = () => {
                                 { title: "Inicio", path: "/" },
                                 { title: "Soluciones & Stack", path: "/about" },
                                 { title: "Proyectos", path: "/projects" },
+                                { title: "Preguntas Frecuentes", path: "/faq" },
                                 { title: "Contacto", path: "/contact" },
                             ].map((item) => (
                                 <Box
@@ -198,7 +199,7 @@ export const Footer: FC = () => {
                 </S.FooterContainer>
 
                 <S.FooterBottom>
-                    <p>© 2026 MauroDev — Ingeniería de Software. Todos los derechos reservados.</p>
+                    <p>© 2026 MauroDev — Desarrollo de Software & IA. Todos los derechos reservados.</p>
                     <p style={{ opacity: 0.8 }}>Diseñado y desarrollado con Astro, React y Material-UI.</p>
                 </S.FooterBottom>
             </S.FooterStyled>

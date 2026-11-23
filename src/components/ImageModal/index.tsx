@@ -14,6 +14,7 @@ import Chip from "@mui/material/Chip";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import LaunchRoundedIcon from "@mui/icons-material/LaunchRounded";
 import VisibilityRoundedIcon from "@mui/icons-material/VisibilityRounded";
+import TrendingUpRoundedIcon from "@mui/icons-material/TrendingUpRounded";
 import { Button } from "@components/Button";
 import { FadeIn } from "@utils/animations/FadeIn";
 import { ThemeRegistry } from "@components/ThemeRegistry";
@@ -51,6 +52,7 @@ export const ImageModal: FC<ImageModalProps> = ({
     }
 
     const techInfo = extraInfo.find((info) => /tecnolog/i.test(info.title));
+    const impactInfo = extraInfo.find((info) => /impacto|m[eé]tricas|resultado/i.test(info.title));
     const techList = techInfo
         ? techInfo.description.split(/,\s*/).filter(Boolean)
         : [];
@@ -136,6 +138,21 @@ export const ImageModal: FC<ImageModalProps> = ({
                     </Box>
 
                     <CardContent sx={{ flexGrow: 1, p: 2.5 }}>
+                        {impactInfo && (
+                            <Chip
+                                icon={<TrendingUpRoundedIcon sx={{ fontSize: "0.85rem !important", color: "#10B981" }} />}
+                                label={impactInfo.description}
+                                size="small"
+                                sx={{
+                                    mb: 1.2,
+                                    bgcolor: "rgba(16, 185, 129, 0.12)",
+                                    color: "#10B981",
+                                    border: "1px solid rgba(16, 185, 129, 0.25)",
+                                    fontWeight: 700,
+                                    fontSize: "0.72rem",
+                                }}
+                            />
+                        )}
                         <Typography
                             variant="h6"
                             sx={{

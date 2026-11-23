@@ -67,7 +67,7 @@ export const Hero: FC = () => {
                                     marginBottom: "16px",
                                 }}
                             >
-                                Ingeniería de Software &<br />
+                                Desarrollo Full Stack &<br />
                                 <span style={{ color: "#4F81BD" }}>
                                     Soluciones con IA & Automatización
                                 </span>

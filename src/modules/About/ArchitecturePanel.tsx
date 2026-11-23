@@ -14,7 +14,7 @@ const metrics = [
     {
         icon: VerifiedRoundedIcon,
         value: "+4 Años",
-        label: "Ingeniería & Desarrollo Full Stack",
+        label: "Desarrollo de Software Full Stack",
         color: "#4F81BD",
     },
     {
@@ -75,7 +75,7 @@ export const ArchitecturePanel: FC = () => {
                     <Box sx={{ display: "flex", alignItems: "center", gap: 1.2, mb: 3 }}>
                         <ArchitectureRoundedIcon sx={{ fontSize: "1.8rem", color: "primary.main" }} />
                         <Typography variant="h6" sx={{ fontWeight: 700, fontSize: "1.15rem" }}>
-                            Estándares de Ingeniería & Calidad
+                            Estándares de Desarrollo & Calidad
                         </Typography>
                     </Box>
 

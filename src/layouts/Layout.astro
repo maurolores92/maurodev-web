@@ -4,6 +4,7 @@ import { Global } from "@emotion/react";
 import { Preview } from "@static/images";
 import { Header } from "@modules/Header";
 import { Footer } from "@modules/Footer";
+import Chatbot from "@modules/ChatBot/ChatBox";
 
 interface Props {
     title: string;
@@ -55,7 +56,7 @@ const { title, description } = Astro.props;
             "@context": "https://schema.org",
             "@type": "ProfessionalService",
             "name": "MauroDev - Soluciones de Software",
-            "description": "Desarrollo de software de alto impacto, plataformas web escalables, arquitecturas limpias e ingeniería full stack.",
+            "description": "Desarrollo de software de alto impacto, plataformas web escalables, código limpio y desarrollo full stack moderno.",
             "url": "https://maurodev.online",
             "areaServed": "Global",
             "knowsAbout": [
@@ -93,5 +94,8 @@ const { title, description } = Astro.props;
             <slot />
         </div>
         <Footer client:only="react" />
+        <div style="position: fixed; bottom: 24px; right: 24px; z-index: 1000;">
+            <Chatbot client:only="react" />
+        </div>
     </body>
 </html>

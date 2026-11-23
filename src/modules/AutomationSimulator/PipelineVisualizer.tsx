@@ -1,0 +1,132 @@
+import type { FC } from "react";
+import Box from "@mui/material/Box";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
+import SmartToyRoundedIcon from "@mui/icons-material/SmartToyRounded";
+import HubRoundedIcon from "@mui/icons-material/HubRounded";
+import StorageRoundedIcon from "@mui/icons-material/StorageRounded";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+import SendRoundedIcon from "@mui/icons-material/SendRounded";
+import CreditCardRoundedIcon from "@mui/icons-material/CreditCardRounded";
+import ReceiptLongRoundedIcon from "@mui/icons-material/ReceiptLongRounded";
+import CodeRoundedIcon from "@mui/icons-material/CodeRounded";
+import type { PipelineStep } from "./types";
+
+interface PipelineVisualizerProps {
+    steps: PipelineStep[];
+    activeStepIndex: number;
+    isRunning: boolean;
+}
+
+const getStepIcon = (icon: string) => {
+    switch (icon) {
+        case "whatsapp":
+            return <WhatsAppIcon sx={{ fontSize: 22 }} />;
+        case "ai":
+            return <SmartToyRoundedIcon sx={{ fontSize: 22 }} />;
+        case "webhook":
+            return <HubRoundedIcon sx={{ fontSize: 22 }} />;
+        case "db":
+            return <StorageRoundedIcon sx={{ fontSize: 22 }} />;
+        case "card":
+            return <CreditCardRoundedIcon sx={{ fontSize: 22 }} />;
+        case "invoice":
+            return <ReceiptLongRoundedIcon sx={{ fontSize: 22 }} />;
+        case "code":
+            return <CodeRoundedIcon sx={{ fontSize: 22 }} />;
+        default:
+            return <SendRoundedIcon sx={{ fontSize: 22 }} />;
+    }
+};
+
+export const PipelineVisualizer: FC<PipelineVisualizerProps> = ({
+    steps,
+    activeStepIndex,
+    isRunning,
+}) => {
+    return (
+        <Box sx={{ width: "100%", overflowX: "auto", pb: 2, pt: 1 }}>
+            <Stack
+                direction="row"
+                spacing={{ xs: 1.5, md: 2 }}
+                alignItems="center"
+                justifyContent={{ xs: "flex-start", lg: "center" }}
+                sx={{ minWidth: 700 }}
+            >
+                {steps.map((step, idx) => {
+                    const isCurrent = isRunning && activeStepIndex === idx;
+                    const isDone = !isRunning && activeStepIndex >= steps.length ? true : activeStepIndex > idx;
+
+                    return (
+                        <Stack key={step.id} direction="row" alignItems="center" spacing={{ xs: 1.5, md: 2 }}>
+                            <Box
+                                sx={{
+                                    width: { xs: 125, md: 145 },
+                                    p: 2,
+                                    borderRadius: 3,
+                                    backgroundColor: (theme: any) =>
+                                        theme.palette.mode === "dark"
+                                            ? isCurrent
+                                                ? "rgba(59, 130, 246, 0.2)"
+                                                : "rgba(15, 23, 42, 0.85)"
+                                            : isCurrent
+                                            ? "rgba(31, 78, 121, 0.12)"
+                                            : "#FFFFFF",
+                                    border: (theme: any) =>
+                                        isCurrent
+                                            ? `2px solid ${step.color}`
+                                            : isDone
+                                            ? "1px solid rgba(34, 197, 94, 0.4)"
+                                            : theme.palette.mode === "dark"
+                                            ? "1px solid rgba(255, 255, 255, 0.08)"
+                                            : "1px solid rgba(0, 0, 0, 0.08)",
+                                    boxShadow: isCurrent
+                                        ? `0 0 20px ${step.color}55`
+                                        : "0 4px 12px rgba(0, 0, 0, 0.05)",
+                                    transform: isCurrent ? "scale(1.04)" : "none",
+                                    transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
+                                    textAlign: "center",
+                                }}
+                            >
+                                <Box
+                                    sx={{
+                                        width: 44,
+                                        height: 44,
+                                        mx: "auto",
+                                        mb: 1.2,
+                                        borderRadius: "50%",
+                                        display: "flex",
+                                        alignItems: "center",
+                                        justifyContent: "center",
+                                        bgcolor: `${step.color}20`,
+                                        color: step.color,
+                                    }}
+                                >
+                                    {getStepIcon(step.icon)}
+                                </Box>
+                                <Typography variant="caption" sx={{ fontWeight: 700, display: "block", fontSize: "0.8rem", mb: 0.3 }}>
+                                    {step.label}
+                                </Typography>
+                                <Typography variant="caption" sx={{ color: "text.secondary", fontSize: "0.72rem", display: "block" }}>
+                                    {step.tech}
+                                </Typography>
+                            </Box>
+
+                            {idx < steps.length - 1 && (
+                                <ArrowForwardRoundedIcon
+                                    sx={{
+                                        fontSize: 20,
+                                        color: activeStepIndex > idx ? "#22c55e" : "text.secondary",
+                                        opacity: activeStepIndex > idx ? 1 : 0.4,
+                                        transition: "all 0.2s ease",
+                                    }}
+                                />
+                            )}
+                        </Stack>
+                    );
+                })}
+            </Stack>
+        </Box>
+    );
+};

@@ -15,6 +15,7 @@ import LayersRoundedIcon from "@mui/icons-material/LayersRounded";
 import EmailRoundedIcon from "@mui/icons-material/EmailRounded";
 import DarkModeRoundedIcon from "@mui/icons-material/DarkModeRounded";
 import LightModeRoundedIcon from "@mui/icons-material/LightModeRounded";
+import HelpOutlineRoundedIcon from "@mui/icons-material/HelpOutlineRounded";
 import { Button } from "@components/Button";
 import { toggleTheme } from "@utils/toggleTheme";
 import { ThemeRegistry } from "@components/ThemeRegistry";
@@ -23,6 +24,7 @@ const navLinks = [
     { title: "Inicio", path: "/", icon: HomeRoundedIcon },
     { title: "Soluciones & Stack", path: "/about", icon: LayersRoundedIcon },
     { title: "Proyectos", path: "/projects", icon: CodeRoundedIcon },
+    { title: "FAQ", path: "/faq", icon: HelpOutlineRoundedIcon },
     { title: "Contacto", path: "/contact", icon: EmailRoundedIcon },
 ];
 

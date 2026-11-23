@@ -53,7 +53,7 @@ const engineeringPillars = [
 export const About: FC<AboutProps> = ({ hideExp }) => {
     return (
         <ThemeRegistry>
-            <S.AboutStyled id="ingenieria">
+            <S.AboutStyled id="especializacion">
                 <Container>
                     <FadeIn>
                         <Box sx={{ mb: 6 }}>
@@ -92,7 +92,7 @@ export const About: FC<AboutProps> = ({ hideExp }) => {
                                     mb: 2,
                                 }}
                             >
-                                Especialización Técnica & Enfoque de Ingeniería
+                                Especialización Técnica & Estándares de Calidad
                             </Typography>
                             <Typography
                                 variant="body1"
@@ -104,7 +104,7 @@ export const About: FC<AboutProps> = ({ hideExp }) => {
                                 }}
                             >
                                 Creemos que el software no solo debe funcionar hoy, sino ser fácil de mantener, seguro y
-                                escalable mañana. Aplicamos principios de ingeniería de software reconocidos internacionalmente.
+                                escalable mañana. Aplicamos estándares de desarrollo web y arquitectura limpia reconocidos internacionalmente.
                             </Typography>
                         </Box>
                     </FadeIn>

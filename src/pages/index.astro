@@ -5,25 +5,29 @@ import { Services } from "@modules/Services";
 import { About } from "@modules/About";
 import { Projects } from "@modules/Projects";
 import { LogosSlider } from "@modules/LogosSlider";
+import { AutomationSimulator } from "@modules/AutomationSimulator";
+import { WorkProcess } from "@modules/WorkProcess";
+import { ProjectEstimator } from "@modules/ProjectEstimator";
+import { FAQBanner } from "@modules/FAQ";
 import { Contact } from "@modules/Contact";
 
 import { HomepageData } from "@modules/Projects/data/HomepageData";
-import Chatbot from "@modules/ChatBot/ChatBox";
 ---
 
 <Layout
-    title="Ingeniería de Software, Automatizaciones & Soluciones con IA"
+    title="Desarrollo Full Stack, Automatizaciones & Soluciones con IA"
     description="Desarrollo de aplicaciones web escalables, flujos de automatización e integraciones con IA y WhatsApp para empresas de alto rendimiento."
 >
     <main class="page-content">
         <Hero client:only="react" />
         <LogosSlider client:only="react" />
         <Services client:only="react" />
+        <AutomationSimulator client:only="react" />
         <About client:only="react" />
+        <WorkProcess client:only="react" />
         <Projects data={HomepageData} client:only="react" />
+        <ProjectEstimator client:only="react" />
+        <FAQBanner client:only="react" />
         <Contact client:only="react" />
-        <div style="position: fixed; bottom: 24px; right: 24px; z-index: 1000;">
-            <Chatbot client:only="react" />
-        </div>
     </main>
 </Layout>
