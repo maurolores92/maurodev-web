@@ -1,3 +1,4 @@
+import type { Theme } from "@mui/material/styles";
 import { type FC } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -56,15 +57,15 @@ export const ArchitecturePanel: FC = () => {
                 sx={{
                     p: { xs: 2.5, sm: 3.5 },
                     borderRadius: "16px",
-                    background: (theme: any) =>
+                    background: (theme: Theme) =>
                         theme.palette.mode === "dark"
                             ? "linear-gradient(145deg, rgba(17, 24, 39, 0.95) 0%, rgba(10, 15, 29, 0.98) 100%)"
                             : "linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 100%)",
-                    border: (theme: any) =>
+                    border: (theme: Theme) =>
                         theme.palette.mode === "dark"
                             ? "1px solid rgba(255, 255, 255, 0.1)"
                             : "1px solid rgba(0, 0, 0, 0.08)",
-                    boxShadow: (theme: any) =>
+                    boxShadow: (theme: Theme) =>
                         theme.palette.mode === "dark"
                             ? "0 20px 45px rgba(0, 0, 0, 0.4)"
                             : "0 20px 40px rgba(31, 78, 121, 0.08)",
@@ -87,11 +88,11 @@ export const ArchitecturePanel: FC = () => {
                                     sx={{
                                         p: 2,
                                         borderRadius: "10px",
-                                        bgcolor: (theme: any) =>
+                                        bgcolor: (theme: Theme) =>
                                             theme.palette.mode === "dark"
                                                 ? "rgba(255, 255, 255, 0.03)"
                                                 : "rgba(0, 0, 0, 0.02)",
-                                        border: (theme: any) =>
+                                        border: (theme: Theme) =>
                                             theme.palette.mode === "dark"
                                                 ? "1px solid rgba(255, 255, 255, 0.06)"
                                                 : "1px solid rgba(0, 0, 0, 0.04)",
@@ -117,7 +118,7 @@ export const ArchitecturePanel: FC = () => {
                     </Grid>
 
                     {/* Tech Pills */}
-                    <Box sx={{ pt: 2, borderTop: (theme: any) => `1px solid ${theme.palette.divider}` }}>
+                    <Box sx={{ pt: 2, borderTop: (theme: Theme) => `1px solid ${theme.palette.divider}` }}>
                         <Typography variant="caption" sx={{ display: "block", color: "text.secondary", fontWeight: 600, mb: 1.5, letterSpacing: "0.05em", textTransform: "uppercase" }}>
                             Ecosistema de Tecnologías
                         </Typography>
@@ -131,11 +132,11 @@ export const ArchitecturePanel: FC = () => {
                                         borderRadius: "6px",
                                         fontWeight: 500,
                                         fontSize: "0.8rem",
-                                        border: (theme: any) =>
+                                        border: (theme: Theme) =>
                                             theme.palette.mode === "dark"
                                                 ? "1px solid rgba(255, 255, 255, 0.08)"
                                                 : "1px solid rgba(0, 0, 0, 0.08)",
-                                        bgcolor: (theme: any) =>
+                                        bgcolor: (theme: Theme) =>
                                             theme.palette.mode === "dark"
                                                 ? "rgba(255, 255, 255, 0.04)"
                                                 : "rgba(0, 0, 0, 0.02)",

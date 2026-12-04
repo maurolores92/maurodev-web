@@ -1,0 +1,520 @@
+---
+import type { GetStaticPaths } from "astro";
+import { Image } from "astro:assets";
+import Layout from "@layouts/Layout.astro";
+import {
+    PROJECTS,
+    PROJECT_CATEGORY_LABELS,
+    formatProjectDate,
+    type Project,
+} from "@data/projects";
+import { SITE } from "@data/site";
+
+export const getStaticPaths = (() =>
+    PROJECTS.map((project, index) => ({
+        params: { slug: project.slug },
+        props: {
+            project,
+            previous: PROJECTS[index - 1] ?? null,
+            next: PROJECTS[index + 1] ?? null,
+        },
+    }))) satisfies GetStaticPaths;
+
+type Props = {
+    project: Project;
+    previous: Project | null;
+    next: Project | null;
+};
+
+const { project, previous, next } = Astro.props;
+const categoryLabel = PROJECT_CATEGORY_LABELS[project.category];
+const pageUrl = new URL(`/projects/${project.slug}`, Astro.site ?? SITE.url).href;
+
+const schema = [
+    {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        name: project.title,
+        description: project.description,
+        url: pageUrl,
+        dateCreated: project.date,
+        genre: categoryLabel,
+        keywords: project.stack.join(", "),
+        creator: { "@id": `${SITE.url}/#person` },
+        sameAs: project.url,
+    },
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE.url}/` },
+            { "@type": "ListItem", position: 2, name: "Proyectos", item: `${SITE.url}/projects` },
+            { "@type": "ListItem", position: 3, name: project.title, item: pageUrl },
+        ],
+    },
+];
+---
+
+<Layout
+    title={`${project.title} — Caso de Estudio`}
+    description={project.summary}
+    image={project.image.src}
+    schema={schema}
+    type="article"
+>
+    <article class="case-study">
+        <div class="case-study__container">
+            <nav class="breadcrumbs" aria-label="Ruta de navegación">
+                <ol>
+                    <li><a href="/">Inicio</a></li>
+                    <li><a href="/projects">Proyectos</a></li>
+                    <li aria-current="page">{project.title}</li>
+                </ol>
+            </nav>
+
+            <header class="case-study__header">
+                <p class="eyebrow">{categoryLabel}</p>
+                <h1>{project.title}</h1>
+                <p class="lead">{project.description}</p>
+
+                <div class="case-study__actions">
+                    {project.url && (
+                        <a class="btn btn--primary" href={project.url} target="_blank" rel="noopener noreferrer">
+                            {project.urlLabel ?? "Visitar sitio"}
+                            <span class="visually-hidden"> (se abre en una pestaña nueva)</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    )}
+                    <a class={project.url ? "btn btn--ghost" : "btn btn--primary"} href="/contact">Quiero algo similar</a>
+                </div>
+            </header>
+
+            <figure class="case-study__media">
+                <Image
+                    src={project.image}
+                    alt={project.imageAlt}
+                    widths={[480, 800, 1200]}
+                    sizes="(max-width: 1100px) 100vw, 1100px"
+                    format="webp"
+                    quality={80}
+                    loading="eager"
+                    fetchpriority="high"
+                />
+            </figure>
+
+            <div class="case-study__grid">
+                <aside class="facts" aria-label="Ficha del proyecto">
+                    <dl>
+                        <div>
+                            <dt>Cliente</dt>
+                            <dd>{project.client}</dd>
+                        </div>
+                        {project.date && (
+                            <div>
+                                <dt>Fecha</dt>
+                                <dd><time datetime={project.date}>{formatProjectDate(project.date)}</time></dd>
+                            </div>
+                        )}
+                        <div>
+                            <dt>Impacto</dt>
+                            <dd class="facts__impact">{project.impact}</dd>
+                        </div>
+                        <div>
+                            <dt>Stack</dt>
+                            <dd>
+                                <ul class="tags">
+                                    {project.stack.map((tech) => <li>{tech}</li>)}
+                                </ul>
+                            </dd>
+                        </div>
+                    </dl>
+                </aside>
+
+                <div class="case-study__body">
+                    <section aria-labelledby="highlights-title">
+                        <h2 id="highlights-title">Lo que desarrollé</h2>
+                        <ul class="checklist">
+                            {project.highlights.map((item) => <li>{item}</li>)}
+                        </ul>
+                    </section>
+
+                    <section aria-labelledby="results-title">
+                        <h2 id="results-title">Resultados</h2>
+                        <ul class="results">
+                            {project.results.map((item) => <li>{item}</li>)}
+                        </ul>
+                    </section>
+                </div>
+            </div>
+
+            {project.gallery && project.gallery.length > 0 && (
+                <section class="gallery" aria-labelledby="gallery-title">
+                    <h2 id="gallery-title">Capturas del proyecto</h2>
+                    <div class="gallery__grid">
+                        {project.gallery.map((shot) => (
+                            <figure class="gallery__item">
+                                <Image
+                                    src={shot.image}
+                                    alt={shot.alt}
+                                    widths={[480, 800, 1200]}
+                                    sizes="(max-width: 900px) 100vw, 1100px"
+                                    format="webp"
+                                    quality={80}
+                                />
+                                <figcaption>{shot.caption}</figcaption>
+                            </figure>
+                        ))}
+                    </div>
+                </section>
+            )}
+
+            <section class="case-study__cta" aria-labelledby="cta-title">
+                <h2 id="cta-title">¿Necesitas un proyecto como este?</h2>
+                <p>Cuéntame tu idea y te respondo con una propuesta técnica y un presupuesto estimado.</p>
+                <a class="btn btn--primary" href="/contact">Iniciar proyecto</a>
+            </section>
+
+            <nav class="pager" aria-label="Otros proyectos">
+                {previous ? (
+                    <a href={`/projects/${previous.slug}`} rel="prev">
+                        <span>← Anterior</span>
+                        <strong>{previous.title}</strong>
+                    </a>
+                ) : <span />}
+                {next ? (
+                    <a href={`/projects/${next.slug}`} rel="next" class="pager__next">
+                        <span>Siguiente →</span>
+                        <strong>{next.title}</strong>
+                    </a>
+                ) : <span />}
+            </nav>
+        </div>
+    </article>
+</Layout>
+
+<style>
+    .case-study {
+        padding: 48px 0 96px;
+        color: var(--text-strong);
+    }
+
+    .case-study__container {
+        width: min(1100px, 100% - 32px);
+        margin-inline: auto;
+    }
+
+    .breadcrumbs ol {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        list-style: none;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+    }
+
+    .breadcrumbs li + li::before {
+        content: "/";
+        margin-right: 8px;
+        opacity: 0.6;
+    }
+
+    .breadcrumbs a:hover {
+        color: var(--accent);
+    }
+
+    .case-study__header {
+        max-width: 760px;
+        margin: 32px 0 40px;
+    }
+
+    .eyebrow {
+        display: inline-block;
+        margin-bottom: 12px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    h1 {
+        font-size: clamp(2.2rem, 5vw, 3.4rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 16px;
+    }
+
+    .lead {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        color: var(--text-muted);
+        letter-spacing: 0;
+    }
+
+    .case-study__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+        transform: translateY(-1px);
+    }
+
+    .btn--primary {
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        color: #ffffff;
+        box-shadow: 0 4px 14px rgba(31, 78, 121, 0.25);
+    }
+
+    .btn--ghost {
+        border: 1.5px solid var(--border);
+        color: var(--text-strong);
+    }
+
+    .btn--ghost:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+    }
+
+    .case-study__media {
+        margin-bottom: 48px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    .case-study__media img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .case-study__grid {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 48px;
+        align-items: start;
+    }
+
+    .facts {
+        position: sticky;
+        top: calc(var(--header-height) + 24px);
+        padding: 24px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+    }
+
+    .facts dl {
+        display: grid;
+        gap: 20px;
+    }
+
+    .facts dt {
+        margin-bottom: 4px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+    }
+
+    .facts dd {
+        font-weight: 600;
+    }
+
+    .facts__impact {
+        color: var(--success);
+    }
+
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        list-style: none;
+    }
+
+    .tags li {
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+        font-size: 0.78rem;
+        font-weight: 500;
+    }
+
+    .case-study__body {
+        display: grid;
+        gap: 40px;
+    }
+
+    .case-study__body h2,
+    .case-study__cta h2 {
+        font-size: clamp(1.5rem, 3vw, 1.9rem);
+        font-weight: 800;
+        margin-bottom: 18px;
+    }
+
+    .checklist,
+    .results {
+        display: grid;
+        gap: 12px;
+        list-style: none;
+    }
+
+    .checklist li,
+    .results li {
+        position: relative;
+        padding: 14px 16px 14px 48px;
+        border-radius: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        line-height: 1.5;
+    }
+
+    .checklist li::before,
+    .results li::before {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        translate: 0 -50%;
+        display: grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        font-size: 0.75rem;
+        font-weight: 800;
+    }
+
+    .checklist li::before {
+        content: "✓";
+        background: var(--accent-soft);
+        color: var(--accent);
+    }
+
+    .results li::before {
+        content: "↑";
+        background: var(--success-soft);
+        color: var(--success);
+    }
+
+    .gallery {
+        margin-top: 64px;
+    }
+
+    .gallery h2 {
+        font-size: clamp(1.5rem, 3vw, 1.9rem);
+        font-weight: 800;
+        margin-bottom: 24px;
+    }
+
+    .gallery__grid {
+        display: grid;
+        gap: 32px;
+    }
+
+    .gallery__item {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.16);
+    }
+
+    .gallery__item img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .gallery__item figcaption {
+        padding: 14px 18px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        border-top: 1px solid var(--border);
+    }
+
+    .case-study__cta {
+        margin-top: 64px;
+        padding: 40px 24px;
+        border-radius: 16px;
+        text-align: center;
+        background: var(--accent-soft);
+        border: 1px solid var(--border);
+    }
+
+    .case-study__cta p {
+        max-width: 520px;
+        margin: 0 auto 24px;
+        color: var(--text-muted);
+    }
+
+    .pager {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 48px;
+    }
+
+    .pager a {
+        display: grid;
+        gap: 4px;
+        padding: 18px 20px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        transition: border-color 0.2s ease;
+    }
+
+    .pager a:hover {
+        border-color: var(--accent);
+    }
+
+    .pager span {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+    }
+
+    .pager__next {
+        text-align: right;
+    }
+
+    @media (max-width: 900px) {
+        .case-study__grid {
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        .facts {
+            position: static;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .pager {
+            grid-template-columns: 1fr;
+        }
+
+        .pager__next {
+            text-align: left;
+        }
+    }
+</style>

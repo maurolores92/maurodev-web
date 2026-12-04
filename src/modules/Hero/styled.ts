@@ -1,7 +1,4 @@
 import styled from "@emotion/styled";
-import { Image } from "@static/images";
-import { Theme } from "@styles/colors";
-import { MediaQuery } from "@styles/mediaQuery";
 
 export const HeroWrapper = styled.section`
     position: relative;
@@ -38,39 +35,28 @@ export const HeroContent = styled.div`
     margin: 0 auto;
 `;
 
-export const HeroImageStyled = styled(Image)`
-    border-radius: 100%;
-    display: inline-block;
-    margin-bottom: 30px;
-    will-change: transform, filter;
-    box-shadow: 0 24px 80px rgba(47, 64, 255, 0.12);
-    animation: float 5.5s ease-in-out infinite;
-    transition: box-shadow 0.3s ease, filter 0.3s ease;
 
-    &:hover {
-        box-shadow: 0 28px 100px rgba(47, 64, 255, 0.18);
-        filter: brightness(1.02);
-    }
+export const HeroHeadline = styled.h1`
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    color: var(--text-default);
+`;
 
-    @keyframes float {
-        0%, 100% {
-            transform: translateY(0);
-        }
-        50% {
-            transform: translateY(-8px);
-        }
-    }
+export const HeroHighlight = styled.span`
+    display: block;
+    color: #1f4e79;
 
-    ${MediaQuery.max("md")} {
-        width: 200px;
-        height: 200px;
+    [data-theme="dark"] & {
+        color: #4f81bd;
     }
 `;
 
-export const PreHeading = styled.p`
-    color: ${Theme.textSecondary};
-`;
-
-export const HeroTitle = styled.h1`
-    margin-bottom: 20px;
+export const HeroLead = styled.p`
+    max-width: 640px;
+    margin: 0 auto 28px;
+    font-size: 1.05rem;
+    line-height: 1.6;
 `;

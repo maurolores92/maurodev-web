@@ -1,3 +1,4 @@
+import type { Theme } from "@mui/material/styles";
 import { useState, useCallback, useRef, type FC } from "react";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
@@ -59,15 +60,15 @@ export const AutomationSimulator: FC = () => {
                 id="simulador"
                 sx={{
                     py: { xs: 8, md: 12 },
-                    backgroundColor: (theme: any) =>
+                    backgroundColor: (theme: Theme) =>
                         theme.palette.mode === "dark"
                             ? "rgba(10, 15, 29, 0.75)"
                             : "rgba(241, 245, 249, 0.65)",
-                    borderTop: (theme: any) =>
+                    borderTop: (theme: Theme) =>
                         theme.palette.mode === "dark"
                             ? "1px solid rgba(255, 255, 255, 0.06)"
                             : "1px solid rgba(0, 0, 0, 0.06)",
-                    borderBottom: (theme: any) =>
+                    borderBottom: (theme: Theme) =>
                         theme.palette.mode === "dark"
                             ? "1px solid rgba(255, 255, 255, 0.06)"
                             : "1px solid rgba(0, 0, 0, 0.06)",
@@ -103,7 +104,7 @@ export const AutomationSimulator: FC = () => {
                             variant="body1"
                             sx={{ color: "text.secondary", maxWidth: 680, mx: "auto", fontSize: "1.02rem" }}
                         >
-                            Comprueba de forma interactiva cómo orquestamos APIs, agentes de IA,
+                            Comprueba de forma interactiva cómo orquesto APIs, agentes de IA,
                             flujos en n8n y bases de datos para responder a eventos en menos de 500ms.
                         </Typography>
                     </Box>

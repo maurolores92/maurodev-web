@@ -1,100 +1,111 @@
 ---
-import { NormalizeCSS } from "../styles/normalize";
-import { Global } from "@emotion/react";
+import "@fontsource-variable/inter";
+import "../styles/global.css";
 import { Preview } from "@static/images";
 import { Header } from "@modules/Header";
 import { Footer } from "@modules/Footer";
-import Chatbot from "@modules/ChatBot/ChatBox";
+import { Chatbot } from "@modules/ChatBot";
+import { SITE, buildSiteSchema } from "../data/site";
 
 interface Props {
     title: string;
     description: string;
+    /** Absolute or root-relative image for social previews. */
+    image?: string;
+    /** Extra JSON-LD objects for this page (FAQPage, CreativeWork, BreadcrumbList...). */
+    schema?: Record<string, unknown>[];
+    noindex?: boolean;
+    type?: "website" | "article";
 }
 
-const googleAnalyticsID = "G-R4GEWJJ1P7";
+const { title, description, image, schema = [], noindex = false, type = "website" } = Astro.props;
 
-const { title, description } = Astro.props;
+const site = Astro.site ?? new URL(SITE.url);
+const canonicalUrl = new URL(Astro.url.pathname, site).href;
+const socialImage = new URL(image ?? Preview.src, site).href;
+const fullTitle = `${title} | ${SITE.name}`;
+const jsonLd = [...buildSiteSchema(), ...schema];
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="stylesheet" href="/css/style.css" />
-        <link rel="icon" type="image/svg+xml" href="/favicon/favicon.ico?v=2" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
-        <meta name="generator" content={Astro.generator} />
+        <title>{fullTitle}</title>
         <meta name="description" content={description} />
+        <link rel="canonical" href={canonicalUrl} />
         <meta
             name="robots"
-            content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+            content={noindex
+                ? "noindex, follow"
+                : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"}
         />
-        <meta
-            name="keywords"
-            content="MauroDev, soluciones de software, desarrollo web full stack, React, TypeScript, Node.js, arquitectura de software, aplicaciones escalables"
-        />
-        <meta name="color-scheme" content="light dark" />
-        <meta property="og:url" content="https://maurodev.online" />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content={`${title} | MauroDev - Soluciones de Software`} />
-        <meta property="og:image" content={Preview.src} />
+        <meta name="author" content={SITE.author.name} />
+        <meta name="color-scheme" content="dark light" />
+        <meta name="theme-color" content="#0A0F1D" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
+        <meta name="generator" content={Astro.generator} />
+
+        <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+        <link rel="sitemap" href="/sitemap-index.xml" />
+
+        <!-- Open Graph / Twitter -->
+        <meta property="og:type" content={type} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:title" content={fullTitle} />
         <meta property="og:description" content={description} />
-        <meta property="og:site_name" content="MauroDev - Soluciones de Software" />
-        <meta property="og:locale" content="es_ES" />
+        <meta property="og:image" content={socialImage} />
+        <meta property="og:image:alt" content={`${SITE.name} — ${title}`} />
+        <meta property="og:site_name" content={SITE.name} />
+        <meta property="og:locale" content="es_AR" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${title} | MauroDev - Soluciones de Software`} />
+        <meta name="twitter:title" content={fullTitle} />
         <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={Preview.src} />
-        <link rel="canonical" href="https://www.maurodev.online/" />
-        <title>{title} | MauroDev - Soluciones de Software</title>
-        <Global client:only="react" styles={NormalizeCSS} />
-        <script type="application/ld+json">
-        {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "ProfessionalService",
-            "name": "MauroDev - Soluciones de Software",
-            "description": "Desarrollo de software de alto impacto, plataformas web escalables, código limpio y desarrollo full stack moderno.",
-            "url": "https://maurodev.online",
-            "areaServed": "Global",
-            "knowsAbout": [
-                "Full Stack Web Development",
-                "React",
-                "Next.js",
-                "TypeScript",
-                "Node.js",
-                "Software Architecture",
-                "Cloud Systems"
-            ],
-            "sameAs": [
-                "https://www.linkedin.com/in/maurolores92/",
-                "https://github.com/maurolores92"
-            ]
-        })}
-        </script>
-        <fragment set:html={`<script async src="https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsID}"></script>
-        <script>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', '${googleAnalyticsID}');
-        </script>`} />
-        <script is:inline>
-            (function () {
-                var theme = localStorage.getItem("theme") || "dark";
-                document.body.setAttribute("data-theme", theme);
-            })();
+        <meta name="twitter:image" content={socialImage} />
+
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+        <!-- Google Analytics (async, does not block rendering) -->
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.analyticsId}`}></script>
+        <script is:inline define:vars={{ analyticsId: SITE.analyticsId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
+            gtag("config", analyticsId);
         </script>
     </head>
-    <body data-theme="dark" style="min-height: 100vh; display: flex; flex-direction: column;">
-        <Header client:only="react" />
-        <div style="flex: 1 0 auto; width: 100%;">
-            <slot />
+    <body data-theme="dark">
+        <!-- Runs before first paint so the saved theme never flashes. -->
+        <script is:inline>
+            (function () {
+                var theme = "dark";
+                try {
+                    theme = localStorage.getItem("theme") === "light" ? "light" : "dark";
+                } catch (error) {}
+                document.body.setAttribute("data-theme", theme);
+                document.documentElement.style.colorScheme = theme;
+            })();
+        </script>
+
+        <a class="skip-link" href="#main-content">Saltar al contenido</a>
+
+        <Header currentPath={Astro.url.pathname} client:load />
+
+        <div class="page-shell">
+            <main id="main-content" class="page-content" tabindex="-1">
+                <slot />
+            </main>
         </div>
-        <Footer client:only="react" />
-        <div style="position: fixed; bottom: 24px; right: 24px; z-index: 1000;">
+
+        <Footer client:idle />
+
+        <div class="chatbot-dock">
             <Chatbot client:only="react" />
         </div>
     </body>

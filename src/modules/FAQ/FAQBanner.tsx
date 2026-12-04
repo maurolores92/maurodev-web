@@ -1,3 +1,4 @@
+import type { Theme } from "@mui/material/styles";
 import type { FC } from "react";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
@@ -14,7 +15,7 @@ export const FAQBanner: FC = () => {
             <Box
                 sx={{
                     py: { xs: 6, md: 8 },
-                    backgroundColor: (theme: any) =>
+                    backgroundColor: (theme: Theme) =>
                         theme.palette.mode === "dark"
                             ? "rgba(10, 15, 29, 0.6)"
                             : "rgba(241, 245, 249, 0.5)",
@@ -25,11 +26,11 @@ export const FAQBanner: FC = () => {
                         sx={{
                             p: { xs: 3.5, md: 5 },
                             borderRadius: 4,
-                            background: (theme: any) =>
+                            background: (theme: Theme) =>
                                 theme.palette.mode === "dark"
                                     ? "linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.85) 100%)"
                                     : "linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%)",
-                            border: (theme: any) =>
+                            border: (theme: Theme) =>
                                 theme.palette.mode === "dark"
                                     ? "1px solid rgba(59, 130, 246, 0.25)"
                                     : "1px solid rgba(31, 78, 121, 0.15)",
@@ -52,7 +53,7 @@ export const FAQBanner: FC = () => {
                                 ¿Tienes dudas sobre tiempos, costos o propiedad del código?
                             </Typography>
                             <Typography variant="body2" sx={{ color: "text.secondary", fontSize: "0.95rem", lineHeight: 1.6 }}>
-                                Respondemos todas las preguntas habituales de nuestros clientes: cómo trabajamos,
+                                Respondo las preguntas habituales de mis clientes: cómo trabajo,
                                 integración con tus sistemas actuales y soporte continuo.
                             </Typography>
                         </Box>

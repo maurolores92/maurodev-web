@@ -1,13 +1,24 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import { FAQList } from "@modules/FAQ";
+import Layout from "@layouts/Layout.astro";
+import { FAQList, FAQ_DATA } from "@modules/FAQ";
+
+const schema = [
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: FAQ_DATA.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: { "@type": "Answer", text: item.answer },
+        })),
+    },
+];
 ---
 
 <Layout
     title="Preguntas Frecuentes & Metodología de Trabajo"
-    description="Respuestas claras sobre tiempos de entrega, propiedad del código, integración de sistemas con IA y presupuestos en MauroDev."
+    description="Respuestas claras sobre tiempos de entrega, propiedad del código, integración de sistemas con IA y presupuestos."
+    schema={schema}
 >
-    <main class="page-content">
-        <FAQList client:only="react" />
-    </main>
+    <FAQList client:load />
 </Layout>

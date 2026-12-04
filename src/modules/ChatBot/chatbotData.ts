@@ -1,10 +1,6 @@
 import type { ChatNode } from "./types";
 
-export const WHATSAPP_NUMBER = "5491126882173";
-export const CONTACT_EMAIL = "mauricioloresdev@gmail.com";
-
-export const getWhatsAppUrl = (customText: string) =>
-    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(customText)}`;
+import { getMailtoUrl, getWhatsAppUrl } from "@data/site";
 
 export const CHAT_NODES: Record<string, ChatNode> = {
     welcome: {
@@ -12,7 +8,7 @@ export const CHAT_NODES: Record<string, ChatNode> = {
         title: "Asistente Virtual",
         badge: "MauroDev AI",
         message:
-            "¡Hola! 👋 Soy el asistente interactivo de **MauroDev**.\n\nNos especializamos en desarrollo de software full stack, automatización de procesos e integraciones con Inteligencia Artificial.\n\n¿En qué podemos ayudarte hoy?",
+            "¡Hola! 👋 Soy el asistente interactivo de **MauroDev**.\n\nMe especializo en desarrollo de software full stack, automatización de procesos e integraciones con Inteligencia Artificial.\n\n¿En qué puedo ayudarte hoy?",
         options: [
             {
                 label: "⚡ Automatizaciones de Procesos",
@@ -58,7 +54,7 @@ export const CHAT_NODES: Record<string, ChatNode> = {
         title: "Automatizaciones & Integraciones",
         badge: "Eficiencia Operativa",
         message:
-            "⚡ **Automatizaciones & Integraciones de Sistemas**\n\nConectamos tus plataformas y eliminamos tareas manuales repetitivas:\n\n• Flujos de integración con **n8n, Make y scripts en Python/Node.js**.\n• Sincronización bidireccional entre CRMs, ERPs, bases de datos y pasarelas de pago.\n• Manejo robusto de **Webhooks y APIs REST** con reintentos y tolerancia a fallos.\n• Reducción de hasta un 80% en horas de trabajo operativo manual.",
+            "⚡ **Automatizaciones & Integraciones de Sistemas**\n\nConecto tus plataformas y elimino tareas manuales repetitivas:\n\n• Flujos de integración con **n8n, Make y scripts en Python/Node.js**.\n• Sincronización bidireccional entre CRMs, ERPs, bases de datos y pasarelas de pago.\n• Manejo robusto de **Webhooks y APIs REST** con reintentos y tolerancia a fallos.\n• Reducción de hasta un 80% en horas de trabajo operativo manual.",
         options: [
             {
                 label: "📲 Hablar por WhatsApp sobre Automatizaciones",
@@ -86,7 +82,7 @@ export const CHAT_NODES: Record<string, ChatNode> = {
         title: "WhatsApp con IA & Agentes 24/7",
         badge: "Conversational AI",
         message:
-            "💬 **WhatsApp con Inteligencia Artificial**\n\nTransformamos tu canal de atención y ventas en un asistente que nunca duerme:\n\n• Conexión formal mediante **WhatsApp Cloud API** oficial de Meta.\n• Agentes autónomos potenciados por **GPT-4o, Claude o Gemini**.\n• Calificación automática de prospectos, respuestas precisas y agendamiento.\n• Entrenamiento con el catálogo, servicios y manuales de tu negocio.",
+            "💬 **WhatsApp con Inteligencia Artificial**\n\nTransformo tu canal de atención y ventas en un asistente que nunca duerme:\n\n• Conexión formal mediante **WhatsApp Cloud API** oficial de Meta.\n• Agentes autónomos potenciados por **GPT-4o, Claude o Gemini**.\n• Calificación automática de prospectos, respuestas precisas y agendamiento.\n• Entrenamiento con el catálogo, servicios y manuales de tu negocio.",
         options: [
             {
                 label: "📲 Probar Demo / Consultar por WhatsApp",
@@ -172,7 +168,7 @@ export const CHAT_NODES: Record<string, ChatNode> = {
         title: "Soluciones con IA Generativa",
         badge: "Deep AI Systems",
         message:
-            "🧠 **Soluciones con IA Generativa**\n\nIntegramos modelos de lenguaje de última generación en tus operaciones:\n\n• **Sistemas RAG** (Retrieval-Augmented Generation) sobre tus documentos y PDFs.\n• Búsqueda semántica sobre bases vectoriales (Pinecone, pgvector, Qdrant).\n• Automatización cognitiva para clasificación, análisis y resúmenes.\n• Máxima seguridad, confidencialidad y control total de tus datos.",
+            "🧠 **Soluciones con IA Generativa**\n\nIntegro modelos de lenguaje de última generación en tus operaciones:\n\n• **Sistemas RAG** (Retrieval-Augmented Generation) sobre tus documentos y PDFs.\n• Búsqueda semántica sobre bases vectoriales (Pinecone, pgvector, Qdrant).\n• Automatización cognitiva para clasificación, análisis y resúmenes.\n• Máxima seguridad, confidencialidad y control total de tus datos.",
         options: [
             {
                 label: "📲 Consultar viabilidad con Mauro",
@@ -200,7 +196,7 @@ export const CHAT_NODES: Record<string, ChatNode> = {
         title: "Catálogo de Soluciones",
         badge: "Servicios",
         message:
-            "Elige cualquiera de nuestras especialidades para conocer cómo podemos transformar tus operaciones:",
+            "Elige cualquiera de mis especialidades para conocer cómo puedo transformar tus operaciones:",
         options: [
             {
                 label: "⚡ Automatizaciones de Procesos",
@@ -270,7 +266,7 @@ export const CHAT_NODES: Record<string, ChatNode> = {
         title: "Contacto & Cotizaciones",
         badge: "Respuesta Inmediata",
         message:
-            "📅 **¿Listo para iniciar o cotizar tu proyecto?**\n\nElige el canal que te resulte más cómodo para comunicarnos. Respondemos en el día:",
+            "📅 **¿Listo para iniciar o cotizar tu proyecto?**\n\nElige el canal que te resulte más cómodo para comunicarnos. Respondo en el día:",
         options: [
             {
                 label: "💬 Chatear directamente por WhatsApp",
@@ -287,7 +283,7 @@ export const CHAT_NODES: Record<string, ChatNode> = {
             },
             {
                 label: "📧 Enviar correo electrónico",
-                url: `mailto:${CONTACT_EMAIL}?subject=Consulta%20de%20Proyecto%20-%20MauroDev`,
+                url: getMailtoUrl("Consulta de Proyecto - MauroDev"),
                 isExternal: true,
                 variant: "outlined",
                 iconType: "email",

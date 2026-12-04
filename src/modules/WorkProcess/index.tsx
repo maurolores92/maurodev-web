@@ -1,3 +1,4 @@
+import type { Theme } from "@mui/material/styles";
 import type { FC } from "react";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
@@ -18,7 +19,7 @@ const steps = [
         number: "01",
         title: "Diagnóstico & Arquitectura",
         description:
-            "Analizamos tu flujo actual y definimos el alcance técnico exacto. Sin sorpresas ni costos ocultos.",
+            "Analizo tu flujo actual y defino el alcance técnico exacto. Sin sorpresas ni costos ocultos.",
         deliverables: ["Alcance detallado", "Diagrama de flujo", "Selección de stack óptimo"],
         icon: SearchRoundedIcon,
         color: "#3B82F6",
@@ -27,7 +28,7 @@ const steps = [
         number: "02",
         title: "Prototipado & MVP Ágil",
         description:
-            "Creamos una primera versión funcional interactiva en los primeros días para validar la solución con feedback real.",
+            "Creo una primera versión funcional interactiva en los primeros días para validar la solución con feedback real.",
         deliverables: ["Demo navegable", "Validación de UX", "Alineación de objetivos"],
         icon: DesignServicesRoundedIcon,
         color: "#8B5CF6",
@@ -60,7 +61,7 @@ export const WorkProcess: FC = () => {
                 id="metodologia"
                 sx={{
                     py: { xs: 8, md: 12 },
-                    backgroundColor: (theme: any) =>
+                    backgroundColor: (theme: Theme) =>
                         theme.palette.mode === "dark" ? "#0A0F1D" : "#F8FAFC",
                 }}
             >
@@ -88,7 +89,7 @@ export const WorkProcess: FC = () => {
                                 mb: 1.5,
                             }}
                         >
-                            Cómo Trabajamos: De la Idea al Despliegue
+                            Cómo Trabajo: De la Idea al Despliegue
                         </Typography>
                         <Typography
                             variant="body1"
@@ -110,11 +111,11 @@ export const WorkProcess: FC = () => {
                                         borderRadius: 3.5,
                                         display: "flex",
                                         flexDirection: "column",
-                                        border: (theme: any) =>
+                                        border: (theme: Theme) =>
                                             theme.palette.mode === "dark"
                                                 ? "1px solid rgba(255, 255, 255, 0.08)"
                                                 : "1px solid rgba(0, 0, 0, 0.08)",
-                                        backgroundColor: (theme: any) =>
+                                        backgroundColor: (theme: Theme) =>
                                             theme.palette.mode === "dark"
                                                 ? "rgba(17, 24, 39, 0.75)"
                                                 : "#FFFFFF",
@@ -145,7 +146,7 @@ export const WorkProcess: FC = () => {
                                             variant="h4"
                                             sx={{
                                                 fontWeight: 900,
-                                                color: (theme: any) =>
+                                                color: (theme: Theme) =>
                                                     theme.palette.mode === "dark"
                                                         ? "rgba(255, 255, 255, 0.15)"
                                                         : "rgba(0, 0, 0, 0.12)",
@@ -163,7 +164,7 @@ export const WorkProcess: FC = () => {
                                         {st.description}
                                     </Typography>
 
-                                    <Box sx={{ pt: 2, borderTop: (theme: any) => `1px solid ${theme.palette.divider}` }}>
+                                    <Box sx={{ pt: 2, borderTop: (theme: Theme) => `1px solid ${theme.palette.divider}` }}>
                                         <Stack spacing={0.8}>
                                             {st.deliverables.map((d, dIdx) => (
                                                 <Stack key={dIdx} direction="row" spacing={0.8} alignItems="center">

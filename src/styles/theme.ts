@@ -22,10 +22,13 @@ export const getMuiTheme = (mode: "light" | "dark") =>
                 primary: mode === "dark" ? "#F9FAFB" : "#0F172A",
                 secondary: mode === "dark" ? "#94A3B8" : "#475569",
             },
+            success: { main: "#5BAE7E", contrastText: "#FFFFFF" },
+            warning: { main: "#E8C468", light: "#FBBF24" },
+            error: { main: "#D96C6C" },
             divider: mode === "dark" ? "rgba(255, 255, 255, 0.08)" : "rgba(0, 0, 0, 0.08)",
         },
         typography: {
-            fontFamily: `'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`,
+            fontFamily: `'Inter Variable', 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`,
             button: {
                 textTransform: "none",
                 fontWeight: 600,

@@ -1,40 +1,53 @@
-import React, { useEffect, useRef, type FC } from "react";
+import { useEffect, useRef, type FC, type ReactNode } from "react";
 import gsap from "gsap";
-import ScrollTrigger from "gsap/dist/ScrollTrigger";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 type FadeInProps = {
-    children: React.ReactNode;
-    delay?: number | string;
+    children: ReactNode;
+    delay?: number;
 };
 
-export const FadeIn: FC<FadeInProps> = ({ children, delay }) => {
-    const elementRef = useRef(null);
-    useEffect(() => {
-        gsap.registerPlugin(ScrollTrigger);
+const isInViewport = (element: HTMLElement) => {
+    const rect = element.getBoundingClientRect();
+    return rect.top < window.innerHeight && rect.bottom > 0;
+};
 
-        gsap.to(elementRef.current, {
-            opacity: 1,
+/**
+ * Reveals its content on scroll.
+ * Content is rendered visible (SEO, LCP, no-JS); only elements that start below the fold
+ * are animated, and nothing animates when the user prefers reduced motion.
+ */
+export const FadeIn: FC<FadeInProps> = ({ children, delay = 0 }) => {
+    const elementRef = useRef<HTMLDivElement | null>(null);
+
+    useEffect(() => {
+        const element = elementRef.current;
+        if (!element) return;
+
+        const prefersReducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+        if (prefersReducedMotion || isInViewport(element)) return;
+
+        gsap.registerPlugin(ScrollTrigger);
+        const tween = gsap.from(element, {
+            opacity: 0,
+            y: 20,
             duration: 0.5,
-            delay: delay || 0,
-            transform: "translateY(0)",
+            delay,
+            ease: "power2.out",
             scrollTrigger: {
-                trigger: elementRef.current,
+                trigger: element,
                 start: "top 90%",
-                end: "bottom 10%",
                 toggleActions: "play none none none",
             },
         });
-    }, []);
 
-    return (
-        <div
-            style={{
-                opacity: 0.001,
-                transform: "translateY(20px)",
-            }}
-            ref={elementRef}
-        >
-            {children}
-        </div>
-    );
+        return () => {
+            tween.scrollTrigger?.kill();
+            tween.kill();
+        };
+    }, [delay]);
+
+    return <div ref={elementRef}>{children}</div>;
 };

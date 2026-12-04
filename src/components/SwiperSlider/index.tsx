@@ -1,57 +1,33 @@
-import React, { type FC, useMemo } from "react";
-
+import { Children, type FC, type ReactNode, useMemo } from "react";
 import { SwiperSlide } from "swiper/react";
 import type { SwiperOptions, SwiperModule } from "swiper/types";
 import * as S from "./styled";
 
 type SwiperSliderProps = {
-    children: React.ReactNode;
-    modules: SwiperModule[] | undefined;
+    children: ReactNode;
+    modules?: SwiperModule[];
     options: SwiperOptions;
 };
 
 /**
- *  SwiperSlider based on the Swiper
+ * Slider based on Swiper.
  * @url https://swiperjs.com/react
  */
-export const SwiperSlider: FC<SwiperSliderProps> = ({
-    children,
-    options,
-    modules,
-    ...rest
-}) => {
-    /**
-     * If there is no children return null
-     */
-    if (!children) {
-        return null;
-    }
-
-    /**
-     * List of the children is unknown, so to keep better performance
-     * memorize the array of children
-     */
-    const memoChildren = useMemo(
+export const SwiperSlider: FC<SwiperSliderProps> = ({ children, options, modules }) => {
+    // Hooks must run before any early return (rules of hooks).
+    const slides = useMemo(
         () =>
-            React.Children.map(children, (child, index) => (
-                <SwiperSlide key={index} className="splide__slide">
-                    {child}
-                </SwiperSlide>
+            Children.map(children, (child, index) => (
+                <SwiperSlide key={index}>{child}</SwiperSlide>
             )),
         [children]
     );
 
+    if (!children) return null;
+
     return (
-        <S.SwiperStyled
-            // default values for the slider
-            modules={modules}
-            slidesPerView={3}
-            speed={4000}
-            spaceBetween={30}
-            {...options}
-            {...rest}
-        >
-            {memoChildren}
+        <S.SwiperStyled modules={modules} slidesPerView={3} speed={4000} spaceBetween={30} {...options}>
+            {slides}
         </S.SwiperStyled>
     );
 };

@@ -1,33 +1,31 @@
 ---
+import Layout from "@layouts/Layout.astro";
 import { Hero } from "@modules/Hero";
-import Layout from "../layouts/Layout.astro";
-import { Services } from "@modules/Services";
-import { About } from "@modules/About";
-import { Projects } from "@modules/Projects";
 import { LogosSlider } from "@modules/LogosSlider";
+import { Services } from "@modules/Services";
 import { AutomationSimulator } from "@modules/AutomationSimulator";
+import { About } from "@modules/About";
 import { WorkProcess } from "@modules/WorkProcess";
+import { Projects } from "@modules/Projects";
+import { getProjectCards } from "@modules/Projects/getProjectCards";
 import { ProjectEstimator } from "@modules/ProjectEstimator";
 import { FAQBanner } from "@modules/FAQ";
 import { Contact } from "@modules/Contact";
+import { FEATURED_PROJECTS } from "@data/projects";
+import { SITE } from "@data/site";
 
-import { HomepageData } from "@modules/Projects/data/HomepageData";
+const featuredProjects = await getProjectCards(FEATURED_PROJECTS);
 ---
 
-<Layout
-    title="Desarrollo Full Stack, Automatizaciones & Soluciones con IA"
-    description="Desarrollo de aplicaciones web escalables, flujos de automatización e integraciones con IA y WhatsApp para empresas de alto rendimiento."
->
-    <main class="page-content">
-        <Hero client:only="react" />
-        <LogosSlider client:only="react" />
-        <Services client:only="react" />
-        <AutomationSimulator client:only="react" />
-        <About client:only="react" />
-        <WorkProcess client:only="react" />
-        <Projects data={HomepageData} client:only="react" />
-        <ProjectEstimator client:only="react" />
-        <FAQBanner client:only="react" />
-        <Contact client:only="react" />
-    </main>
+<Layout title={SITE.tagline} description={SITE.description}>
+    <Hero client:load />
+    <LogosSlider client:idle />
+    <Services client:idle />
+    <AutomationSimulator client:idle />
+    <About client:idle />
+    <WorkProcess client:idle />
+    <Projects projects={featuredProjects} showAllLink client:idle />
+    <ProjectEstimator client:idle />
+    <FAQBanner client:idle />
+    <Contact client:idle />
 </Layout>

@@ -1,3 +1,4 @@
+import type { Theme } from "@mui/material/styles";
 import type { FC } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -65,7 +66,7 @@ export const PipelineVisualizer: FC<PipelineVisualizerProps> = ({
                                     width: { xs: 125, md: 145 },
                                     p: 2,
                                     borderRadius: 3,
-                                    backgroundColor: (theme: any) =>
+                                    backgroundColor: (theme: Theme) =>
                                         theme.palette.mode === "dark"
                                             ? isCurrent
                                                 ? "rgba(59, 130, 246, 0.2)"
@@ -73,7 +74,7 @@ export const PipelineVisualizer: FC<PipelineVisualizerProps> = ({
                                             : isCurrent
                                             ? "rgba(31, 78, 121, 0.12)"
                                             : "#FFFFFF",
-                                    border: (theme: any) =>
+                                    border: (theme: Theme) =>
                                         isCurrent
                                             ? `2px solid ${step.color}`
                                             : isDone

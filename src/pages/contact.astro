@@ -1,13 +1,11 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import { Contact as ContactModule } from "@modules/Contact";
+import Layout from "@layouts/Layout.astro";
+import { Contact } from "@modules/Contact";
 ---
 
 <Layout
     title="Contacto & Nuevos Proyectos"
-    description="Inicia tu proyecto de software y desarrollo web. Cuéntanos tu idea y recibe una propuesta técnica personalizada."
+    description="Inicia tu proyecto de software o desarrollo web. Cuéntame tu idea y recibe una propuesta técnica personalizada en menos de 24 horas."
 >
-    <main class="page-content">
-        <ContactModule client:only="react" />
-    </main>
+    <Contact headingLevel="h1" client:load />
 </Layout>

@@ -1,0 +1,250 @@
+/*
+ * Global styles: theme variables, reset and accessibility defaults.
+ * Rendered as static CSS (no JS needed), so the page is styled from the first paint.
+ * Palette values mirror the enums in src/styles/colors and the MUI theme in src/styles/theme.ts.
+ */
+
+/* ---------- Theme variables ---------- */
+:root {
+    --primary: #d5e0ec;
+    --secondary: #050a10;
+    --tertiary: #1b263b;
+    --bg-element: #ffffff;
+    --text-default: #050a10;
+    --text-secondary: #6b7d90;
+    --font-primary: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+    --header-height: 72px;
+
+    /* Tokens aligned with the MUI palette (src/styles/theme.ts) for static .astro pages. */
+    --surface: #ffffff;
+    --surface-muted: #f1f5f9;
+    --border: rgba(0, 0, 0, 0.08);
+    --accent: #1f4e79;
+    --accent-strong: #143350;
+    --accent-soft: rgba(31, 78, 121, 0.1);
+    --success: #2f855a;
+    --success-soft: rgba(91, 174, 126, 0.14);
+    --text-strong: #0f172a;
+    --text-muted: #475569;
+}
+
+[data-theme="dark"] {
+    --primary: #050a10;
+    --secondary: #ffffff;
+    --tertiary: #d5e0ec;
+    --bg-element: #0d1b2a;
+    --text-default: #ffffff;
+    --text-secondary: #d5e0ec;
+
+    --surface: #111827;
+    --surface-muted: #0f172a;
+    --border: rgba(255, 255, 255, 0.08);
+    --accent: #60a5fa;
+    --accent-strong: #93c5fd;
+    --accent-soft: rgba(96, 165, 250, 0.12);
+    --success: #5bae7e;
+    --success-soft: rgba(91, 174, 126, 0.15);
+    --text-strong: #f9fafb;
+    --text-muted: #94a3b8;
+}
+
+body[data-theme="light"] {
+    color-scheme: light;
+    background-color: #f8fafc;
+}
+
+body[data-theme="dark"] {
+    color-scheme: dark;
+    background-color: #0a0f1d;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: var(--header-height);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    font-family: var(--font-primary);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    color: var(--text-default);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body[data-theme="dark"] [data-theme-el="light"],
+body[data-theme="light"] [data-theme-el="dark"] {
+    display: none;
+}
+
+body[data-theme="dark"] img[data-icon="true"] {
+    filter: invert(1);
+}
+
+main {
+    display: block;
+}
+
+a {
+    background-color: transparent;
+    color: inherit;
+    text-decoration: none;
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+img {
+    border-style: none;
+    object-fit: cover;
+    height: auto;
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+    font: inherit;
+}
+
+strong {
+    font-weight: 700;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+h1 { font-size: 50px; }
+h2 { font-size: 45px; }
+h3 { font-size: 35px; }
+h4 { font-size: 25px; }
+h5 { font-size: 20px; }
+h6 { font-size: 18px; }
+
+@media (max-width: 992px) {
+    h1 { font-size: 40px; }
+    h2 { font-size: 35px; }
+    h3 { font-size: 30px; }
+    h6 { font-size: 15px; }
+}
+
+p {
+    font-size: 16px;
+    line-height: 25px;
+    letter-spacing: 0.2px;
+    color: var(--text-secondary);
+    text-wrap: pretty;
+}
+
+::selection {
+    background-color: #1f4e79;
+    color: #ffffff;
+}
+
+/* ---------- Accessibility ---------- */
+:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 2000;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #1f4e79;
+    color: #ffffff;
+    font-weight: 600;
+    transform: translateY(-200%);
+    transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ---------- Scrollbar ---------- */
+html {
+    scrollbar-color: rgba(120, 140, 160, 0.4) transparent;
+    scrollbar-width: thin;
+}
+
+/* ---------- Layout ---------- */
+.page-shell {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+.chatbot-dock {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1000;
+}

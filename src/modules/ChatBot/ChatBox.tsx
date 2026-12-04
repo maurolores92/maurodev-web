@@ -21,12 +21,16 @@ const createInitialBotMessage = (): MessageItem => ({
 
 export const Chatbot = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const [hasBeenClosed, setHasBeenClosed] = useState(false);
     const [currentNodeId, setCurrentNodeId] = useState<string>("welcome");
     const [isTyping, setIsTyping] = useState<boolean>(false);
     const [messages, setMessages] = useState<MessageItem[]>([createInitialBotMessage()]);
 
     const handleToggle = useCallback(() => {
-        setIsOpen((prev) => !prev);
+        setIsOpen((prev) => {
+            if (prev) setHasBeenClosed(true);
+            return !prev;
+        });
     }, []);
 
     const handleReset = useCallback(() => {
@@ -101,7 +105,7 @@ export const Chatbot = () => {
                         </Box>
                     </Fade>
                 ) : (
-                    <ChatTrigger onClick={handleToggle} />
+                    <ChatTrigger onClick={handleToggle} autoFocus={hasBeenClosed} />
                 )}
             </Box>
         </ThemeRegistry>

@@ -22,7 +22,7 @@ export const servicesData: ServiceItem[] = [
         title: "Automatizaciones & Integraciones de Sistemas",
         category: "WORKFLOWS & APIS",
         description:
-            "Conectamos tus herramientas y plataformas para erradicar tareas repetitivas, sincronizar datos en tiempo real y reducir costos operativos.",
+            "Conecto tus herramientas y plataformas para erradicar tareas repetitivas, sincronizar datos en tiempo real y reducir costos operativos.",
         icon: HubRoundedIcon,
         badgeColor: "#60A5FA",
         highlights: [
@@ -86,7 +86,7 @@ export const servicesData: ServiceItem[] = [
         title: "Aplicaciones con IA & Soluciones Cognitivas",
         category: "AI ENGINEERING",
         description:
-            "Integramos inteligencia artificial generativa y cognitiva en el core de tu negocio para multiplicar la productividad de tu equipo.",
+            "Integro inteligencia artificial generativa y cognitiva en el core de tu negocio para multiplicar la productividad de tu equipo.",
         icon: AutoAwesomeRoundedIcon,
         badgeColor: "#A855F7",
         highlights: [

@@ -1,17 +1,11 @@
-import { type FC, useEffect, useRef } from "react";
+import { type FC, useEffect, useId, useRef } from "react";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
-import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import IconButton from "@mui/material/IconButton";
-import Avatar from "@mui/material/Avatar";
-import Tooltip from "@mui/material/Tooltip";
-import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
-import RestartAltRoundedIcon from "@mui/icons-material/RestartAltRounded";
-import SmartToyRoundedIcon from "@mui/icons-material/SmartToyRounded";
-import type { Theme } from "@mui/material/styles";
+import { alpha, type Theme } from "@mui/material/styles";
 import { ChatMessageItem } from "./ChatMessageItem";
 import { ChatOptions } from "./ChatOptions";
+import { ChatWindowHeader } from "./ChatWindowHeader";
 import type { MessageItem, ChatOption } from "./types";
 
 interface ChatWindowProps {
@@ -31,204 +25,86 @@ export const ChatWindow: FC<ChatWindowProps> = ({
     onReset,
     onSelectOption,
 }) => {
+    const titleId = useId();
     const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
-        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        messagesEndRef.current?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "nearest" });
     }, [messages, currentOptions, isTyping]);
+
+    // Close with Escape, like any other dialog.
+    useEffect(() => {
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") onClose();
+        };
+        document.addEventListener("keydown", handleKeyDown);
+        return () => document.removeEventListener("keydown", handleKeyDown);
+    }, [onClose]);
 
     return (
         <Paper
+            role="dialog"
+            aria-labelledby={titleId}
             elevation={16}
             sx={{
                 width: { xs: "calc(100vw - 32px)", sm: 390 },
                 maxWidth: 420,
-                height: { xs: "min(560px, calc(100vh - 120px))", sm: 580 },
+                height: { xs: "min(560px, calc(100dvh - 120px))", sm: 580 },
                 display: "flex",
                 flexDirection: "column",
                 borderRadius: 3.5,
                 overflow: "hidden",
-                border: (theme: Theme) =>
-                    theme.palette.mode === "dark"
-                        ? "1px solid rgba(255, 255, 255, 0.12)"
-                        : "1px solid rgba(0, 0, 0, 0.08)",
-                backgroundColor: (theme: Theme) =>
-                    theme.palette.mode === "dark"
-                        ? "rgba(10, 15, 29, 0.96)"
-                        : "rgba(255, 255, 255, 0.98)",
+                border: (theme: Theme) => `1px solid ${alpha(theme.palette.text.primary, 0.1)}`,
+                backgroundColor: (theme: Theme) => alpha(theme.palette.background.default, 0.97),
                 backdropFilter: "blur(20px)",
                 boxShadow: (theme: Theme) =>
                     theme.palette.mode === "dark"
-                        ? "0 24px 56px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05)"
-                        : "0 20px 48px rgba(31, 78, 121, 0.22)",
+                        ? `0 24px 56px ${alpha("#000", 0.6)}`
+                        : `0 20px 48px ${alpha(theme.palette.primary.main, 0.22)}`,
             }}
         >
-            {/* Header */}
-            <Box
-                sx={{
-                    px: 2,
-                    py: 1.6,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    borderBottom: (theme: Theme) =>
-                        theme.palette.mode === "dark"
-                            ? "1px solid rgba(255, 255, 255, 0.08)"
-                            : "1px solid rgba(0, 0, 0, 0.06)",
-                    background: (theme: Theme) =>
-                        theme.palette.mode === "dark"
-                            ? "linear-gradient(180deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.5) 100%)"
-                            : "linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%)",
-                }}
-            >
-                <Stack direction="row" spacing={1.5} alignItems="center">
-                    <Avatar
-                        sx={{
-                            width: 38,
-                            height: 38,
-                            bgcolor: (theme: Theme) =>
-                                theme.palette.mode === "dark" ? "#2563EB" : "#1F4E79",
-                            color: "#FFFFFF",
-                            boxShadow: "0 2px 8px rgba(37, 99, 235, 0.4)",
-                        }}
-                    >
-                        <SmartToyRoundedIcon sx={{ fontSize: 22 }} />
-                    </Avatar>
-                    <Box>
-                        <Typography
-                            variant="subtitle2"
-                            sx={{ fontWeight: 700, fontSize: "0.92rem", lineHeight: 1.2 }}
-                        >
-                            MauroDev Assistant
-                        </Typography>
-                        <Stack direction="row" spacing={0.8} alignItems="center" sx={{ mt: 0.3 }}>
-                            <Box
-                                sx={{
-                                    width: 8,
-                                    height: 8,
-                                    borderRadius: "50%",
-                                    bgcolor: "#22c55e",
-                                }}
-                            />
-                            <Typography
-                                variant="caption"
-                                sx={{
-                                    fontSize: "0.72rem",
-                                    color: (theme: Theme) =>
-                                        theme.palette.mode === "dark" ? "#94A3B8" : "#64748B",
-                                    fontWeight: 500,
-                                }}
-                            >
-                                En línea • Respuestas 0ms
-                            </Typography>
-                        </Stack>
-                    </Box>
-                </Stack>
+            <ChatWindowHeader titleId={titleId} onClose={onClose} onReset={onReset} />
 
-                <Stack direction="row" spacing={0.5}>
-                    <Tooltip title="Reiniciar conversación">
-                        <IconButton
-                            size="small"
-                            onClick={onReset}
-                            sx={{
-                                color: (theme: Theme) =>
-                                    theme.palette.mode === "dark" ? "#94A3B8" : "#64748B",
-                                "&:hover": {
-                                    color: (theme: Theme) =>
-                                        theme.palette.mode === "dark" ? "#FFFFFF" : "#0F172A",
-                                },
-                            }}
-                        >
-                            <RestartAltRoundedIcon fontSize="small" />
-                        </IconButton>
-                    </Tooltip>
-                    <Tooltip title="Cerrar chat">
-                        <IconButton
-                            size="small"
-                            onClick={onClose}
-                            sx={{
-                                color: (theme: Theme) =>
-                                    theme.palette.mode === "dark" ? "#94A3B8" : "#64748B",
-                                "&:hover": {
-                                    color: (theme: Theme) =>
-                                        theme.palette.mode === "dark" ? "#FFFFFF" : "#0F172A",
-                                },
-                            }}
-                        >
-                            <CloseRoundedIcon fontSize="small" />
-                        </IconButton>
-                    </Tooltip>
-                </Stack>
-            </Box>
-
-            {/* Messages Body */}
             <Box
+                role="log"
+                aria-live="polite"
+                aria-label="Conversación"
                 sx={{
                     flex: 1,
                     overflowY: "auto",
+                    overscrollBehavior: "contain",
                     p: 2,
                     display: "flex",
                     flexDirection: "column",
-                    "&::-webkit-scrollbar": { width: 6 },
-                    "&::-webkit-scrollbar-thumb": {
-                        backgroundColor: (theme: Theme) =>
-                            theme.palette.mode === "dark"
-                                ? "rgba(255, 255, 255, 0.15)"
-                                : "rgba(0, 0, 0, 0.15)",
-                        borderRadius: 3,
-                    },
+                    scrollbarWidth: "thin",
                 }}
             >
-                {messages.map((msg) => (
-                    <ChatMessageItem key={msg.id} message={msg} />
+                {messages.map((message) => (
+                    <ChatMessageItem key={message.id} message={message} />
                 ))}
 
                 {isTyping && (
-                    <Typography
-                        variant="caption"
-                        sx={{
-                            fontStyle: "italic",
-                            color: "text.secondary",
-                            ml: 5,
-                            mb: 1,
-                        }}
-                    >
+                    <Typography variant="caption" sx={{ fontStyle: "italic", color: "text.secondary", ml: 5, mb: 1 }}>
                         Escribiendo...
                     </Typography>
                 )}
 
-                <ChatOptions
-                    options={currentOptions}
-                    onSelectOption={onSelectOption}
-                />
+                <ChatOptions options={currentOptions} onSelectOption={onSelectOption} />
 
                 <div ref={messagesEndRef} />
             </Box>
 
-            {/* Footer */}
             <Box
                 sx={{
                     py: 1,
                     px: 2,
-                    borderTop: (theme: Theme) =>
-                        theme.palette.mode === "dark"
-                            ? "1px solid rgba(255, 255, 255, 0.06)"
-                            : "1px solid rgba(0, 0, 0, 0.05)",
+                    borderTop: (theme: Theme) => `1px solid ${theme.palette.divider}`,
                     textAlign: "center",
-                    backgroundColor: (theme: Theme) =>
-                        theme.palette.mode === "dark"
-                            ? "rgba(15, 23, 42, 0.4)"
-                            : "rgba(248, 250, 252, 0.8)",
+                    backgroundColor: (theme: Theme) => alpha(theme.palette.background.paper, 0.4),
                 }}
             >
-                <Typography
-                    variant="caption"
-                    sx={{
-                        fontSize: "0.68rem",
-                        color: (theme: Theme) =>
-                            theme.palette.mode === "dark" ? "#64748B" : "#94A3B8",
-                    }}
-                >
+                <Typography variant="caption" sx={{ fontSize: "0.68rem", color: "text.secondary" }}>
                     MauroDev • Soluciones de Software, Automatizaciones & IA
                 </Typography>
             </Box>

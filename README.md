@@ -1,88 +1,62 @@
-# MauroDev Portfolio
+# MauroDev — Sitio profesional
 
-Portfolio profesional desarrollado con Astro, React y TypeScript.
+Sitio de presentación y portfolio de **Mauricio Lores**, desarrollador full stack: aplicaciones web, automatizaciones e integraciones con IA y WhatsApp.
 
-Este proyecto fue diseñado con foco en rendimiento, SEO avanzado, experiencia de usuario moderna y animaciones interactivas.
+🌐 https://codewithmauricio.tech
 
 ---
 
-## 🚀 Tecnologías Utilizadas
+## 🚀 Stack
 
-- Astro
-- React
-- TypeScript
-- GSAP
-- Material UI
-- Bootstrap
-- Firebase
-- Contentful CMS
-- React Hook Form
-- Zod
-- Swiper
-- Axios
+- **Astro 4** (sitio estático) + **React 18** como islas renderizadas en el servidor
+- **TypeScript** estricto
+- **Material UI 5** + **Emotion**
+- **GSAP** (animaciones al hacer scroll) y **Swiper**
+- **React Hook Form** + **Zod** (formulario de contacto vía EmailJS)
+- **@astrojs/sitemap**, `astro:assets` (imágenes WebP responsive)
+- **pnpm** como gestor de paquetes
 
 ---
 
 ## ✨ Características
 
-- SEO optimizado
-- Diseño totalmente responsive
-- Animaciones modernas con GSAP y AOS
-- Arquitectura híbrida Astro + React
-- Componentes dinámicos
-- Optimización de rendimiento
-- Formularios con validación avanzada
-- Integración con CMS
-- UI/UX moderna e interactiva
-- Compresión y optimización de assets
+- HTML completo generado en el build: contenido indexable y visible sin esperar al JavaScript
+- Casos de estudio con página propia por proyecto (`/projects/[slug]`) y filtro por categoría
+- Modo claro / oscuro persistente, sin parpadeo al cargar
+- Estimador interactivo de proyectos y asistente de chat con derivación a WhatsApp
+- Accesibilidad: skip link, foco visible, `aria-current`, controles operables con teclado y soporte de `prefers-reduced-motion`
+- SEO técnico: canonical por página, Open Graph, JSON-LD (`Person`, `ProfessionalService`, `FAQPage`, `CreativeWork`, `BreadcrumbList`), sitemap y `robots.txt`
+- Página 404 personalizada
 
 ---
 
-## ⚡ Enfoque en Performance
+## 📁 Estructura
 
-El proyecto fue desarrollado priorizando:
+```text
+src/
+├── pages/        # Rutas (index, about, projects, projects/[slug], faq, contact, 404)
+├── layouts/      # Layout.astro: SEO, tema, Header, Footer y ChatBot
+├── data/         # site.ts (identidad, contacto, JSON-LD) y projects.ts (proyectos)
+├── modules/      # Secciones de página (Hero, Services, About, Projects, Contact, FAQ...)
+├── components/   # Componentes reutilizables
+├── styles/       # global.css, tema MUI, colores y breakpoints
+├── utils/        # FadeIn, useThemeMode, toggleTheme
+└── static/       # Imágenes (WebP) y logos SVG
+```
 
-- Carga rápida
-- Optimización SEO
-- Arquitectura escalable
-- Generación estática con Astro
-- Optimización de recursos
-- Lazy loading
-- Sitemap automático
-- Buenas prácticas frontend
-
----
-
-## 🎨 Animaciones e Interfaz
-
-La experiencia visual incluye:
-
-- Animaciones avanzadas con GSAP
-- Scroll animations
-- Sliders interactivos
-- Efectos modernos UI
-- Componentes responsivos
-- Experiencia fluida en desktop y mobile
+Para agregar un proyecto: suma la captura en `src/static/images/`, expórtala en `src/static/images/index.tsx` y agrega el objeto en `src/data/projects.ts`. La página del caso de estudio se genera sola.
 
 ---
 
-## 🔍 SEO Optimizado
-
-El sitio fue construido siguiendo estrategias modernas de SEO:
-
-- HTML semántico
-- Sitemap automático
-- Metadatos optimizados
-- Mobile First
-- Accesibilidad mejorada
-- Optimización de velocidad
-- Buenas prácticas Core Web Vitals
-
----
-
-## 📦 Instalación
-
-Clonar el repositorio:
+## 📦 Instalación y uso
 
 ```bash
 git clone https://github.com/maurolores92/maurodev-web.git
+cd maurodev-web
+pnpm install
+pnpm dev       # servidor de desarrollo
+pnpm build     # astro check + build estático en dist/
+pnpm preview   # previsualizar el build
+```
+
+El build se sirve con nginx (`nginx.conf`): archivos precomprimidos (`gzip_static`), caché inmutable para `/_astro/` y página 404.

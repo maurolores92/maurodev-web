@@ -3,11 +3,13 @@ import * as S from "./styled";
 import { Navigation } from "@components/Navigation";
 import type { FC } from "react";
 
-export const Header: FC = () => {
-    return (
-        <S.HeaderStyled>
-            <Logo />
-            <Navigation />
-        </S.HeaderStyled>
-    );
+type HeaderProps = {
+    currentPath?: string;
 };
+
+export const Header: FC<HeaderProps> = ({ currentPath }) => (
+    <S.HeaderStyled>
+        <Logo />
+        <Navigation currentPath={currentPath} />
+    </S.HeaderStyled>
+);

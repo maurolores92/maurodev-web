@@ -1,17 +1,15 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Layout from "@layouts/Layout.astro";
 import { Services } from "@modules/Services";
-import { About as AboutModule } from "@modules/About";
+import { About } from "@modules/About";
 import { TechEcosystem } from "@modules/About/TechEcosystem";
 ---
 
 <Layout
     title="Servicios, Desarrollo Web & Ecosistema Tecnológico"
-    description="Ecosistema tecnológico, servicios de desarrollo de software, automatizaciones, WhatsApp con IA y arquitectura de sistemas."
+    description="Servicios de desarrollo de software, automatizaciones, WhatsApp con IA y el stack tecnológico con el que construyo cada proyecto."
 >
-    <main class="page-content">
-        <Services client:only="react" />
-        <AboutModule hideExp={true} client:only="react" />
-        <TechEcosystem client:only="react" />
-    </main>
+    <Services headingLevel="h1" client:load />
+    <About hideEcosystemLink client:idle />
+    <TechEcosystem client:idle />
 </Layout>

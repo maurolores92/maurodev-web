@@ -2,9 +2,7 @@ import { Swiper } from "swiper/react";
 import styled from "@emotion/styled";
 import "swiper/css";
 
-export const SwiperStyled = styled(Swiper)<{
-    slidesPerView: any;
-}>`
+export const SwiperStyled = styled(Swiper)`
     overflow: hidden;
     width: 100%;
 

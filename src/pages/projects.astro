@@ -1,14 +1,35 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import { Projects as ProjectsModule } from "@modules/Projects";
-import { ProjectsData } from "@modules/Projects/data/ProjectsData";
+import Layout from "@layouts/Layout.astro";
+import { Projects } from "@modules/Projects";
+import { getProjectCards } from "@modules/Projects/getProjectCards";
+import { PROJECTS } from "@data/projects";
+import { SITE } from "@data/site";
+
+const projects = await getProjectCards(PROJECTS);
+
+const schema = [
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "Proyectos & Casos de Éxito",
+        url: `${SITE.url}/projects`,
+        mainEntity: {
+            "@type": "ItemList",
+            itemListElement: PROJECTS.map((project, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                url: `${SITE.url}/projects/${project.slug}`,
+                name: project.title,
+            })),
+        },
+    },
+];
 ---
 
 <Layout
     title="Proyectos & Casos de Éxito"
-    description="Explora nuestra cartera de plataformas web empresariales, aplicaciones SaaS, arquitecturas frontend y desarrollo full stack."
+    description="Casos de estudio de plataformas web, eCommerce, dashboards y sitios corporativos desarrollados para clientes de Argentina y Estados Unidos."
+    schema={schema}
 >
-    <main class="page-content">
-        <ProjectsModule data={ProjectsData} client:only="react" />
-    </main>
+    <Projects projects={projects} headingLevel="h1" showFilters client:load />
 </Layout>

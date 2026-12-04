@@ -1,0 +1,95 @@
+---
+import Layout from "@layouts/Layout.astro";
+import { NAV_LINKS } from "@components/Navigation/navLinks";
+
+const suggestions = NAV_LINKS.filter((link) => link.path !== "/");
+---
+
+<Layout
+    title="Página no encontrada"
+    description="La página que buscas no existe o fue movida."
+    noindex
+>
+    <section class="not-found" aria-labelledby="not-found-title">
+        <p class="not-found__code" aria-hidden="true">404</p>
+        <h1 id="not-found-title">Esta página no existe</h1>
+        <p class="not-found__lead">
+            Puede que el enlace esté roto o que la página haya cambiado de lugar. Estas secciones
+            te pueden servir:
+        </p>
+
+        <ul class="not-found__links">
+            {suggestions.map((link) => (
+                <li><a href={link.path}>{link.title}</a></li>
+            ))}
+        </ul>
+
+        <a class="not-found__home" href="/">Volver al inicio</a>
+    </section>
+</Layout>
+
+<style>
+    .not-found {
+        width: min(720px, 100% - 32px);
+        margin: 0 auto;
+        padding: 96px 0 120px;
+        text-align: center;
+        color: var(--text-strong);
+    }
+
+    .not-found__code {
+        font-size: clamp(5rem, 18vw, 9rem);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        background: linear-gradient(135deg, #60a5fa 0%, #1f4e79 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 16px;
+    }
+
+    h1 {
+        font-size: clamp(1.8rem, 4vw, 2.4rem);
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .not-found__lead {
+        color: var(--text-muted);
+        margin-bottom: 32px;
+    }
+
+    .not-found__links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        list-style: none;
+        margin-bottom: 40px;
+    }
+
+    .not-found__links a {
+        display: inline-block;
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        font-weight: 600;
+        transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .not-found__links a:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+    }
+
+    .not-found__home {
+        display: inline-block;
+        padding: 12px 28px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        color: #ffffff;
+        font-weight: 600;
+    }
+</style>

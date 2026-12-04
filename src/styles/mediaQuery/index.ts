@@ -25,7 +25,7 @@ export const MediaQuery = {
      * @returns @media (max-width: 991px)
      */
     max: (breakpoint: BreakpointKey) =>
-        `@media (max-width: ${Breakpoints[breakpoint]}px)`,
+        `@media (max-width: ${Breakpoints[breakpoint] - 0.02}px)`,
 
     /**
      *
@@ -33,5 +33,5 @@ export const MediaQuery = {
      * @returns @media (min-width: 768px) and (max-width: 991px)
      */
     between: (minBreakpoint: BreakpointKey, maxBreakpoint: BreakpointKey) =>
-        `@media (min-width: ${Breakpoints[minBreakpoint]}px) and (max-width: ${Breakpoints[maxBreakpoint]}px)`,
+        `@media (min-width: ${Breakpoints[minBreakpoint]}px) and (max-width: ${Breakpoints[maxBreakpoint] - 0.02}px)`,
 };

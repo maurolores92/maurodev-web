@@ -1,15 +1,21 @@
+export const THEME_STORAGE_KEY = "theme";
+
 /**
- * Toggle theme between light and dark
- * save theme to local storage
+ * Toggle the site theme between light and dark and persist the choice.
  *
- * @exmaple
- *
- * <button onClick={toggleTheme}>Toggle theme</button>
+ * @example
+ * <button onClick={toggleTheme}>Cambiar tema</button>
  */
 export const toggleTheme = () => {
     if (typeof window === "undefined") return;
-    const body = document.body;
-    let theme = body.dataset.theme === "dark" ? "light" : "dark";
-    body.setAttribute("data-theme", theme);
-    window.localStorage.setItem("theme", theme);
+
+    const nextTheme = document.body.dataset.theme === "dark" ? "light" : "dark";
+    document.body.setAttribute("data-theme", nextTheme);
+    document.documentElement.style.colorScheme = nextTheme;
+
+    try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    } catch {
+        // Storage can be unavailable (private mode); the theme still applies for this visit.
+    }
 };

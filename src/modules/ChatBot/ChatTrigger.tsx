@@ -32,9 +32,11 @@ const floatAnimation = keyframes`
 
 interface ChatTriggerProps {
     onClick: () => void;
+    /** Return keyboard focus here after the chat window closes. */
+    autoFocus?: boolean;
 }
 
-export const ChatTrigger: FC<ChatTriggerProps> = ({ onClick }) => {
+export const ChatTrigger: FC<ChatTriggerProps> = ({ onClick, autoFocus = false }) => {
     return (
         <Tooltip title="Asistente Virtual MauroDev • En línea" placement="left" arrow>
             <Box
@@ -63,6 +65,8 @@ export const ChatTrigger: FC<ChatTriggerProps> = ({ onClick }) => {
                 <Fab
                     color="primary"
                     aria-label="Abrir asistente interactivo"
+                    aria-haspopup="dialog"
+                    autoFocus={autoFocus}
                     onClick={onClick}
                     sx={{
                         width: 58,

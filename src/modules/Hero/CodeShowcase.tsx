@@ -1,3 +1,4 @@
+import type { Theme } from "@mui/material/styles";
 import { type FC } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -15,16 +16,16 @@ export const CodeShowcase: FC = () => {
                 mb: 4,
                 borderRadius: "14px",
                 overflow: "hidden",
-                border: (theme: any) =>
+                border: (theme: Theme) =>
                     theme.palette.mode === "dark"
                         ? "1px solid rgba(255, 255, 255, 0.12)"
                         : "1px solid rgba(0, 0, 0, 0.08)",
-                background: (theme: any) =>
+                background: (theme: Theme) =>
                     theme.palette.mode === "dark"
                         ? "rgba(13, 27, 42, 0.85)"
                         : "rgba(255, 255, 255, 0.9)",
                 backdropFilter: "blur(20px)",
-                boxShadow: (theme: any) =>
+                boxShadow: (theme: Theme) =>
                     theme.palette.mode === "dark"
                         ? "0 20px 50px rgba(0, 0, 0, 0.45), 0 0 30px rgba(79, 129, 189, 0.15)"
                         : "0 20px 40px rgba(31, 78, 121, 0.1)",
@@ -43,11 +44,11 @@ export const CodeShowcase: FC = () => {
                     justifyContent: "space-between",
                     px: 2,
                     py: 1.2,
-                    borderBottom: (theme: any) =>
+                    borderBottom: (theme: Theme) =>
                         theme.palette.mode === "dark"
                             ? "1px solid rgba(255, 255, 255, 0.08)"
                             : "1px solid rgba(0, 0, 0, 0.06)",
-                    background: (theme: any) =>
+                    background: (theme: Theme) =>
                         theme.palette.mode === "dark"
                             ? "rgba(10, 15, 29, 0.9)"
                             : "rgba(245, 247, 250, 0.9)",
