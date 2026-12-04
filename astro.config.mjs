@@ -49,6 +49,10 @@ export default defineConfig({
     ],
     vite: {
         plugins: [muiServerRender(), CompressionPlugin({ filter: /\.(js|css|html|svg|xml)$/i })],
+        optimizeDeps: {
+            // Keep bundled ONNX model URLs and onnxruntime-web WASM paths intact in dev.
+            exclude: ["img-auto-parallax", "onnxruntime-web"],
+        },
         resolve: {
             alias: projectAliases,
         },

@@ -29,3 +29,8 @@ const featuredProjects = await getProjectCards(FEATURED_PROJECTS);
     <FAQBanner client:idle />
     <Contact client:idle />
 </Layout>
+
+<script>
+    import { ensureImgAutoParallax } from "@utils/registerParallax";
+    ensureImgAutoParallax();
+</script>

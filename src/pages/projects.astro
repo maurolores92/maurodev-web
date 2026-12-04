@@ -33,3 +33,8 @@ const schema = [
 >
     <Projects projects={projects} headingLevel="h1" showFilters client:load />
 </Layout>
+
+<script>
+    import { ensureImgAutoParallax } from "@utils/registerParallax";
+    ensureImgAutoParallax();
+</script>
