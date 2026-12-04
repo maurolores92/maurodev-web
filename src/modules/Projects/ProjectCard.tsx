@@ -1,4 +1,4 @@
-import { useEffect, type FC } from "react";
+import type { FC } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -25,12 +25,6 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, titleComponent = "h
     const visibleStack = project.stack.slice(0, MAX_VISIBLE_STACK);
     const hiddenStackCount = project.stack.length - visibleStack.length;
 
-    useEffect(() => {
-        void import("@utils/registerParallax").then(({ ensureImgAutoParallax }) => {
-            ensureImgAutoParallax();
-        });
-    }, []);
-
     return (
         <Card
             component="article"
@@ -51,6 +45,7 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, titleComponent = "h
                         `0 20px 40px ${alpha(theme.palette.mode === "dark" ? "#000" : theme.palette.primary.main, theme.palette.mode === "dark" ? 0.5 : 0.12)}`,
                     borderColor: "primary.main",
                 },
+                "&:hover img": { transform: "scale(1.05)" },
             }}
         >
             <Box
@@ -58,38 +53,25 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, titleComponent = "h
                 href={caseStudyUrl}
                 tabIndex={-1}
                 aria-hidden="true"
-                sx={{
-                    position: "relative",
-                    display: "block",
-                    overflow: "hidden",
-                    aspectRatio: "16 / 9",
-                    "& img-auto-parallax": {
-                        display: "block",
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                        objectPosition: "top",
-                    },
-                }}
+                sx={{ position: "relative", display: "block", overflow: "hidden", aspectRatio: "16 / 9" }}
             >
-                <img-auto-parallax
+                <Box
+                    component="img"
                     src={project.image.src}
-                    srcset={project.image.srcSet}
+                    srcSet={project.image.srcSet}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
                     width={project.image.width}
                     height={project.image.height}
                     alt=""
                     loading="lazy"
                     decoding="async"
-                    strength="0.03"
-                    focus-depth="0.5"
-                    smoothing="160"
-                    style={{
+                    sx={{
                         display: "block",
                         width: "100%",
                         height: "100%",
                         objectFit: "cover",
                         objectPosition: "top",
+                        transition: "transform 0.4s ease",
                     }}
                 />
                 <Chip

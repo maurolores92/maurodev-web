@@ -123,15 +123,10 @@ a {
 }
 
 img,
-img-auto-parallax,
 svg,
 video,
 canvas {
     max-width: 100%;
-}
-
-img-auto-parallax {
-    display: block;
 }
 
 img {

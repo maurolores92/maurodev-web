@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { getImage } from "astro:assets";
+import { Image } from "astro:assets";
 import Layout from "@layouts/Layout.astro";
 import {
     PROJECTS,
@@ -29,33 +29,6 @@ type Props = {
 const { project, previous, next } = Astro.props;
 const categoryLabel = PROJECT_CATEGORY_LABELS[project.category];
 const pageUrl = new URL(`/projects/${project.slug}`, Astro.site ?? SITE.url).href;
-
-const heroMedia = await getImage({
-    src: project.image,
-    widths: [480, 800, 1200],
-    format: "webp",
-    quality: 80,
-});
-const heroWidth = Number(heroMedia.attributes.width ?? project.image.width);
-const heroHeight = Number(heroMedia.attributes.height ?? project.image.height);
-
-const galleryMedia = await Promise.all(
-    (project.gallery ?? []).map(async (shot) => {
-        const optimized = await getImage({
-            src: shot.image,
-            widths: [480, 800, 1200],
-            format: "webp",
-            quality: 80,
-        });
-        return {
-            ...shot,
-            src: optimized.src,
-            srcSet: optimized.srcSet.attribute,
-            width: Number(optimized.attributes.width ?? shot.image.width),
-            height: Number(optimized.attributes.height ?? shot.image.height),
-        };
-    })
-);
 
 const schema = [
     {
@@ -117,20 +90,16 @@ const schema = [
             </header>
 
             <figure class="case-study__media">
-                <img-auto-parallax
-                    src={heroMedia.src}
-                    srcset={heroMedia.srcSet.attribute}
-                    sizes="(max-width: 1100px) 100vw, 1100px"
-                    width={heroWidth}
-                    height={heroHeight}
+                <Image
+                    src={project.image}
                     alt={project.imageAlt}
+                    widths={[480, 800, 1200]}
+                    sizes="(max-width: 1100px) 100vw, 1100px"
+                    format="webp"
+                    quality={80}
                     loading="eager"
                     fetchpriority="high"
-                    strength="0.035"
-                    focus-depth="0.5"
-                    smoothing="160"
-                    style={`aspect-ratio: ${heroWidth} / ${heroHeight};`}
-                ></img-auto-parallax>
+                />
             </figure>
 
             <div class="case-study__grid">
@@ -178,26 +147,20 @@ const schema = [
                 </div>
             </div>
 
-            {galleryMedia.length > 0 && (
+            {project.gallery && project.gallery.length > 0 && (
                 <section class="gallery" aria-labelledby="gallery-title">
                     <h2 id="gallery-title">Capturas del proyecto</h2>
                     <div class="gallery__grid">
-                        {galleryMedia.map((shot) => (
+                        {project.gallery.map((shot) => (
                             <figure class="gallery__item">
-                                <img-auto-parallax
-                                    src={shot.src}
-                                    srcset={shot.srcSet}
-                                    sizes="(max-width: 900px) 100vw, 1100px"
-                                    width={shot.width}
-                                    height={shot.height}
+                                <Image
+                                    src={shot.image}
                                     alt={shot.alt}
-                                    loading="lazy"
-                                    decoding="async"
-                                    strength="0.03"
-                                    focus-depth="0.5"
-                                    smoothing="160"
-                                    style={`aspect-ratio: ${shot.width} / ${shot.height};`}
-                                ></img-auto-parallax>
+                                    widths={[480, 800, 1200]}
+                                    sizes="(max-width: 900px) 100vw, 1100px"
+                                    format="webp"
+                                    quality={80}
+                                />
                                 <figcaption>{shot.caption}</figcaption>
                             </figure>
                         ))}
@@ -336,11 +299,10 @@ const schema = [
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
     }
 
-    .case-study__media img-auto-parallax {
+    .case-study__media img {
         display: block;
         width: 100%;
         height: auto;
-        object-fit: cover;
     }
 
     .case-study__grid {
@@ -476,11 +438,10 @@ const schema = [
         box-shadow: 0 18px 44px rgba(0, 0, 0, 0.16);
     }
 
-    .gallery__item img-auto-parallax {
+    .gallery__item img {
         display: block;
         width: 100%;
         height: auto;
-        object-fit: cover;
     }
 
     .gallery__item figcaption {
@@ -557,8 +518,3 @@ const schema = [
         }
     }
 </style>
-
-<script>
-    import { ensureImgAutoParallax } from "@utils/registerParallax";
-    ensureImgAutoParallax();
-</script>
