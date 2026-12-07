@@ -53,9 +53,9 @@ export default defineConfig({
             alias: projectAliases,
         },
         ssr: {
-            // Bundle MUI and Swiper into the server render instead of loading them through
+            // Bundle MUI into the server render instead of loading it through
             // Node's CommonJS interop, which breaks default exports of the React components.
-            noExternal: [/^@mui\//, "swiper"],
+            noExternal: [/^@mui\//],
         },
     },
 });

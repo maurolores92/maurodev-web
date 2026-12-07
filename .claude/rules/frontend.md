@@ -39,7 +39,6 @@ Antes de crear UI nueva, revisar `src/components/` y extender por props si hace 
 | `Container` | `@components/Container` | Contenedor de ancho máximo de sección. |
 | `Logo` | `@components/Logo` | Logo de marca (enlace a `/`). |
 | `Navigation` | `@components/Navigation` | Navegación desktop, drawer mobile y botón de tema. Recibe `currentPath` para `aria-current`. `NAV_LINKS` vive en `navLinks.ts`. |
-| `SwiperSlider` | `@components/SwiperSlider` | Slider basado en Swiper. |
 | `ThemeRegistry` | `@components/ThemeRegistry` | Provider del tema MUI sincronizado con `data-theme`. Envolver cada isla que use MUI. |
 | `FadeIn` | `@utils/animations/FadeIn` | Revelado al hacer scroll (GSAP). Renderiza visible; solo anima lo que está fuera de pantalla y respeta `prefers-reduced-motion`. |
 | `useThemeMode` | `@utils/theme/useThemeMode` | Hook con el tema actual (`light`/`dark`). Un único observer compartido. |

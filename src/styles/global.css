@@ -27,6 +27,7 @@
     --success-soft: rgba(91, 174, 126, 0.14);
     --text-strong: #0f172a;
     --text-muted: #475569;
+    --logo-tile: #ffffff;
 }
 
 [data-theme="dark"] {
@@ -47,6 +48,7 @@
     --success-soft: rgba(91, 174, 126, 0.15);
     --text-strong: #f9fafb;
     --text-muted: #94a3b8;
+    --logo-tile: #e2e8f0;
 }
 
 body[data-theme="light"] {

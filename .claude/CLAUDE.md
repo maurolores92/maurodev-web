@@ -6,7 +6,7 @@ Sitio de presentación de servicios de software (Automatizaciones, Web Apps, Pá
 - **Astro 4** (`output: 'static'`) + **React 18** como islas renderizadas en el servidor (`client:load` / `client:visible`).
 - **TypeScript** estricto (`astro/tsconfigs/strict`).
 - **Material-UI v5** + **Emotion** (`@emotion/styled`, `@emotion/react`).
-- **GSAP** (ScrollTrigger) para animaciones; **Swiper** para sliders.
+- **GSAP** (ScrollTrigger) para animaciones. El carrusel de tecnologías (LogosSlider) es propio (`useDragMarquee`), sin librería.
 - **react-hook-form + zod** (`@hookform/resolvers/zod`) para formularios; envío por **EmailJS** vía `axios`.
 - Gestor de paquetes: **pnpm** (no usar npm ni yarn).
 
@@ -23,7 +23,7 @@ src/
 ├── data/         # site.ts (identidad, contacto, JSON-LD) y projects.ts (proyectos tipados).
 ├── modules/      # Secciones de página (Hero, Services, About, Projects, Contact, FAQ, ...).
 │   └── <Module>/ index.tsx · styled.ts · data.ts · types.ts · use<Algo>.ts · subcomponentes .tsx
-├── components/   # Reutilizables: Button, Container, Logo, Navigation, SwiperSlider, ThemeRegistry.
+├── components/   # Reutilizables: Button, Container, Logo, Navigation, ThemeRegistry.
 ├── styles/       # global.css, theme.ts (tema MUI), colors, mediaQuery.
 ├── utils/        # animations/FadeIn, theme/useThemeMode, toggleTheme.
 └── static/       # images (WebP) e icons (logos SVG por tecnología).
