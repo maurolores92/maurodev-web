@@ -3,7 +3,7 @@ import { Theme } from "@styles/colors";
 import { MediaQuery } from "@styles/mediaQuery";
 
 export const LogosSliderStyled = styled.section`
-    padding: 100px 0;
+    padding: 80px 0;
     overflow: hidden;
 
     background: ${Theme.bgElement};
@@ -18,7 +18,7 @@ export const LogosSliderStyled = styled.section`
 `;
 
 export const Hint = styled.p`
-    margin: 0 0 40px;
+    margin: 0 0 28px;
     font-size: 0.9rem;
     color: var(--text-muted);
 `;
@@ -26,13 +26,13 @@ export const Hint = styled.p`
 export const Rows = styled.div`
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 8px;
 `;
 
 /** Drag surface: fades the edges and turns the cursor into a hand. */
 export const Viewport = styled.div`
     overflow: hidden;
-    padding: 12px 0;
+    padding: 8px 0;
     cursor: grab;
     user-select: none;
     /* Vertical swipes keep scrolling the page; horizontal ones drag the row. */
@@ -55,12 +55,12 @@ export const Logo = styled.div`
     flex-shrink: 0;
     justify-content: center;
     align-items: center;
-    width: 80px;
-    height: 80px;
+    width: 56px;
+    height: 56px;
     /* Spacing as margin (not gap) so every repeated set has the exact same width. */
-    margin-right: 24px;
+    margin-right: 16px;
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 12px;
     /* Light tile in both themes: many brand logos are dark and need a light background. */
     background: var(--logo-tile);
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
@@ -71,28 +71,28 @@ export const Logo = styled.div`
     }
 
     &:hover {
-        transform: translateY(-4px) scale(1.06);
+        transform: translateY(-3px) scale(1.08);
         border-color: var(--accent);
         box-shadow: 0 10px 24px var(--accent-soft);
     }
 
     img {
         display: block;
-        width: 40px;
-        height: 40px;
+        width: 28px;
+        height: 28px;
         object-fit: contain;
         pointer-events: none;
     }
 
     ${MediaQuery.max("md")} {
-        width: 64px;
-        height: 64px;
-        margin-right: 16px;
-        border-radius: 12px;
+        width: 48px;
+        height: 48px;
+        margin-right: 12px;
+        border-radius: 10px;
 
         img {
-            width: 32px;
-            height: 32px;
+            width: 24px;
+            height: 24px;
         }
     }
 `;

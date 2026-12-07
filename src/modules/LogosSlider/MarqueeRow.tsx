@@ -23,7 +23,7 @@ export const MarqueeRow: FC<MarqueeRowProps> = ({ logos, direction, speed }) => 
                 {COPY_INDEXES.flatMap((copy) =>
                     logos.map((item) => (
                         <S.Logo key={`${copy}-${item.name}`} title={item.name}>
-                            <Image src={item.logo.src} width={40} height={40} alt="" draggable={false} />
+                            <Image src={item.logo.src} width={28} height={28} alt="" draggable={false} />
                         </S.Logo>
                     ))
                 )}
