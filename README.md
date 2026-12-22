@@ -1,12 +1,10 @@
-# MauroDev — Sitio profesional
+# Sitio profesional de Mauricio Lores
 
-Sitio de presentación y portfolio de **Mauricio Lores**, desarrollador full stack: aplicaciones web, automatizaciones e integraciones con IA y WhatsApp.
+Mi portfolio: proyectos, servicios y contacto.
 
-🌐 https://codewithmauricio.tech
+[codewithmauricio.tech](https://codewithmauricio.tech)
 
----
-
-## 🚀 Stack
+## Tecnologías
 
 - **Astro 4** (sitio estático) + **React 18** como islas renderizadas en el servidor
 - **TypeScript** estricto
@@ -16,9 +14,7 @@ Sitio de presentación y portfolio de **Mauricio Lores**, desarrollador full sta
 - **@astrojs/sitemap**, `astro:assets` (imágenes WebP responsive)
 - **pnpm** como gestor de paquetes
 
----
-
-## ✨ Características
+## Características
 
 - HTML completo generado en el build: contenido indexable y visible sin esperar al JavaScript
 - Casos de estudio con página propia por proyecto (`/projects/[slug]`) y filtro por categoría
@@ -28,9 +24,7 @@ Sitio de presentación y portfolio de **Mauricio Lores**, desarrollador full sta
 - SEO técnico: canonical por página, Open Graph, JSON-LD (`Person`, `ProfessionalService`, `FAQPage`, `CreativeWork`, `BreadcrumbList`), sitemap y `robots.txt`
 - Página 404 personalizada
 
----
-
-## 📁 Estructura
+## Estructura
 
 ```text
 src/
@@ -46,9 +40,7 @@ src/
 
 Para agregar un proyecto: suma la captura en `src/static/images/`, expórtala en `src/static/images/index.tsx` y agrega el objeto en `src/data/projects.ts`. La página del caso de estudio se genera sola.
 
----
-
-## 📦 Instalación y uso
+## Instalación y uso
 
 ```bash
 git clone https://github.com/maurolores92/maurodev-web.git

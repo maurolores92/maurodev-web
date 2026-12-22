@@ -23,3 +23,7 @@ pnpm-debug.log*
 .dist
 
 .vscode
+
+# configuración local de herramientas
+.claude/
+.agents
