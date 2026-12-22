@@ -1,7 +1,7 @@
 import { type FC } from "react";
 import { Container } from "@components/Container";
 import * as S from "./styled";
-import { FadeIn } from "@utils/animations/FadeIn";
+import { GRID_ITEMS, Reveal } from "@utils/animations/Reveal";
 import { Button } from "@components/Button";
 import { ThemeRegistry } from "@components/ThemeRegistry";
 import Box from "@mui/material/Box";
@@ -35,14 +35,14 @@ export const Projects: FC<ProjectsProps> = ({
             <S.ProjectsStyled id="proyectos" aria-labelledby="projects-title">
                 <Container>
                     <S.ProjectHeading>
-                        <FadeIn>
+                        <Reveal variant="mask">
                             <Heading id="projects-title">Proyectos & Casos de Éxito</Heading>
                             <p>
                                 Plataformas web, eCommerce y aplicaciones a medida que desarrollé
                                 para clientes de Argentina y Estados Unidos. Cada caso incluye el
                                 contexto, el stack y los resultados obtenidos.
                             </p>
-                        </FadeIn>
+                        </Reveal>
                     </S.ProjectHeading>
 
                     {showFilters && (
@@ -53,15 +53,17 @@ export const Projects: FC<ProjectsProps> = ({
                         />
                     )}
 
-                    <S.ProjectsContent aria-live="polite">
-                        {visibleProjects.map((project) => (
-                            <ProjectCard
-                                key={project.slug}
-                                project={project}
-                                titleComponent={headingLevel === "h1" ? "h2" : "h3"}
-                            />
-                        ))}
-                    </S.ProjectsContent>
+                    <Reveal variant="up" stagger={GRID_ITEMS}>
+                        <S.ProjectsContent aria-live="polite">
+                            {visibleProjects.map((project) => (
+                                <ProjectCard
+                                    key={project.slug}
+                                    project={project}
+                                    titleComponent={headingLevel === "h1" ? "h2" : "h3"}
+                                />
+                            ))}
+                        </S.ProjectsContent>
+                    </Reveal>
 
                     {showAllLink && (
                         <Box sx={{ display: "flex", justifyContent: "center", mt: 5 }}>

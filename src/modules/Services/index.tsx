@@ -4,6 +4,7 @@ import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import { alpha, type Theme } from "@mui/material/styles";
 import { ThemeRegistry } from "@components/ThemeRegistry";
+import { GRID_ITEMS, Reveal } from "@utils/animations/Reveal";
 import { servicesData } from "./data";
 import { ServiceCard } from "./ServiceCard";
 import { ServicesHeader } from "./ServicesHeader";
@@ -41,21 +42,25 @@ export const Services: FC<ServicesProps> = ({ headingLevel = "h2" }) => (
             />
 
             <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
-                <ServicesHeader headingLevel={headingLevel} />
+                <Reveal variant="mask">
+                    <ServicesHeader headingLevel={headingLevel} />
+                </Reveal>
 
-                <Grid container spacing={3.5}>
-                    {servicesData.map((service, index) => (
-                        <Grid
-                            item
-                            xs={12}
-                            md={index >= WIDE_SERVICES_FROM_INDEX ? 6 : 4}
-                            key={service.id}
-                            sx={{ display: "flex" }}
-                        >
-                            <ServiceCard service={service} />
-                        </Grid>
-                    ))}
-                </Grid>
+                <Reveal variant="scale" stagger={GRID_ITEMS}>
+                    <Grid container spacing={3.5}>
+                        {servicesData.map((service, index) => (
+                            <Grid
+                                item
+                                xs={12}
+                                md={index >= WIDE_SERVICES_FROM_INDEX ? 6 : 4}
+                                key={service.id}
+                                sx={{ display: "flex" }}
+                            >
+                                <ServiceCard service={service} />
+                            </Grid>
+                        ))}
+                    </Grid>
+                </Reveal>
 
                 <ServicesCta />
             </Container>

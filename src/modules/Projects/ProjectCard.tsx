@@ -10,6 +10,7 @@ import { alpha, type Theme } from "@mui/material/styles";
 import TrendingUpRoundedIcon from "@mui/icons-material/TrendingUpRounded";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
+import { CountUp } from "@utils/animations/CountUp";
 import type { ProjectCardData } from "./types";
 
 const MAX_VISIBLE_STACK = 4;
@@ -93,7 +94,7 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, titleComponent = "h
             <CardContent sx={{ flexGrow: 1, p: 2.5 }}>
                 <Chip
                     icon={<TrendingUpRoundedIcon sx={{ fontSize: "0.85rem !important", color: "inherit !important" }} />}
-                    label={project.impact}
+                    label={<CountUp text={project.impact} />}
                     size="small"
                     sx={{
                         mb: 1.2,
