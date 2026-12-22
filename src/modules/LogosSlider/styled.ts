@@ -24,9 +24,45 @@ export const Hint = styled.p`
 `;
 
 export const Rows = styled.div`
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 8px;
+`;
+
+/** Floating label positioned by `useLogoTooltip` above the hovered tile. */
+export const Tooltip = styled.div`
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--tooltip-text);
+    background: var(--tooltip-bg);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+
+    &[data-visible] {
+        opacity: 1;
+    }
+
+    /* Arrow pointing at the tile. */
+    &::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 5px solid transparent;
+        border-top-color: var(--tooltip-bg);
+    }
 `;
 
 /** Drag surface: fades the edges and turns the cursor into a hand. */

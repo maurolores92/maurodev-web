@@ -3,7 +3,6 @@ import type { FC } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import SmartToyRoundedIcon from "@mui/icons-material/SmartToyRounded";
 import HubRoundedIcon from "@mui/icons-material/HubRounded";
 import StorageRoundedIcon from "@mui/icons-material/StorageRounded";
@@ -13,12 +12,23 @@ import CreditCardRoundedIcon from "@mui/icons-material/CreditCardRounded";
 import ReceiptLongRoundedIcon from "@mui/icons-material/ReceiptLongRounded";
 import CodeRoundedIcon from "@mui/icons-material/CodeRounded";
 import type { PipelineStep } from "./types";
+import { PipelineConnector } from "./PipelineConnector";
+import { nodePulse, type ConnectorState } from "./styled";
+import { useFollowActiveStep } from "./useFollowActiveStep";
 
 interface PipelineVisualizerProps {
     steps: PipelineStep[];
     activeStepIndex: number;
     isRunning: boolean;
+    /** Time each step stays active; the data packet crosses the connector in that time. */
+    stepIntervalMs: number;
 }
+
+const getConnectorState = (index: number, activeStepIndex: number, isRunning: boolean): ConnectorState => {
+    if (activeStepIndex > index) return "done";
+    if (isRunning && activeStepIndex === index) return "flowing";
+    return "idle";
+};
 
 const getStepIcon = (icon: string) => {
     switch (icon) {
@@ -45,9 +55,12 @@ export const PipelineVisualizer: FC<PipelineVisualizerProps> = ({
     steps,
     activeStepIndex,
     isRunning,
+    stepIntervalMs,
 }) => {
+    const scrollBoxRef = useFollowActiveStep(activeStepIndex, isRunning);
+
     return (
-        <Box sx={{ width: "100%", overflowX: "auto", pb: 2, pt: 1 }}>
+        <Box ref={scrollBoxRef} sx={{ position: "relative", width: "100%", overflowX: "auto", pb: 2, pt: 1 }}>
             <Stack
                 direction="row"
                 spacing={{ xs: 1.5, md: 2 }}
@@ -57,7 +70,7 @@ export const PipelineVisualizer: FC<PipelineVisualizerProps> = ({
             >
                 {steps.map((step, idx) => {
                     const isCurrent = isRunning && activeStepIndex === idx;
-                    const isDone = !isRunning && activeStepIndex >= steps.length ? true : activeStepIndex > idx;
+                    const isDone = activeStepIndex > idx;
 
                     return (
                         <Stack key={step.id} direction="row" alignItems="center" spacing={{ xs: 1.5, md: 2 }}>
@@ -88,6 +101,18 @@ export const PipelineVisualizer: FC<PipelineVisualizerProps> = ({
                                     transform: isCurrent ? "scale(1.04)" : "none",
                                     transition: "all 0.25s cubic-bezier(0.4, 0, 0.2, 1)",
                                     textAlign: "center",
+                                    position: "relative",
+                                    "&::after": isCurrent
+                                        ? {
+                                              content: '""',
+                                              position: "absolute",
+                                              inset: -2,
+                                              borderRadius: "inherit",
+                                              border: `2px solid ${step.color}`,
+                                              animation: `${nodePulse} 1.2s ease-out infinite`,
+                                              pointerEvents: "none",
+                                          }
+                                        : undefined,
                                 }}
                             >
                                 <Box
@@ -115,13 +140,10 @@ export const PipelineVisualizer: FC<PipelineVisualizerProps> = ({
                             </Box>
 
                             {idx < steps.length - 1 && (
-                                <ArrowForwardRoundedIcon
-                                    sx={{
-                                        fontSize: 20,
-                                        color: activeStepIndex > idx ? "#22c55e" : "text.secondary",
-                                        opacity: activeStepIndex > idx ? 1 : 0.4,
-                                        transition: "all 0.2s ease",
-                                    }}
+                                <PipelineConnector
+                                    state={getConnectorState(idx, activeStepIndex, isRunning)}
+                                    color={step.color}
+                                    travelMs={stepIntervalMs}
                                 />
                             )}
                         </Stack>

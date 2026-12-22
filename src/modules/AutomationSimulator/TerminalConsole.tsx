@@ -4,14 +4,25 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import TerminalRoundedIcon from "@mui/icons-material/TerminalRounded";
 import type { Scenario } from "./types";
+import * as S from "./styled";
 
 interface TerminalConsoleProps {
     logs: Scenario["logs"];
     visibleLogCount: number;
+    isRunning: boolean;
 }
 
-export const TerminalConsole: FC<TerminalConsoleProps> = ({ logs, visibleLogCount }) => {
+const LOG_LEVEL_COLOR = { success: "#34D399", warn: "#FBBF24", info: "#60A5FA" } as const;
+
+/** "00:00.442" → "442 ms", for the live latency readout. */
+const toLatencyLabel = (time: string) => {
+    const [, seconds = "0"] = time.split(":");
+    return `${Math.round(Number(seconds) * 1000)} ms`;
+};
+
+export const TerminalConsole: FC<TerminalConsoleProps> = ({ logs, visibleLogCount, isRunning }) => {
     const displayedLogs = logs.slice(0, visibleLogCount);
+    const lastLog = displayedLogs[displayedLogs.length - 1];
 
     return (
         <Box
@@ -55,8 +66,12 @@ export const TerminalConsole: FC<TerminalConsoleProps> = ({ logs, visibleLogCoun
                 </Stack>
                 <Stack direction="row" spacing={0.8} alignItems="center">
                     <TerminalRoundedIcon sx={{ fontSize: 16, color: "#60A5FA" }} />
-                    <Typography variant="caption" sx={{ color: "#60A5FA", fontFamily: "monospace", fontSize: "0.72rem" }}>
-                        STREAM ACTIVO
+                    <Typography
+                        variant="caption"
+                        aria-live="off"
+                        sx={{ color: "#60A5FA", fontFamily: "monospace", fontSize: "0.72rem", fontVariantNumeric: "tabular-nums" }}
+                    >
+                        {lastLog ? `LATENCIA ${toLatencyLabel(lastLog.time)}` : "STREAM ACTIVO"}
                     </Typography>
                 </Stack>
             </Box>
@@ -74,36 +89,27 @@ export const TerminalConsole: FC<TerminalConsoleProps> = ({ logs, visibleLogCoun
                     gap: 1,
                 }}
             >
-                {displayedLogs.length === 0 ? (
-                    <Typography variant="caption" sx={{ color: "#64748B", fontStyle: "italic", fontFamily: "monospace" }}>
-                        Haz clic en &quot;Ejecutar Simulación&quot; para iniciar la traza de eventos en vivo...
+                {displayedLogs.length === 0 && (
+                    <Typography variant="caption" sx={{ color: "#94A3B8", fontFamily: "monospace" }}>
+                        $ esperando evento entrante… <S.Cursor aria-hidden="true" />
                     </Typography>
-                ) : (
-                    displayedLogs.map((log, index) => (
-                        <Box key={index} sx={{ display: "flex", gap: 1.5, alignItems: "flex-start", flexWrap: "wrap" }}>
-                            <Box component="span" sx={{ color: "#64748B" }}>
-                                [{log.time}]
-                            </Box>
-                            <Box
-                                component="span"
-                                sx={{
-                                    color:
-                                        log.level === "success"
-                                            ? "#34D399"
-                                            : log.level === "warn"
-                                            ? "#FBBF24"
-                                            : "#60A5FA",
-                                    fontWeight: 600,
-                                }}
-                            >
-                                [{log.step}]
-                            </Box>
-                            <Box component="span" sx={{ color: "#F1F5F9" }}>
-                                {log.message}
-                            </Box>
-                        </Box>
-                    ))
                 )}
+                {displayedLogs.map((log, index) => (
+                    <S.LogLine key={`${log.time}-${index}`}>
+                        <Box component="span" sx={{ color: "#64748B" }}>
+                            [{log.time}]
+                        </Box>
+                        <Box component="span" sx={{ color: LOG_LEVEL_COLOR[log.level], fontWeight: 600 }}>
+                            [{log.step}]
+                        </Box>
+                        <Box component="span" sx={{ color: "#F1F5F9" }}>
+                            {log.message}
+                            {isRunning && index === displayedLogs.length - 1 && (
+                                <S.Cursor aria-hidden="true" style={{ marginLeft: 6 }} />
+                            )}
+                        </Box>
+                    </S.LogLine>
+                ))}
             </Box>
         </Box>
     );

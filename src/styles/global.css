@@ -28,6 +28,27 @@
     --text-strong: #0f172a;
     --text-muted: #475569;
     --logo-tile: #ffffff;
+
+    /* Tech / AI accents: animated gradients, hero grid and cursor spotlight. */
+    --ai-gradient: linear-gradient(90deg, #1f4e79 0%, #2563eb 30%, #7c3aed 55%, #2563eb 80%, #1f4e79 100%);
+    --grid-line: rgba(31, 78, 121, 0.07);
+    --spotlight: rgba(37, 99, 235, 0.1);
+    --flow-track: rgba(15, 23, 42, 0.12);
+
+    /* Tooltips: inverted against the page background for contrast. */
+    --tooltip-bg: #0f172a;
+    --tooltip-text: #f8fafc;
+
+    /* Code window syntax colors (WCAG AA on --surface). */
+    --code-bg: rgba(255, 255, 255, 0.92);
+    --code-bar: rgba(241, 245, 249, 0.95);
+    --code-keyword: #7c3aed;
+    --code-name: #1f4e79;
+    --code-key: #475569;
+    --code-string: #b45309;
+    --code-array: #1d4ed8;
+    --code-ok: #15803d;
+    --code-cursor: #2563eb;
 }
 
 [data-theme="dark"] {
@@ -49,6 +70,24 @@
     --text-strong: #f9fafb;
     --text-muted: #94a3b8;
     --logo-tile: #e2e8f0;
+
+    --ai-gradient: linear-gradient(90deg, #60a5fa 0%, #a78bfa 30%, #22d3ee 55%, #a78bfa 80%, #60a5fa 100%);
+    --grid-line: rgba(148, 163, 184, 0.06);
+    --spotlight: rgba(96, 165, 250, 0.13);
+    --flow-track: rgba(255, 255, 255, 0.12);
+
+    --tooltip-bg: #f1f5f9;
+    --tooltip-text: #0f172a;
+
+    --code-bg: rgba(13, 27, 42, 0.85);
+    --code-bar: rgba(10, 15, 29, 0.9);
+    --code-keyword: #c084fc;
+    --code-name: #60a5fa;
+    --code-key: #94a3b8;
+    --code-string: #e8c468;
+    --code-array: #7dd3fc;
+    --code-ok: #5bae7e;
+    --code-cursor: #60a5fa;
 }
 
 body[data-theme="light"] {

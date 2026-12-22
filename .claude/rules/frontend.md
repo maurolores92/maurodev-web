@@ -41,6 +41,9 @@ Antes de crear UI nueva, revisar `src/components/` y extender por props si hace 
 | `Navigation` | `@components/Navigation` | Navegación desktop, drawer mobile y botón de tema. Recibe `currentPath` para `aria-current`. `NAV_LINKS` vive en `navLinks.ts`. |
 | `ThemeRegistry` | `@components/ThemeRegistry` | Provider del tema MUI sincronizado con `data-theme`. Envolver cada isla que use MUI. |
 | `FadeIn` | `@utils/animations/FadeIn` | Revelado al hacer scroll (GSAP). Renderiza visible; solo anima lo que está fuera de pantalla y respeta `prefers-reduced-motion`. |
+| `Reveal` | `@utils/animations/Reveal` | Revelado al scroll con variantes (`up`, `mask`, `scale`, `blur`) y `stagger` opcional (`GRID_ITEMS`, `DIRECT_CHILDREN`). Mismas garantías que `FadeIn`. |
+| `CountUp` | `@utils/animations/CountUp` | Cuenta desde 0 el número inicial de un texto ("+40% conversiones") al entrar en pantalla. |
+| `ScrambleText` | `@utils/animations/ScrambleText` | Efecto "decodificar" tipo terminal (usado en el título del Hero). El heading padre lleva el texto completo en `aria-label`. |
 | `useThemeMode` | `@utils/theme/useThemeMode` | Hook con el tema actual (`light`/`dark`). Un único observer compartido. |
 | `Image` | `@static/images` | `<img>` con `loading="lazy"` y `decoding="async"` por defecto. |
 
