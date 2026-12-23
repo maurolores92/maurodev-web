@@ -13,8 +13,9 @@ export const SITE = {
         name: "Mauricio Lores",
         jobTitle: "Desarrollador Full Stack",
         country: "AR",
-        city: "Buenos Aires",
-        location: "Buenos Aires, Argentina",
+        city: "Santa Clara del Mar",
+        region: "Buenos Aires",
+        location: "Santa Clara del Mar, Argentina",
     },
 } as const;
 
@@ -63,6 +64,7 @@ export const buildSiteSchema = () => {
             address: {
                 "@type": "PostalAddress",
                 addressLocality: SITE.author.city,
+                addressRegion: SITE.author.region,
                 addressCountry: SITE.author.country,
             },
             sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin],
