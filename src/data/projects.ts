@@ -157,7 +157,7 @@ export const PROJECTS: Project[] = [
             "Tienda online de vinos premium con Next.js y SSR, enfocada en velocidad y experiencia de compra.",
         description:
             "Tienda online desarrollada para una marca de vinos premium, enfocada en rendimiento, experiencia de compra y gestión eficiente de productos.",
-        impact: "+40% conversiones",
+        impact: "Tienda online a medida",
         stack: ["Next.js", "TypeScript", "Styled Components", "PHP", "MySQL"],
         date: "2024-01-01",
         url: "https://thewinenation.com/",
@@ -172,8 +172,7 @@ export const PROJECTS: Project[] = [
             "Optimización de rendimiento con SSR",
         ],
         results: [
-            "+50% de mejora en velocidad de carga",
-            "+40% de aumento en conversiones",
+            "Catálogo, stock y pagos en una sola tienda",
             "Mayor estabilidad en gestión de stock",
         ],
         featured: true,
@@ -187,7 +186,7 @@ export const PROJECTS: Project[] = [
             "Sitio corporativo de energía solar con calculadora de ahorro y formularios de cotización inteligentes.",
         description:
             "Sitio web corporativo desarrollado para una empresa de energía solar enfocada en instalación de paneles, consultoría energética y captación de clientes potenciales.",
-        impact: "+80% leads",
+        impact: "Calculadora de ahorro solar",
         stack: ["WordPress", "PHP", "Elementor", "JavaScript", "Google Analytics", "SEO local"],
         date: "2025-08-01",
         url: "https://preferredenergypower.com/",
@@ -202,8 +201,7 @@ export const PROJECTS: Project[] = [
             "Integración con Google Analytics",
         ],
         results: [
-            "+80% en generación de leads",
-            "+65% en solicitudes de cotización",
+            "Los visitantes calculan su ahorro y piden cotización en el mismo sitio",
             "Mayor presencia y credibilidad digital",
         ],
     },
@@ -216,7 +214,7 @@ export const PROJECTS: Project[] = [
             "Sitio bilingüe EN/ES para una empresa de servicios solares en EE.UU., orientado a captar leads.",
         description:
             "Sitio web corporativo desarrollado para una empresa de servicios solares y eléctricos en Estados Unidos, enfocado en captación de clientes, posicionamiento local y presencia profesional.",
-        impact: "+45% conversión de leads",
+        impact: "Sitio bilingüe EN/ES",
         stack: ["WordPress", "PHP", "Elementor", "TranslatePress", "JavaScript", "SEO local"],
         date: "2026-04-01",
         url: "https://solarcomfortusa.com/",
@@ -245,7 +243,7 @@ export const PROJECTS: Project[] = [
             "eCommerce de tecnología y hogar con catálogo autoadministrable y foco en conversión.",
         description:
             "Tienda online desarrollada para un comercio digital de tecnología y productos para el hogar, enfocada en experiencia de usuario, conversión y administración autónoma.",
-        impact: "+30% tráfico orgánico",
+        impact: "Catálogo autoadministrable",
         stack: ["WordPress", "WooCommerce", "PHP", "Astro", "Google Analytics"],
         date: "2025-01-30",
         url: "https://sagcomstore.com/",
@@ -260,7 +258,6 @@ export const PROJECTS: Project[] = [
             "Diseño adaptable a la identidad visual de la marca",
         ],
         results: [
-            "+30% de aumento en tráfico orgánico",
             "Reducción de consultas manuales",
             "Mayor autonomía en gestión del catálogo",
         ],
@@ -274,7 +271,7 @@ export const PROJECTS: Project[] = [
             "Plataforma para una agencia de turismo, optimizada para SEO, conversión y gestión autónoma de contenido.",
         description:
             "Plataforma web desarrollada para una agencia de turismo enfocada en experiencias personalizadas, optimizada para conversión, posicionamiento SEO y gestión autónoma de contenido.",
-        impact: "+25% formularios recibidos",
+        impact: "Contenido autoadministrable",
         stack: ["WordPress", "Elementor", "PHP", "WPForms", "SEO"],
         date: "2025-05-01",
         url: "https://viaviajes.tur.ar/",
@@ -289,8 +286,7 @@ export const PROJECTS: Project[] = [
             "Estructura optimizada para paquetes y destinos",
         ],
         results: [
-            "+40% de mejora en velocidad de carga",
-            "+25% de aumento en formularios recibidos",
+            "La agencia actualiza paquetes y destinos sin depender de un desarrollador",
             "Mayor visibilidad en búsquedas locales",
         ],
     },
@@ -303,7 +299,7 @@ export const PROJECTS: Project[] = [
             "Sitio institucional de energía solar enfocado en presencia profesional, SEO y captación de clientes.",
         description:
             "Sitio web institucional desarrollado para una empresa de energía solar, enfocado en presencia profesional, captación de clientes y posicionamiento SEO.",
-        impact: "+50% velocidad de carga",
+        impact: "Panel autoadministrable",
         stack: ["WordPress", "PHP", "Astro", "HTML", "CSS", "SEO"],
         date: "2025-02-22",
         url: "https://bluewave-energy.com/",
@@ -318,7 +314,7 @@ export const PROJECTS: Project[] = [
             "Integración con Google Analytics",
         ],
         results: [
-            "+50% de mejora en velocidad de carga",
+            "La empresa edita su contenido desde el panel",
             "Mayor visibilidad en buscadores",
             "Incremento en solicitudes de contacto",
         ],
@@ -414,7 +410,6 @@ export const PROJECTS: Project[] = [
             "Pruebas unitarias y de navegador que se ejecutan en cada cambio",
             "Modo demo que funciona sin backend",
         ],
-        featured: true,
     },
     {
         slug: "rbac-auth",
@@ -454,7 +449,6 @@ export const PROJECTS: Project[] = [
             "La demo aplica las mismas reglas de permisos que la API",
             "Pruebas unitarias y de navegador que se ejecutan en cada cambio",
         ],
-        featured: true,
     },
     {
         slug: "pdf-summarizer",
@@ -485,7 +479,6 @@ export const PROJECTS: Project[] = [
             "En documentos largos, el límite se reparte entre todas las páginas y se avisa si el resumen es parcial",
             "Código abierto con licencia MIT",
         ],
-        featured: true,
     },
     {
         slug: "cv-analyzer",
