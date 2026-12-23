@@ -20,5 +20,7 @@ export interface MessageItem {
     sender: 'bot' | 'user';
     text: string;
     timestamp: string;
+    /** Interface notice (e.g. an error): shown to the visitor, not sent to the AI. */
+    isNotice?: boolean;
     options?: ChatOption[];
 }

@@ -2,9 +2,8 @@ import type { FC } from "react";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import Avatar from "@mui/material/Avatar";
 import type { Theme } from "@mui/material/styles";
-import SmartToyRoundedIcon from "@mui/icons-material/SmartToyRounded";
+import { BotFace } from "./BotFace";
 import type { MessageItem } from "./types";
 
 interface ChatMessageItemProps {
@@ -18,8 +17,8 @@ const renderFormattedText = (text: string) => {
             return <Box key={lineIdx} sx={{ height: 8 }} />;
         }
 
-        // Parse bold **text**
-        const parts = line.split(/(\*\*.*?\*\*)/g);
+        // Parse bold **text** and internal links [text](/path/)
+        const parts = line.split(/(\*\*.*?\*\*|\[[^\]]+\]\(\/(?!\/)[^)\s]*\))/g);
         return (
             <Typography
                 key={lineIdx}
@@ -38,6 +37,14 @@ const renderFormattedText = (text: string) => {
                             <strong key={partIdx} style={{ fontWeight: 700 }}>
                                 {part.slice(2, -2)}
                             </strong>
+                        );
+                    }
+                    const link = part.match(/^\[([^\]]+)\]\((\/(?!\/)[^)\s]*)\)$/);
+                    if (link) {
+                        return (
+                            <a key={partIdx} href={link[2]} style={{ color: "inherit", fontWeight: 600 }}>
+                                {link[1]}
+                            </a>
                         );
                     }
                     return part;
@@ -62,19 +69,9 @@ export const ChatMessageItem: FC<ChatMessageItemProps> = ({ message }) => {
             }}
         >
             {isBot && (
-                <Avatar
-                    sx={{
-                        width: 32,
-                        height: 32,
-                        bgcolor: (theme: Theme) => (theme.palette.mode === "dark" ? "#1E293B" : "#E2E8F0"),
-                        color: (theme: Theme) => (theme.palette.mode === "dark" ? "#60A5FA" : "#1F4E79"),
-                        border: "1px solid",
-                        borderColor: (theme: Theme) =>
-                            theme.palette.mode === "dark" ? "rgba(96, 165, 250, 0.3)" : "rgba(31, 78, 121, 0.2)",
-                    }}
-                >
-                    <SmartToyRoundedIcon sx={{ fontSize: 18 }} />
-                </Avatar>
+                <Box sx={{ flexShrink: 0 }}>
+                    <BotFace size={32} />
+                </Box>
             )}
 
             <Box

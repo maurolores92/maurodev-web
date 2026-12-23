@@ -1,6 +1,8 @@
 allowBuilds:
   esbuild: true
   sharp: true
+  "@firebase/util": false
+  protobufjs: false
 
 # Parches de seguridad en dependencias de svgo (pnpm audit)
 overrides:

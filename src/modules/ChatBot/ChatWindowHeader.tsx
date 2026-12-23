@@ -3,12 +3,11 @@ import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import IconButton from "@mui/material/IconButton";
-import Avatar from "@mui/material/Avatar";
 import Tooltip from "@mui/material/Tooltip";
 import { alpha, type Theme } from "@mui/material/styles";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import RestartAltRoundedIcon from "@mui/icons-material/RestartAltRounded";
-import SmartToyRoundedIcon from "@mui/icons-material/SmartToyRounded";
+import { BotFace } from "./BotFace";
 
 type ChatWindowHeaderProps = {
     titleId: string;
@@ -43,18 +42,7 @@ export const ChatWindowHeader: FC<ChatWindowHeaderProps> = ({ titleId, onClose, 
                 alignItems: "center",
             }}
         >
-            <Avatar
-                aria-hidden="true"
-                sx={{
-                    width: 38,
-                    height: 38,
-                    bgcolor: (theme: Theme) => (theme.palette.mode === "dark" ? "#2563EB" : theme.palette.primary.main),
-                    color: "#FFFFFF",
-                    boxShadow: `0 2px 8px ${alpha("#2563EB", 0.4)}`,
-                }}
-            >
-                <SmartToyRoundedIcon sx={{ fontSize: 22 }} />
-            </Avatar>
+            <BotFace size={42} animated />
             <Box>
                 <Typography
                     id={titleId}
@@ -80,7 +68,7 @@ export const ChatWindowHeader: FC<ChatWindowHeaderProps> = ({ titleId, onClose, 
                         variant="caption"
                         sx={{ fontSize: "0.72rem", color: "text.secondary", fontWeight: 500 }}
                     >
-                        En línea • Respuestas instantáneas
+                        En línea • Asistente con IA
                     </Typography>
                 </Stack>
             </Box>

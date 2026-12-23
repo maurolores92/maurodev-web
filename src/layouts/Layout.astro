@@ -119,8 +119,13 @@ const jsonLd = [...buildSiteSchema(), ...schema];
 
         <Footer client:idle />
 
-        <div class="chatbot-dock">
-            <Chatbot client:only="react" />
-        </div>
+        {/* The contact page already has the assistant inside the page. */}
+        {
+            !Astro.url.pathname.startsWith("/contact") && (
+                <div class="chatbot-dock">
+                    <Chatbot client:only="react" />
+                </div>
+            )
+        }
     </body>
 </html>
