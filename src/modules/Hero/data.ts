@@ -12,7 +12,7 @@ export const HERO_TITLE = {
 };
 
 export const HERO_CAPABILITIES = [
-    { label: "Ultra Rendimiento", Icon: SpeedRoundedIcon },
+    { label: "Rendimiento Web", Icon: SpeedRoundedIcon },
     { label: "Arquitectura Cloud", Icon: CloudQueueRoundedIcon },
     { label: "Código Limpio & Tipado", Icon: SecurityRoundedIcon },
 ];
@@ -41,7 +41,7 @@ export const CODE_LINES: CodeLine[] = [
         indent: true,
         tokens: [
             { text: "aiIntegration: ", tone: "key" },
-            { text: '["LLM Agents", "RAG Systems", "Cognitive Workflows"]', tone: "array" },
+            { text: '["LLM Agents", "RAG Systems", "OCR"]', tone: "array" },
             { text: ",", tone: "punct" },
         ],
     },

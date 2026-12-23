@@ -113,7 +113,7 @@ export const TerminalConsole: FC<TerminalConsoleProps> = ({ logs, visibleLogCoun
                 )}
                 {displayedLogs.map((log, index) => (
                     <S.LogLine key={`${log.time}-${index}`}>
-                        <Box component="span" sx={{ color: "#64748B" }}>
+                        <Box component="span" sx={{ color: "#94A3B8" }}>
                             [{log.time}]
                         </Box>
                         <Box component="span" sx={{ color: LOG_LEVEL_COLOR[log.level], fontWeight: 600 }}>

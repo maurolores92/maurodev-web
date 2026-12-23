@@ -22,7 +22,7 @@ export const servicesData: ServiceItem[] = [
         title: "Automatizaciones & Integraciones de Sistemas",
         category: "WORKFLOWS & APIS",
         description:
-            "Conecto tus herramientas y plataformas para erradicar tareas repetitivas, sincronizar datos en tiempo real y reducir costos operativos.",
+            "Conecto tus herramientas y plataformas para reducir tareas repetitivas, sincronizar datos en tiempo real y reducir costos operativos.",
         icon: HubRoundedIcon,
         badgeColor: "#60A5FA",
         highlights: [
@@ -54,11 +54,11 @@ export const servicesData: ServiceItem[] = [
         title: "Páginas Web Corporativas & eCommerce de Alta Conversión",
         category: "WEB & PERFORMANCE",
         description:
-            "Sitios web institucionales y tiendas online ultrarrápidas, diseñadas estratégicamente para captar leads y maximizar ventas.",
+            "Sitios web institucionales y tiendas online rápidas, diseñadas estratégicamente para captar leads y maximizar ventas.",
         icon: LanguageRoundedIcon,
         badgeColor: "#38BDF8",
         highlights: [
-            "Carga ultrarrápida (< 1s) con 100% de puntuación en Core Web Vitals",
+            "Carga rápida, medida con Lighthouse antes de publicar",
             "Desarrollo con Astro, Next.js, Headless CMS y WordPress/WooCommerce",
             "SEO técnico avanzado on-page para posicionamiento orgánico en Google",
             "Diseño responsivo centrado en conversión y accesibilidad (WCAG)",

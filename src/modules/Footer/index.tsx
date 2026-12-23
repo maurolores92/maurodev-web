@@ -80,7 +80,7 @@ export const Footer: FC = () => (
                 <p>
                     © {CURRENT_YEAR} {SITE.name} — {SITE.author.name}. Todos los derechos reservados.
                 </p>
-                <p style={{ opacity: 0.8 }}>Diseñado y desarrollado con Astro, React y Material-UI.</p>
+                <p>Diseñado y desarrollado con Astro, React y Material-UI.</p>
             </S.FooterBottom>
         </S.FooterStyled>
     </ThemeRegistry>
