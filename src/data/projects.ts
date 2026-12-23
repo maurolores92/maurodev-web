@@ -563,7 +563,7 @@ export const PROJECTS: Project[] = [
         summary:
             "Atención por WhatsApp con IA que responde consultas, crea tickets y deriva a una persona cuando hace falta.",
         description:
-            "Panel para empresas de servicio técnico de impresoras. La IA atiende las consultas por WhatsApp y el equipo sigue todo desde un mismo lugar: conversaciones, tickets, pedidos de insumos y lecturas de contadores.",
+            "Aplicación propia de atención al cliente, preparada para trabajar con varias empresas. La IA responde las consultas por WhatsApp y el equipo sigue todo desde un mismo lugar: conversaciones, tickets, pedidos de insumos y lecturas de contadores. Hoy está con HelpCopies, una empresa de servicio técnico de impresoras, y se puede adaptar a otros negocios.",
         impact: "IA y personas en el mismo chat",
         stack: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "WhatsApp API", "Gemini", "Material UI"],
         url: "https://whatsapp-ai-helpdesk.vercel.app",
@@ -589,6 +589,7 @@ export const PROJECTS: Project[] = [
         ],
         results: [
             "Demo pública que funciona en el navegador, con datos inventados y sin registro",
+            "Varias empresas en una instalación, cada una con sus usuarios, clientes y líneas de WhatsApp",
             "Cada módulo tiene su propia línea de WhatsApp y su propia IA",
             "Pruebas, control de tipos y compilación en cada cambio",
         ],
