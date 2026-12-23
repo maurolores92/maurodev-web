@@ -4,6 +4,7 @@ import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import { alpha, type Theme } from "@mui/material/styles";
 import { ChatMessageItem } from "./ChatMessageItem";
+import { ChatInput } from "./ChatInput";
 import { ChatOptions } from "./ChatOptions";
 import { ChatWindowHeader } from "./ChatWindowHeader";
 import type { MessageItem, ChatOption } from "./types";
@@ -15,6 +16,8 @@ interface ChatWindowProps {
     onClose: () => void;
     onReset: () => void;
     onSelectOption: (option: ChatOption) => void;
+    /** Missing when the AI is not configured: the chat then works only with buttons. */
+    onAsk?: (question: string) => void;
 }
 
 export const ChatWindow: FC<ChatWindowProps> = ({
@@ -24,6 +27,7 @@ export const ChatWindow: FC<ChatWindowProps> = ({
     onClose,
     onReset,
     onSelectOption,
+    onAsk,
 }) => {
     const titleId = useId();
     const messagesEndRef = useRef<HTMLDivElement | null>(null);
@@ -104,8 +108,14 @@ export const ChatWindow: FC<ChatWindowProps> = ({
                     backgroundColor: (theme: Theme) => alpha(theme.palette.background.paper, 0.4),
                 }}
             >
-                <Typography variant="caption" sx={{ fontSize: "0.68rem", color: "text.secondary" }}>
-                    MauroDev • Soluciones de Software, Automatizaciones & IA
+                {onAsk && <ChatInput disabled={isTyping} onSend={onAsk} />}
+                <Typography
+                    variant="caption"
+                    sx={{ display: "block", mt: onAsk ? 0.75 : 0, fontSize: "0.68rem", lineHeight: 1.4, color: "text.secondary" }}
+                >
+                    {onAsk
+                        ? "Responde una IA de Google y puede equivocarse. No escribas datos personales."
+                        : "MauroDev • Soluciones de Software, Automatizaciones & IA"}
                 </Typography>
             </Box>
         </Paper>

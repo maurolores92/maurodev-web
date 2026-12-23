@@ -1,6 +1,23 @@
-import type { ChatNode } from "./types";
+import type { ChatNode, ChatOption } from "./types";
 
 import { getMailtoUrl, getWhatsAppUrl } from "@data/site";
+
+/** Shown under every answer to a typed question. */
+export const buildAnswerOptions = (question: string): ChatOption[] => [
+    {
+        label: "Seguir por WhatsApp con Mauro",
+        url: getWhatsAppUrl(`Hola Mauro! Estuve hablando con el asistente de tu web. Mi consulta: ${question}`),
+        isExternal: true,
+        variant: "primary",
+        iconType: "whatsapp",
+    },
+    {
+        label: "Menú principal",
+        targetNodeId: "welcome",
+        variant: "outlined",
+        iconType: "refresh",
+    },
+];
 
 export const CHAT_NODES: Record<string, ChatNode> = {
     welcome: {

@@ -18,8 +18,8 @@ const renderFormattedText = (text: string) => {
             return <Box key={lineIdx} sx={{ height: 8 }} />;
         }
 
-        // Parse bold **text**
-        const parts = line.split(/(\*\*.*?\*\*)/g);
+        // Parse bold **text** and internal links [text](/path/)
+        const parts = line.split(/(\*\*.*?\*\*|\[[^\]]+\]\(\/(?!\/)[^)\s]*\))/g);
         return (
             <Typography
                 key={lineIdx}
@@ -38,6 +38,14 @@ const renderFormattedText = (text: string) => {
                             <strong key={partIdx} style={{ fontWeight: 700 }}>
                                 {part.slice(2, -2)}
                             </strong>
+                        );
+                    }
+                    const link = part.match(/^\[([^\]]+)\]\((\/(?!\/)[^)\s]*)\)$/);
+                    if (link) {
+                        return (
+                            <a key={partIdx} href={link[2]} style={{ color: "inherit", fontWeight: 600 }}>
+                                {link[1]}
+                            </a>
                         );
                     }
                     return part;
