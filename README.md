@@ -1,8 +1,12 @@
 # Sitio profesional de Mauricio Lores
 
+[![CI](https://github.com/maurolores92/maurodev-web/actions/workflows/ci.yml/badge.svg)](https://github.com/maurolores92/maurodev-web/actions/workflows/ci.yml)
+
 Mi portfolio: proyectos, servicios y contacto.
 
 [codewithmauricio.tech](https://codewithmauricio.tech)
+
+![Portada del sitio en modo oscuro](docs/inicio.png)
 
 ## Tecnologías
 
@@ -23,6 +27,8 @@ Mi portfolio: proyectos, servicios y contacto.
 - Accesibilidad: skip link, foco visible, `aria-current`, controles operables con teclado y soporte de `prefers-reduced-motion`
 - SEO técnico: canonical por página, Open Graph, JSON-LD (`Person`, `ProfessionalService`, `FAQPage`, `CreativeWork`, `BreadcrumbList`), sitemap y `robots.txt`
 - Página 404 personalizada
+
+![Listado de proyectos con filtro por categoría](docs/proyectos.png)
 
 ## Estructura
 
