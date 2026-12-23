@@ -1,6 +1,7 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import { FAQList, FAQ_DATA } from "@modules/FAQ";
+import { WorkProcess } from "@modules/WorkProcess";
 
 const schema = [
     {
@@ -21,4 +22,5 @@ const schema = [
     schema={schema}
 >
     <FAQList client:load />
+    <WorkProcess client:idle />
 </Layout>

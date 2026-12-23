@@ -23,7 +23,6 @@ export const AuthorIntro: FC = () => (
         component="aside"
         aria-label="Sobre el desarrollador"
         sx={{
-            mb: 8,
             p: { xs: 3, md: 4 },
             borderRadius: "20px",
             display: "grid",

@@ -29,6 +29,7 @@ export const getProjectCards = (projects: Project[]): Promise<ProjectCardData[]>
                 stack: project.stack,
                 url: project.url,
                 urlLabel: project.urlLabel,
+                repoUrl: project.repos?.[0]?.url,
                 image: {
                     src: thumbnail.src,
                     srcSet: thumbnail.srcSet.attribute,

@@ -3,6 +3,7 @@ import Layout from "@layouts/Layout.astro";
 import { Services } from "@modules/Services";
 import { About } from "@modules/About";
 import { TechEcosystem } from "@modules/About/TechEcosystem";
+import { FAQBanner } from "@modules/FAQ";
 ---
 
 <Layout
@@ -10,6 +11,7 @@ import { TechEcosystem } from "@modules/About/TechEcosystem";
     description="Servicios de desarrollo de software, automatizaciones, WhatsApp con IA y el stack tecnológico con el que construyo cada proyecto."
 >
     <Services headingLevel="h1" client:load />
-    <About hideEcosystemLink client:idle />
+    <About client:idle />
     <TechEcosystem client:idle />
+    <FAQBanner client:idle />
 </Layout>

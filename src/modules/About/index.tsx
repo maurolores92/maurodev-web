@@ -1,29 +1,24 @@
 import type { FC } from "react";
 import * as S from "./styled";
 import { Container } from "@components/Container";
-import { Button } from "@components/Button";
 import { FadeIn } from "@utils/animations/FadeIn";
 import { ThemeRegistry } from "@components/ThemeRegistry";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { alpha, type Theme } from "@mui/material/styles";
-import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { ArchitecturePanel } from "./ArchitecturePanel";
 import { AuthorIntro } from "./AuthorIntro";
 import { EngineeringPillarCard } from "./EngineeringPillarCard";
 import { ENGINEERING_PILLARS } from "./data";
 
-type AboutProps = {
-    /** Hide the link to /about (when already on that page). */
-    hideEcosystemLink?: boolean;
-};
-
-export const About: FC<AboutProps> = ({ hideEcosystemLink = false }) => (
+export const About: FC = () => (
     <ThemeRegistry>
         <S.AboutStyled id="especializacion" aria-labelledby="about-title">
             <Container>
                 <FadeIn>
-                    <AuthorIntro />
+                    <Box sx={{ mb: 8 }}>
+                        <AuthorIntro />
+                    </Box>
                 </FadeIn>
 
                 <FadeIn>
@@ -73,14 +68,6 @@ export const About: FC<AboutProps> = ({ hideEcosystemLink = false }) => (
                                     <EngineeringPillarCard key={pillar.title} pillar={pillar} />
                                 ))}
                             </Box>
-
-                            {!hideEcosystemLink && (
-                                <Box sx={{ mt: 3 }}>
-                                    <Button link="/about/" variant="outlined" endIcon={<ArrowForwardRoundedIcon />}>
-                                        Conocer Más del Ecosistema Técnico
-                                    </Button>
-                                </Box>
-                            )}
                         </FadeIn>
                     </S.AboutContentText>
 

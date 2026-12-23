@@ -11,6 +11,7 @@ export type ProjectCardData = {
     stack: string[];
     url?: string;
     urlLabel?: string;
+    repoUrl?: string;
     image: {
         src: string;
         srcSet?: string;

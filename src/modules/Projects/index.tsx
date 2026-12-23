@@ -40,7 +40,8 @@ export const Projects: FC<ProjectsProps> = ({
                             <p>
                                 Plataformas web, eCommerce y aplicaciones a medida que desarrollé
                                 para clientes de Argentina y Estados Unidos. Cada caso incluye el
-                                contexto, el stack y los resultados obtenidos.
+                                contexto, el stack y los resultados obtenidos. También hay proyectos
+                                propios, con el código en GitHub y demos para probar.
                             </p>
                         </Reveal>
                     </S.ProjectHeading>

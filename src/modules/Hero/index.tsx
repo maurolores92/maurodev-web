@@ -3,7 +3,6 @@ import * as S from "./styled";
 import { Button } from "@components/Button";
 import { Container } from "@components/Container";
 import { ThemeRegistry } from "@components/ThemeRegistry";
-import { ScrambleText } from "@utils/animations/ScrambleText";
 import { CanvasBackground } from "./CanvasBackground";
 import { CodeShowcase } from "./CodeShowcase";
 import { useSpotlight } from "./useSpotlight";
@@ -52,18 +51,14 @@ export const Hero: FC = () => {
                             id="hero-title"
                             aria-label={`${HERO_TITLE.lead} ${HERO_TITLE.highlight}`}
                         >
-                            {HERO_TITLE.lead}
-                            <S.HeroHighlight>
-                                <ScrambleText text={HERO_TITLE.highlight} />
-                            </S.HeroHighlight>
+                            {HERO_TITLE.lead}{" "}
+                            <S.HeroHighlight>{HERO_TITLE.highlight}</S.HeroHighlight>
                         </S.HeroHeadline>
                         <S.HeroLead>
                             Soy Mauricio Lores. Desarrollo aplicaciones web de alto rendimiento, flujos de
                             automatización de procesos y agentes inteligentes para WhatsApp con tecnologías
                             modernas y escalables.
                         </S.HeroLead>
-
-                        <CodeShowcase />
 
                         <Box sx={{ display: "flex", gap: 2, justifyContent: "center", alignItems: "center", flexWrap: "wrap", mb: 3 }}>
                             <Button link="/contact/" variant="contained" size="large" startIcon={<RocketLaunchRoundedIcon />}>
@@ -79,6 +74,8 @@ export const Hero: FC = () => {
                                 Ver Repositorios
                             </Button>
                         </Box>
+
+                        <CodeShowcase />
 
                         <Box
                             component="ul"
