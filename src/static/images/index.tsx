@@ -22,6 +22,9 @@ import PdfSummarizer from "./pdf-summarizer.webp";
 import CvAnalyzer from "./cv-analyzer.webp";
 import SmartCrm from "./smart-crm.webp";
 import SmartCrmPanel from "./smart-crm-panel.webp";
+import WhatsappHelpdesk from "./whatsapp-helpdesk.webp";
+import WhatsappHelpdeskPanel from "./whatsapp-helpdesk-panel.webp";
+import AiPostGenerator from "./ai-post-generator.webp";
 
 type ImageProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt"> & {
     src: string;
@@ -58,4 +61,7 @@ export {
     CvAnalyzer,
     SmartCrm,
     SmartCrmPanel,
+    WhatsappHelpdesk,
+    WhatsappHelpdeskPanel,
+    AiPostGenerator,
 };
