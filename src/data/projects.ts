@@ -464,6 +464,8 @@ export const PROJECTS: Project[] = [
             "Resume un PDF y permite hacerle preguntas. Cada afirmación enlaza a su página de origen, que se abre junto al texto, para comprobar la respuesta en lugar de confiar a ciegas en la IA.",
         impact: "Respuestas con citas verificables",
         stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PDF.js", "Groq"],
+        url: "https://ai-pdf-summarizer-one-omega.vercel.app",
+        urlLabel: "Ver demo",
         repos: [
             { label: "Ver código", url: "https://github.com/maurolores92/ai-pdf-summarizer" },
         ],
@@ -493,6 +495,8 @@ export const PROJECTS: Project[] = [
             "Analiza un currículum con IA y numera cada corrección en el lugar exacto del PDF. Muestra lo que dice hoy y una alternativa, con espacios para completar en lugar de datos inventados.",
         impact: "Correcciones sobre el propio PDF",
         stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PDF.js", "Groq"],
+        url: "https://ai-cv-analyzer-blue.vercel.app",
+        urlLabel: "Ver demo",
         repos: [
             { label: "Ver código", url: "https://github.com/maurolores92/ai-cv-analyzer" },
         ],
