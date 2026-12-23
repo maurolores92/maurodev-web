@@ -21,6 +21,9 @@ import {
     CvAnalyzer,
     SmartCrm,
     SmartCrmPanel,
+    WhatsappHelpdesk,
+    WhatsappHelpdeskPanel,
+    AiPostGenerator,
 } from "@static/images";
 
 export type ProjectCategory = "web-app" | "ecommerce" | "corporate" | "design" | "own";
@@ -550,6 +553,74 @@ export const PROJECTS: Project[] = [
             "Demo pública que funciona en el navegador, con datos inventados y sin registro",
             "Todas las vistas trabajan con datos de la API",
             "Pruebas, control de tipos y compilación en cada cambio",
+        ],
+    },
+    {
+        slug: "whatsapp-helpdesk",
+        title: "WhatsApp Helpdesk",
+        client: "Proyecto propio",
+        category: "own",
+        summary:
+            "Atención por WhatsApp con IA que responde consultas, crea tickets y deriva a una persona cuando hace falta.",
+        description:
+            "Panel para empresas de servicio técnico de impresoras. La IA atiende las consultas por WhatsApp y el equipo sigue todo desde un mismo lugar: conversaciones, tickets, pedidos de insumos y lecturas de contadores.",
+        impact: "IA y personas en el mismo chat",
+        stack: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "WhatsApp API", "Gemini", "Material UI"],
+        url: "https://whatsapp-ai-helpdesk.vercel.app",
+        urlLabel: "Ver demo",
+        repos: [
+            { label: "Código de la interfaz", url: "https://github.com/maurolores92/multitenant-whatsapp-ai-helpdesk-frontend" },
+            { label: "Código de la API", url: "https://github.com/maurolores92/multitenant-whatsapp-ai-helpdesk-backend" },
+        ],
+        image: WhatsappHelpdesk,
+        imageAlt: "Chat de WhatsApp Helpdesk donde la IA creó un ticket y derivó la conversación a una persona",
+        gallery: [
+            {
+                image: WhatsappHelpdeskPanel,
+                alt: "Panel de Soporte Técnico con chats en curso, tickets y conversaciones por día",
+                caption: "Panel con chats en curso, tickets y conversaciones de los últimos 30 días (datos inventados)",
+            },
+        ],
+        highlights: [
+            "Conversaciones que una persona puede tomar y devolver después a la IA",
+            "Tickets de soporte y pedidos de insumos creados desde el chat",
+            "Pedido mensual de lecturas de contadores con mensajes programados",
+            "Permisos por módulo y acción para cada operador",
+        ],
+        results: [
+            "Demo pública que funciona en el navegador, con datos inventados y sin registro",
+            "Cada módulo tiene su propia línea de WhatsApp y su propia IA",
+            "Pruebas, control de tipos y compilación en cada cambio",
+        ],
+    },
+    {
+        slug: "ai-post-generator",
+        title: "AI Post Generator",
+        client: "Proyecto propio",
+        category: "own",
+        summary:
+            "Escribe publicaciones para LinkedIn, X, Instagram y Facebook según el tono y el límite de cada red.",
+        description:
+            "A partir de una idea, genera un texto adaptado a la red elegida, con sus hashtags y el control de caracteres. Permite definir el tono, la extensión y el público, y pedir otra versión con un clic.",
+        impact: "Una idea, cuatro redes",
+        stack: ["Next.js", "React", "TypeScript", "Material UI", "Zod", "Groq"],
+        url: "https://ai-post-generator-zeta.vercel.app",
+        urlLabel: "Ver demo",
+        repos: [
+            { label: "Ver código", url: "https://github.com/maurolores92/ai-post-generator" },
+        ],
+        image: AiPostGenerator,
+        imageAlt: "AI Post Generator con un post para LinkedIn generado a partir de una idea",
+        highlights: [
+            "Reglas propias para LinkedIn, X, Instagram y Facebook",
+            "Vista previa con medidor de caracteres según cada red",
+            "Copia, descarga en texto y nuevas versiones con un clic",
+            "Historial de los últimos 10 posts en el navegador",
+        ],
+        results: [
+            "La clave de la IA queda en el servidor y nunca llega al navegador",
+            "Las respuestas del modelo se validan antes de mostrarse",
+            "Límite de pedidos por visitante para cuidar el uso",
         ],
     },
 ];
