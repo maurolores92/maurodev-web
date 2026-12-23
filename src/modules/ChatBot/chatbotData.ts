@@ -73,7 +73,7 @@ export const CHAT_NODES: Record<string, ChatNode> = {
         title: "Automatizaciones & Integraciones",
         badge: "Eficiencia Operativa",
         message:
-            "⚡ **Automatizaciones & Integraciones de Sistemas**\n\nConecto tus plataformas y elimino tareas manuales repetitivas:\n\n• Flujos de integración con **n8n, Make y scripts en Python/Node.js**.\n• Sincronización bidireccional entre CRMs, ERPs, bases de datos y pasarelas de pago.\n• Manejo robusto de **Webhooks y APIs REST** con reintentos y tolerancia a fallos.\n• Reducción de hasta un 80% en horas de trabajo operativo manual.",
+            "⚡ **Automatizaciones & Integraciones de Sistemas**\n\nConecto tus plataformas y elimino tareas manuales repetitivas:\n\n• Flujos de integración con **n8n, Make y scripts en Python/Node.js**.\n• Sincronización bidireccional entre CRMs, ERPs, bases de datos y pasarelas de pago.\n• Manejo robusto de **Webhooks y APIs REST** con reintentos y tolerancia a fallos.\n• Menos horas de carga manual y menos errores al pasar datos.",
         options: [
             {
                 label: "📲 Hablar por WhatsApp sobre Automatizaciones",
@@ -101,7 +101,7 @@ export const CHAT_NODES: Record<string, ChatNode> = {
         title: "WhatsApp con IA & Agentes 24/7",
         badge: "Conversational AI",
         message:
-            "💬 **WhatsApp con Inteligencia Artificial**\n\nTransformo tu canal de atención y ventas en un asistente que nunca duerme:\n\n• Conexión formal mediante **WhatsApp Cloud API** oficial de Meta.\n• Agentes autónomos potenciados por **GPT-4o, Claude o Gemini**.\n• Calificación automática de prospectos, respuestas precisas y agendamiento.\n• Entrenamiento con el catálogo, servicios y manuales de tu negocio.",
+            "💬 **WhatsApp con Inteligencia Artificial**\n\nTransformo tu canal de atención y ventas en un asistente que también responde fuera de horario:\n\n• Conexión formal mediante **WhatsApp Cloud API** oficial de Meta.\n• Agentes autónomos potenciados por **GPT-4o, Claude o Gemini**.\n• Calificación automática de prospectos, respuestas precisas y agendamiento.\n• Entrenamiento con el catálogo, servicios y manuales de tu negocio.",
         options: [
             {
                 label: "📲 Probar Demo / Consultar por WhatsApp",
@@ -158,7 +158,7 @@ export const CHAT_NODES: Record<string, ChatNode> = {
         title: "Páginas Web Corporativas & SEO",
         badge: "High Performance",
         message:
-            "🌐 **Páginas Web Corporativas & SEO**\n\nSitios ultra veloces y visualmente modernos para posicionar tu marca:\n\n• Carga instantánea (**< 1 segundo**, 100% Core Web Vitals en Google).\n• Construidas con tecnologías de vanguardia: **Astro y Next.js**.\n• Optimización SEO técnica profunda (schema.org, metadata, sitemaps).\n• Diseño responsivo de nivel corporativo adaptado a cualquier dispositivo.",
+            "🌐 **Páginas Web Corporativas & SEO**\n\nSitios rápidos y de diseño moderno para posicionar tu marca:\n\n• Pensados para **cargar rápido**, con mediciones en Lighthouse antes de publicar.\n• Construidas con tecnologías de vanguardia: **Astro y Next.js**.\n• Optimización SEO técnica profunda (schema.org, metadata, sitemaps).\n• Diseño responsivo de nivel corporativo adaptado a cualquier dispositivo.",
         options: [
             {
                 label: "📂 Ver Proyectos Web",
@@ -187,7 +187,7 @@ export const CHAT_NODES: Record<string, ChatNode> = {
         title: "Soluciones con IA Generativa",
         badge: "Deep AI Systems",
         message:
-            "🧠 **Soluciones con IA Generativa**\n\nIntegro modelos de lenguaje de última generación en tus operaciones:\n\n• **Sistemas RAG** (Retrieval-Augmented Generation) sobre tus documentos y PDFs.\n• Búsqueda semántica sobre bases vectoriales (Pinecone, pgvector, Qdrant).\n• Automatización cognitiva para clasificación, análisis y resúmenes.\n• Máxima seguridad, confidencialidad y control total de tus datos.",
+            "🧠 **Soluciones con IA Generativa**\n\nIntegro modelos de lenguaje de última generación en tus operaciones:\n\n• **Sistemas RAG** (Retrieval-Augmented Generation) sobre tus documentos y PDFs.\n• Búsqueda semántica sobre bases vectoriales (Pinecone, pgvector, Qdrant).\n• Automatización cognitiva para clasificación, análisis y resúmenes.\n• Definimos juntos qué datos usa la IA y quién accede a ellos.",
         options: [
             {
                 label: "📲 Consultar viabilidad con Mauro",

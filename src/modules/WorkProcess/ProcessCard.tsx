@@ -53,7 +53,7 @@ export const ProcessCard: FC<ProcessCardProps> = ({ step }) => (
                 sx={{
                     fontWeight: 900,
                     color: (theme: Theme) =>
-                        theme.palette.mode === "dark" ? "rgba(255, 255, 255, 0.15)" : "rgba(0, 0, 0, 0.12)",
+                        theme.palette.mode === "dark" ? "rgba(255, 255, 255, 0.45)" : "rgba(0, 0, 0, 0.5)",
                     letterSpacing: -1,
                 }}
             >

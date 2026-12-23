@@ -50,7 +50,7 @@ export const AutomationSimulator: FC = () => {
                                     fontWeight: 700,
                                     fontSize: "0.78rem",
                                     mb: 1.5,
-                                    color: "#3B82F6",
+                                    color: "secondary.main",
                                     bgcolor: "rgba(59, 130, 246, 0.12)",
                                     border: "1px solid rgba(59, 130, 246, 0.3)",
                                 }}

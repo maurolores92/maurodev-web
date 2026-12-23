@@ -31,7 +31,7 @@ export const WorkProcess: FC = () => (
                                 fontWeight: 700,
                                 fontSize: "0.78rem",
                                 mb: 1.5,
-                                color: "#8B5CF6",
+                                color: (theme: Theme) => (theme.palette.mode === "dark" ? "#A78BFA" : "#6D28D9"),
                                 bgcolor: "rgba(139, 92, 246, 0.12)",
                                 border: "1px solid rgba(139, 92, 246, 0.3)",
                             }}

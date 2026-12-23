@@ -21,9 +21,9 @@ export const ENGINEERING_PILLARS: EngineeringPillar[] = [
     },
     {
         icon: SpeedRoundedIcon,
-        title: "Rendimiento Extremo & Core Web Vitals",
+        title: "Rendimiento & Core Web Vitals",
         description:
-            "Tiempos de carga mínimos (< 1s), optimización de bundles, consultas SQL indexadas y uso estratégico de SSR y SSG para la mejor experiencia de usuario.",
+            "Tiempos de carga cortos, optimización de bundles, consultas SQL indexadas y uso estratégico de SSR y SSG para la mejor experiencia de usuario.",
         color: "#10B981",
     },
     {
@@ -37,7 +37,7 @@ export const ENGINEERING_PILLARS: EngineeringPillar[] = [
         icon: VerifiedRoundedIcon,
         title: "Testing, Calidad & Entrega Continua (CI/CD)",
         description:
-            "Pruebas unitarias e integración, tipado estricto con TypeScript en toda la aplicación y pipelines automatizados para despliegues sin tiempo de inactividad.",
+            "Pruebas unitarias e integración, tipado estricto con TypeScript en toda la aplicación y pipelines automatizados para desplegar cada cambio.",
         color: "#8B5CF6",
     },
 ];
