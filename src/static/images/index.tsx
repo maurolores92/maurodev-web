@@ -12,6 +12,15 @@ import HelpScanWeb from "./helpscan-web.webp";
 import HelpScanApp from "./helpscan-app.webp";
 import NocWallboard from "./noc-wallboard.webp";
 import NocCyberSoc from "./noc-cyber-soc.webp";
+import KanbanBoard from "./kanban-board.webp";
+import KanbanBoardTask from "./kanban-board-tarea.webp";
+import RbacAuth from "./rbac-auth.webp";
+import RbacAuthAudit from "./rbac-auth-auditoria.webp";
+import VpsMonitor from "./vps-monitor.webp";
+import PdfSummarizer from "./pdf-summarizer.webp";
+import CvAnalyzer from "./cv-analyzer.webp";
+import SmartCrm from "./smart-crm.webp";
+import SmartCrmPanel from "./smart-crm-panel.webp";
 
 type ImageProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt"> & {
     src: string;
@@ -38,4 +47,13 @@ export {
     HelpScanApp,
     NocWallboard,
     NocCyberSoc,
+    KanbanBoard,
+    KanbanBoardTask,
+    RbacAuth,
+    RbacAuthAudit,
+    VpsMonitor,
+    PdfSummarizer,
+    CvAnalyzer,
+    SmartCrm,
+    SmartCrmPanel,
 };

@@ -6,11 +6,12 @@ import CardActions from "@mui/material/CardActions";
 import Chip from "@mui/material/Chip";
 import Typography from "@mui/material/Typography";
 import MuiButton from "@mui/material/Button";
+import IconButton from "@mui/material/IconButton";
 import { alpha, type Theme } from "@mui/material/styles";
 import TrendingUpRoundedIcon from "@mui/icons-material/TrendingUpRounded";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
-import { CountUp } from "@utils/animations/CountUp";
+import GitHubIcon from "@mui/icons-material/GitHub";
 import type { ProjectCardData } from "./types";
 
 const MAX_VISIBLE_STACK = 4;
@@ -96,7 +97,7 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, titleComponent = "h
                     icon={
                         <TrendingUpRoundedIcon sx={{ fontSize: "0.85rem !important", color: "inherit !important" }} />
                     }
-                    label={<CountUp text={project.impact} />}
+                    label={project.impact}
                     size="small"
                     sx={{
                         mb: 1.2,
@@ -149,7 +150,10 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, titleComponent = "h
                 </Box>
             </CardContent>
 
-            <CardActions sx={{ px: 2.5, pb: 2.5, pt: 0, gap: 1 }}>
+            <CardActions
+                disableSpacing
+                sx={{ px: 2.5, pb: 2.5, pt: 0, gap: 0.5, "& .MuiButton-root": { whiteSpace: "nowrap", px: 1 } }}
+            >
                 <MuiButton
                     href={caseStudyUrl}
                     variant="outlined"
@@ -171,6 +175,18 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, titleComponent = "h
                     >
                         {project.urlLabel ?? "Visitar sitio"}
                     </MuiButton>
+                )}
+                {project.repoUrl && (
+                    <IconButton
+                        component="a"
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        size="small"
+                        aria-label={`Ver código de ${project.title} en GitHub (se abre en una pestaña nueva)`}
+                    >
+                        <GitHubIcon fontSize="small" />
+                    </IconButton>
                 )}
             </CardActions>
         </Card>

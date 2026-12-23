@@ -12,15 +12,25 @@ import {
     HelpScanApp,
     NocWallboard,
     NocCyberSoc,
+    KanbanBoard,
+    KanbanBoardTask,
+    RbacAuth,
+    RbacAuthAudit,
+    VpsMonitor,
+    PdfSummarizer,
+    CvAnalyzer,
+    SmartCrm,
+    SmartCrmPanel,
 } from "@static/images";
 
-export type ProjectCategory = "web-app" | "ecommerce" | "corporate" | "design";
+export type ProjectCategory = "web-app" | "ecommerce" | "corporate" | "design" | "own";
 
 export const PROJECT_CATEGORY_LABELS: Record<ProjectCategory, string> = {
     "web-app": "Web App & Dashboard",
     ecommerce: "eCommerce",
     corporate: "Sitio Corporativo",
     design: "Diseño UI/UX",
+    own: "Proyecto Propio",
 };
 
 export type Project = {
@@ -40,11 +50,14 @@ export type Project = {
     /** Public link. Optional: projects without one (private apps) hide the "Visitar" button. */
     url?: string;
     urlLabel?: string;
+    /** Public repositories. The first one is linked from the card. */
+    repos?: { label: string; url: string }[];
     image: ImageMetadata;
     imageAlt: string;
     /** Extra screenshots shown in the case study ("Sitio web", "Aplicación"...). */
     gallery?: { image: ImageMetadata; alt: string; caption: string }[];
     highlights: string[];
+    /** Client results, or technical decisions for own projects. */
     results: string[];
     featured?: boolean;
 };
@@ -96,9 +109,12 @@ export const PROJECTS: Project[] = [
         summary:
             "Centro de monitoreo en tiempo real del VPS: apps, bases de datos, CPU/RAM, accesos por país e IP, errores 4xx/5xx y alertas por WhatsApp.",
         description:
-            "HelpCopies NOC es la central de telemetría que desarrollé para operar la infraestructura de HelpCopies: un VPS administrado con Coolify donde corren las aplicaciones frontend, backend y las bases de datos de la empresa. Muestra en vivo la salud del servidor y de cada contenedor, detecta errores y accesos sospechosos, y envía alertas en tiempo real por WhatsApp para enterarme de cualquier incidente al instante, sin tener que estar mirando la pantalla.",
+            "HelpCopies NOC es la central de telemetría que desarrollé para operar la infraestructura de HelpCopies: un VPS administrado con Coolify donde corren las aplicaciones frontend, backend y las bases de datos de la empresa. Muestra en vivo la salud del servidor y de cada contenedor, detecta errores y accesos sospechosos, y envía alertas en tiempo real por WhatsApp para enterarme de cualquier incidente al instante, sin tener que estar mirando la pantalla. El panel real es privado; para probarlo hay una demo pública, VPS Monitor, con datos inventados y el usuario ya cargado.",
         impact: "Monitoreo 24/7 + alertas por WhatsApp",
         stack: ["NestJS", "Next.js", "React", "TypeScript", "Material UI", "WebSockets", "Docker", "Coolify", "WhatsApp API"],
+        url: "https://vps-monitor-livid.vercel.app",
+        urlLabel: "Ver demo",
+        repos: [{ label: "Código de la demo", url: "https://github.com/maurolores92/vps-monitor" }],
         image: NocWallboard,
         imageAlt: "Wallboard de HelpCopies NOC con salud global, CPU y RAM del VPS y consumo por contenedor",
         gallery: [
@@ -106,6 +122,11 @@ export const PROJECTS: Project[] = [
                 image: NocCyberSoc,
                 alt: "Panel Cyber-SOC de HelpCopies NOC con mapa de accesos por país, IPs públicas, errores 4xx/5xx y logins fallidos",
                 caption: "Cyber-SOC & Radar de Seguridad: accesos geolocalizados por país e IP, errores 4xx/5xx y logins fallidos por aplicación",
+            },
+            {
+                image: VpsMonitor,
+                alt: "Pantalla principal de la demo VPS Monitor con el estado de un servidor de ejemplo",
+                caption: "Demo pública (VPS Monitor), con datos inventados",
             },
         ],
         highlights: [
@@ -350,6 +371,179 @@ export const PROJECTS: Project[] = [
             "Mockups de presentación",
         ],
         results: ["Interfaces intuitivas orientadas a mejorar la experiencia de usuario"],
+    },
+    // Own projects published on GitHub, always after the client work.
+    {
+        slug: "kanban-board",
+        title: "Kanban Board",
+        client: "Proyecto propio",
+        category: "own",
+        summary:
+            "Tableros para equipos con cambios en tiempo real, permisos por rol, menciones y tareas generadas con IA. La demo funciona sin registro.",
+        description:
+            "Aplicación para organizar el trabajo de un equipo en tableros. Las tareas se arrastran entre columnas, los cambios de otras personas aparecen sin recargar y cada rol define qué puede hacer cada uno. La demo corre completa en el navegador, con datos de ejemplo.",
+        impact: "Demo sin registro",
+        stack: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "Socket.IO", "Material UI"],
+        url: "https://kanban-board-front-wheat.vercel.app",
+        urlLabel: "Ver demo",
+        repos: [
+            { label: "Código de la interfaz", url: "https://github.com/maurolores92/kanban-board-front" },
+            { label: "Código de la API", url: "https://github.com/maurolores92/kanban-board-back" },
+        ],
+        image: KanbanBoard,
+        imageAlt: "Tablero Kanban en modo oscuro con tareas agrupadas en columnas",
+        gallery: [
+            {
+                image: KanbanBoardTask,
+                alt: "Detalle de una tarea con comentarios",
+                caption: "Detalle de una tarea, con comentarios y menciones",
+            },
+        ],
+        highlights: [
+            "Arrastre de tareas y columnas con mouse, pantalla táctil o teclado",
+            "Cambios del equipo en tiempo real, sin recargar la página",
+            "Comentarios con respuestas y menciones que generan notificaciones",
+            "Tableros, columnas y tareas sugeridas con IA",
+            "Permisos definidos uno por uno para cada rol",
+        ],
+        results: [
+            "El cambio se ve al instante y, si la API falla, el tablero vuelve a su estado anterior",
+            "Pruebas unitarias y de navegador que se ejecutan en cada cambio",
+            "Modo demo que funciona sin backend",
+        ],
+        featured: true,
+    },
+    {
+        slug: "rbac-auth",
+        title: "RBAC Auth",
+        client: "Proyecto propio",
+        category: "own",
+        summary:
+            "Panel para administrar usuarios, roles a medida y permisos, con auditoría y cierre de sesiones a distancia. La demo funciona sin registro.",
+        description:
+            'Base de usuarios y permisos para sistemas con varios equipos. Permite crear roles a medida, comparar qué puede hacer cada uno y revisar quién cambió qué. En la demo, el botón "Ver como" muestra la aplicación con los permisos de cada persona.',
+        impact: "Demo sin registro",
+        stack: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "Material UI"],
+        url: "https://rbac-auth-system-front.vercel.app",
+        urlLabel: "Ver demo",
+        repos: [
+            { label: "Código de la interfaz", url: "https://github.com/maurolores92/rbac-auth-system-front" },
+            { label: "Código de la API", url: "https://github.com/maurolores92/rbac-auth-system-backend" },
+        ],
+        image: RbacAuth,
+        imageAlt: "Pantalla de roles y permisos de RBAC Auth",
+        gallery: [
+            {
+                image: RbacAuthAudit,
+                alt: "Registro de auditoría de RBAC Auth en modo oscuro",
+                caption: "Auditoría de ingresos y cambios",
+            },
+        ],
+        highlights: [
+            "Alta, edición y activación de usuarios, con búsqueda y filtros",
+            "Roles a medida, con una tabla que compara los permisos de todos",
+            "Auditoría de ingresos y cambios, con el detalle de qué se modificó",
+            "Cierre de sesiones abiertas en otros dispositivos",
+            "Gestión de varios equipos desde un superadministrador",
+        ],
+        results: [
+            "El token de acceso vive solo en memoria y la sesión se recupera con una cookie que JavaScript no puede leer",
+            "La demo aplica las mismas reglas de permisos que la API",
+            "Pruebas unitarias y de navegador que se ejecutan en cada cambio",
+        ],
+        featured: true,
+    },
+    {
+        slug: "pdf-summarizer",
+        title: "PDF Summarizer",
+        client: "Proyecto propio",
+        category: "own",
+        summary:
+            "Resume documentos PDF con IA y responde preguntas con citas que abren la página de donde sale cada dato.",
+        description:
+            "Resume un PDF y permite hacerle preguntas. Cada afirmación enlaza a su página de origen, que se abre junto al texto, para comprobar la respuesta en lugar de confiar a ciegas en la IA.",
+        impact: "Respuestas con citas verificables",
+        stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PDF.js", "Groq"],
+        repos: [
+            { label: "Ver código", url: "https://github.com/maurolores92/ai-pdf-summarizer" },
+        ],
+        image: PdfSummarizer,
+        imageAlt: "Pantalla de inicio de PDF Summarizer",
+        highlights: [
+            "Resumen breve, por puntos clave o detallado por secciones",
+            "Preguntas sobre todo el documento, con respuestas citadas",
+            "Respuestas en vivo que se pueden detener en cualquier momento",
+            "Descarga del resumen en Markdown",
+        ],
+        results: [
+            "El archivo no sale del navegador: al servidor solo viaja el texto necesario",
+            "En documentos largos, el límite se reparte entre todas las páginas y se avisa si el resumen es parcial",
+            "Código abierto con licencia MIT",
+        ],
+        featured: true,
+    },
+    {
+        slug: "cv-analyzer",
+        title: "CV Analyzer",
+        client: "Proyecto propio",
+        category: "own",
+        summary:
+            "Marca sobre el propio PDF qué mejorar en un currículum, propone cómo reescribirlo y lo compara con una oferta de empleo.",
+        description:
+            "Analiza un currículum con IA y numera cada corrección en el lugar exacto del PDF. Muestra lo que dice hoy y una alternativa, con espacios para completar en lugar de datos inventados.",
+        impact: "Correcciones sobre el propio PDF",
+        stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PDF.js", "Groq"],
+        repos: [
+            { label: "Ver código", url: "https://github.com/maurolores92/ai-cv-analyzer" },
+        ],
+        image: CvAnalyzer,
+        imageAlt: "Pantalla de inicio de CV Analyzer",
+        highlights: [
+            "Correcciones numeradas y subrayadas sobre el PDF original",
+            "Puntaje de estructura, logros, claridad y relevancia",
+            "Comparación con una oferta: palabras clave presentes y faltantes",
+            "Descarga del informe en Markdown",
+        ],
+        results: [
+            "Cada cita de la IA se busca en el PDF para comprobar que existe",
+            "Las respuestas del modelo se validan con un esquema estricto",
+            "Código abierto con licencia MIT",
+        ],
+    },
+    {
+        slug: "smart-crm",
+        title: "Smart CRM",
+        client: "Proyecto propio",
+        category: "own",
+        summary:
+            "CRM para seguir oportunidades de venta en un tablero, desde el primer contacto hasta el cierre.",
+        description:
+            "Panel para ordenar el seguimiento comercial: cada oportunidad es una tarjeta que avanza por etapas, con su historial de notas, llamadas, reuniones y tareas. Es un proyecto en desarrollo.",
+        impact: "En desarrollo",
+        stack: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "Material UI"],
+        repos: [
+            { label: "Código de la interfaz", url: "https://github.com/maurolores92/smart-crm-platform-front" },
+            { label: "Código de la API", url: "https://github.com/maurolores92/smart-crm-platform-back" },
+        ],
+        image: SmartCrm,
+        imageAlt: "Pipeline de Smart CRM con las oportunidades agrupadas por etapa",
+        gallery: [
+            {
+                image: SmartCrmPanel,
+                alt: "Panel de Smart CRM con el resumen de oportunidades y tareas",
+                caption: "Panel con oportunidades por etapa, vencimientos y última actividad",
+            },
+        ],
+        highlights: [
+            "Tablero de ventas con cinco etapas, de nuevo a cerrado",
+            "Listado con búsqueda, filtros por estado y prioridad, y responsable",
+            "Registro de notas, llamadas, reuniones y correos",
+            "Tareas con prioridad, vencimiento y oportunidad asociada",
+        ],
+        results: [
+            "Todas las vistas trabajan con datos de la API",
+            "Pruebas, control de tipos y compilación en cada cambio",
+        ],
     },
 ];
 

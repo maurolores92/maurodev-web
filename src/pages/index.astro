@@ -4,13 +4,10 @@ import { Hero } from "@modules/Hero";
 import { LogosSlider } from "@modules/LogosSlider";
 import { Services } from "@modules/Services";
 import { AutomationSimulator } from "@modules/AutomationSimulator";
-import { About } from "@modules/About";
-import { WorkProcess } from "@modules/WorkProcess";
+import { AuthorSection } from "@modules/About/AuthorSection";
 import { Projects } from "@modules/Projects";
 import { getProjectCards } from "@modules/Projects/getProjectCards";
 import { ProjectEstimator } from "@modules/ProjectEstimator";
-import { FAQBanner } from "@modules/FAQ";
-import { Contact } from "@modules/Contact";
 import { FEATURED_PROJECTS } from "@data/projects";
 import { SITE } from "@data/site";
 
@@ -22,10 +19,7 @@ const featuredProjects = await getProjectCards(FEATURED_PROJECTS);
     <LogosSlider client:idle />
     <Services client:idle />
     <AutomationSimulator client:idle />
-    <About client:idle />
-    <WorkProcess client:idle />
+    <AuthorSection client:idle />
     <Projects projects={featuredProjects} showAllLink client:idle />
     <ProjectEstimator client:idle />
-    <FAQBanner client:idle />
-    <Contact client:idle />
 </Layout>

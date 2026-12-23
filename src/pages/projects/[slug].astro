@@ -27,6 +27,7 @@ type Props = {
 };
 
 const { project, previous, next } = Astro.props;
+const isOwnProject = project.category === "own";
 const categoryLabel = PROJECT_CATEGORY_LABELS[project.category];
 const pageUrl = new URL(`/projects/${project.slug}/`, Astro.site ?? SITE.url).href;
 
@@ -41,7 +42,7 @@ const schema = [
         genre: categoryLabel,
         keywords: project.stack.join(", "),
         creator: { "@id": `${SITE.url}/#person` },
-        sameAs: project.url,
+        sameAs: [project.url, ...(project.repos ?? []).map((repo) => repo.url)].filter(Boolean),
     },
     {
         "@context": "https://schema.org",
@@ -85,6 +86,13 @@ const schema = [
                             <span aria-hidden="true">↗</span>
                         </a>
                     )}
+                    {project.repos?.map((repo) => (
+                        <a class="btn btn--ghost" href={repo.url} target="_blank" rel="noopener noreferrer">
+                            {repo.label}
+                            <span class="visually-hidden"> en GitHub (se abre en una pestaña nueva)</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    ))}
                     <a class={project.url ? "btn btn--ghost" : "btn btn--primary"} href="/contact/">Quiero algo similar</a>
                 </div>
             </header>
@@ -106,7 +114,7 @@ const schema = [
                 <aside class="facts" aria-label="Ficha del proyecto">
                     <dl>
                         <div>
-                            <dt>Cliente</dt>
+                            <dt>{isOwnProject ? "Tipo" : "Cliente"}</dt>
                             <dd>{project.client}</dd>
                         </div>
                         {project.date && (
@@ -116,7 +124,7 @@ const schema = [
                             </div>
                         )}
                         <div>
-                            <dt>Impacto</dt>
+                            <dt>{isOwnProject ? "Destacado" : "Impacto"}</dt>
                             <dd class="facts__impact">{project.impact}</dd>
                         </div>
                         <div>
@@ -139,7 +147,7 @@ const schema = [
                     </section>
 
                     <section aria-labelledby="results-title">
-                        <h2 id="results-title">Resultados</h2>
+                        <h2 id="results-title">{isOwnProject ? "Detalles técnicos" : "Resultados"}</h2>
                         <ul class="results">
                             {project.results.map((item) => <li>{item}</li>)}
                         </ul>

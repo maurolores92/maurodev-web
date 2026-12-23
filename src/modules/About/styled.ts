@@ -11,6 +11,11 @@ export const AboutStyled = styled.section`
     }
 `;
 
+export const AuthorSectionStyled = styled.section`
+    background: ${Theme.bgElement};
+    padding: 50px 0;
+`;
+
 export const AboutContent = styled.div`
     display: grid;
     grid-template-columns: 1fr 1fr;
