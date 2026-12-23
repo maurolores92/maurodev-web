@@ -64,16 +64,25 @@ export const PipelineVisualizer: FC<PipelineVisualizerProps> = ({
             <Stack
                 direction="row"
                 spacing={{ xs: 1.5, md: 2 }}
-                alignItems="center"
-                justifyContent={{ xs: "flex-start", lg: "center" }}
-                sx={{ minWidth: 700 }}
+                sx={{
+                    alignItems: "center",
+                    justifyContent: { xs: "flex-start", lg: "center" },
+                    minWidth: 700,
+                }}
             >
                 {steps.map((step, idx) => {
                     const isCurrent = isRunning && activeStepIndex === idx;
                     const isDone = activeStepIndex > idx;
 
                     return (
-                        <Stack key={step.id} direction="row" alignItems="center" spacing={{ xs: 1.5, md: 2 }}>
+                        <Stack
+                            key={step.id}
+                            direction="row"
+                            spacing={{ xs: 1.5, md: 2 }}
+                            sx={{
+                                alignItems: "center",
+                            }}
+                        >
                             <Box
                                 sx={{
                                     width: { xs: 125, md: 145 },
@@ -85,16 +94,16 @@ export const PipelineVisualizer: FC<PipelineVisualizerProps> = ({
                                                 ? "rgba(59, 130, 246, 0.2)"
                                                 : "rgba(15, 23, 42, 0.85)"
                                             : isCurrent
-                                            ? "rgba(31, 78, 121, 0.12)"
-                                            : "#FFFFFF",
+                                              ? "rgba(31, 78, 121, 0.12)"
+                                              : "#FFFFFF",
                                     border: (theme: Theme) =>
                                         isCurrent
                                             ? `2px solid ${step.color}`
                                             : isDone
-                                            ? "1px solid rgba(34, 197, 94, 0.4)"
-                                            : theme.palette.mode === "dark"
-                                            ? "1px solid rgba(255, 255, 255, 0.08)"
-                                            : "1px solid rgba(0, 0, 0, 0.08)",
+                                              ? "1px solid rgba(34, 197, 94, 0.4)"
+                                              : theme.palette.mode === "dark"
+                                                ? "1px solid rgba(255, 255, 255, 0.08)"
+                                                : "1px solid rgba(0, 0, 0, 0.08)",
                                     boxShadow: isCurrent
                                         ? `0 0 20px ${step.color}55`
                                         : "0 4px 12px rgba(0, 0, 0, 0.05)",
@@ -131,10 +140,16 @@ export const PipelineVisualizer: FC<PipelineVisualizerProps> = ({
                                 >
                                     {getStepIcon(step.icon)}
                                 </Box>
-                                <Typography variant="caption" sx={{ fontWeight: 700, display: "block", fontSize: "0.8rem", mb: 0.3 }}>
+                                <Typography
+                                    variant="caption"
+                                    sx={{ fontWeight: 700, display: "block", fontSize: "0.8rem", mb: 0.3 }}
+                                >
                                     {step.label}
                                 </Typography>
-                                <Typography variant="caption" sx={{ color: "text.secondary", fontSize: "0.72rem", display: "block" }}>
+                                <Typography
+                                    variant="caption"
+                                    sx={{ color: "text.secondary", fontSize: "0.72rem", display: "block" }}
+                                >
                                     {step.tech}
                                 </Typography>
                             </Box>

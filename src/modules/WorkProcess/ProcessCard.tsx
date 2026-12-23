@@ -20,11 +20,8 @@ export const ProcessCard: FC<ProcessCardProps> = ({ step }) => (
             display: "flex",
             flexDirection: "column",
             border: (theme: Theme) =>
-                theme.palette.mode === "dark"
-                    ? "1px solid rgba(255, 255, 255, 0.08)"
-                    : "1px solid rgba(0, 0, 0, 0.08)",
-            backgroundColor: (theme: Theme) =>
-                theme.palette.mode === "dark" ? "rgba(17, 24, 39, 0.75)" : "#FFFFFF",
+                theme.palette.mode === "dark" ? "1px solid rgba(255, 255, 255, 0.08)" : "1px solid rgba(0, 0, 0, 0.08)",
+            backgroundColor: (theme: Theme) => (theme.palette.mode === "dark" ? "rgba(17, 24, 39, 0.75)" : "#FFFFFF"),
             boxShadow: "0 8px 24px rgba(0, 0, 0, 0.04)",
             transition: "transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease",
             "&:hover": {
@@ -74,7 +71,14 @@ export const ProcessCard: FC<ProcessCardProps> = ({ step }) => (
         <Box sx={{ pt: 2, borderTop: (theme: Theme) => `1px solid ${theme.palette.divider}` }}>
             <Stack spacing={0.8}>
                 {step.deliverables.map((deliverable) => (
-                    <Stack key={deliverable} direction="row" spacing={0.8} alignItems="center">
+                    <Stack
+                        key={deliverable}
+                        direction="row"
+                        spacing={0.8}
+                        sx={{
+                            alignItems: "center",
+                        }}
+                    >
                         <CheckCircleOutlineRoundedIcon sx={{ fontSize: 15, color: step.color }} />
                         <Typography variant="caption" sx={{ fontWeight: 600, color: "text.primary" }}>
                             {deliverable}

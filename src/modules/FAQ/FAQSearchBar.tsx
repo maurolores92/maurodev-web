@@ -29,18 +29,20 @@ export const FAQSearchBar: FC<FAQSearchBarProps> = ({
             value={searchQuery}
             onChange={(event) => onSearchChange(event.target.value)}
             sx={{ mb: 3 }}
-            InputProps={{
-                startAdornment: (
-                    <InputAdornment position="start">
-                        <SearchRoundedIcon sx={{ color: "text.secondary" }} />
-                    </InputAdornment>
-                ),
-                sx: {
-                    borderRadius: 3,
-                    backgroundColor: (theme: Theme) =>
-                        theme.palette.mode === "dark"
-                            ? alpha(theme.palette.background.paper, 0.7)
-                            : theme.palette.background.paper,
+            slotProps={{
+                input: {
+                    startAdornment: (
+                        <InputAdornment position="start">
+                            <SearchRoundedIcon sx={{ color: "text.secondary" }} />
+                        </InputAdornment>
+                    ),
+                    sx: {
+                        borderRadius: 3,
+                        backgroundColor: (theme: Theme) =>
+                            theme.palette.mode === "dark"
+                                ? alpha(theme.palette.background.paper, 0.7)
+                                : theme.palette.background.paper,
+                    },
                 },
             }}
         />

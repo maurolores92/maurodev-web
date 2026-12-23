@@ -93,7 +93,9 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, titleComponent = "h
 
             <CardContent sx={{ flexGrow: 1, p: 2.5 }}>
                 <Chip
-                    icon={<TrendingUpRoundedIcon sx={{ fontSize: "0.85rem !important", color: "inherit !important" }} />}
+                    icon={
+                        <TrendingUpRoundedIcon sx={{ fontSize: "0.85rem !important", color: "inherit !important" }} />
+                    }
                     label={<CountUp text={project.impact} />}
                     size="small"
                     sx={{
@@ -116,7 +118,11 @@ export const ProjectCard: FC<ProjectCardProps> = ({ project, titleComponent = "h
                     {project.summary}
                 </Typography>
 
-                <Box component="ul" aria-label="Tecnologías" sx={{ display: "flex", flexWrap: "wrap", gap: 0.8, p: 0, m: 0, listStyle: "none" }}>
+                <Box
+                    component="ul"
+                    aria-label="Tecnologías"
+                    sx={{ display: "flex", flexWrap: "wrap", gap: 0.8, p: 0, m: 0, listStyle: "none" }}
+                >
                     {visibleStack.map((tech) => (
                         <Chip
                             key={tech}

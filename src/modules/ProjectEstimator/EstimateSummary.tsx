@@ -40,7 +40,14 @@ export const EstimateSummary: FC<EstimateSummaryProps> = ({ projectType, totalWe
             {projectType.title}
         </Typography>
 
-        <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mb: 3 }}>
+        <Stack
+            direction="row"
+            spacing={1.5}
+            sx={{
+                alignItems: "center",
+                mb: 3,
+            }}
+        >
             <AccessTimeRoundedIcon aria-hidden="true" sx={{ color: "success.main", fontSize: 26 }} />
             <Box aria-live="polite">
                 <Typography variant="body2" sx={{ color: "text.secondary", fontSize: "0.8rem" }}>
@@ -62,7 +69,11 @@ export const EstimateSummary: FC<EstimateSummaryProps> = ({ projectType, totalWe
                     component="li"
                     label={tech}
                     size="small"
-                    sx={{ fontWeight: 600, fontSize: "0.74rem", bgcolor: (theme: Theme) => alpha(theme.palette.text.primary, 0.07) }}
+                    sx={{
+                        fontWeight: 600,
+                        fontSize: "0.74rem",
+                        bgcolor: (theme: Theme) => alpha(theme.palette.text.primary, 0.07),
+                    }}
                 />
             ))}
         </Box>

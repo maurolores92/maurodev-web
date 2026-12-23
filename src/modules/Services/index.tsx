@@ -23,7 +23,12 @@ export const Services: FC<ServicesProps> = ({ headingLevel = "h2" }) => (
             component="section"
             id="servicios"
             aria-labelledby="services-title"
-            sx={{ py: { xs: 9, md: 14 }, backgroundColor: "background.default", position: "relative", overflow: "hidden" }}
+            sx={{
+                py: { xs: 9, md: 14 },
+                backgroundColor: "background.default",
+                position: "relative",
+                overflow: "hidden",
+            }}
         >
             <Box
                 aria-hidden="true"
@@ -50,11 +55,12 @@ export const Services: FC<ServicesProps> = ({ headingLevel = "h2" }) => (
                     <Grid container spacing={3.5}>
                         {servicesData.map((service, index) => (
                             <Grid
-                                item
-                                xs={12}
-                                md={index >= WIDE_SERVICES_FROM_INDEX ? 6 : 4}
                                 key={service.id}
                                 sx={{ display: "flex" }}
+                                size={{
+                                    xs: 12,
+                                    md: index >= WIDE_SERVICES_FROM_INDEX ? 6 : 4,
+                                }}
                             >
                                 <ServiceCard service={service} />
                             </Grid>

@@ -45,14 +45,25 @@ export const FeatureChecklist: FC<FeatureChecklistProps> = ({ selectedFeatureIds
                         checked={isChecked}
                         onChange={() => onToggle(feature.id)}
                         color="primary"
-                        inputProps={{ "aria-describedby": descriptionId }}
                         sx={{ p: 0, mt: 0.2 }}
+                        slotProps={{
+                            input: { "aria-describedby": descriptionId },
+                        }}
                     />
                     <Box sx={{ flex: 1 }}>
-                        <Typography component="span" variant="body2" sx={{ display: "block", fontWeight: 600, color: "text.primary" }}>
+                        <Typography
+                            component="span"
+                            variant="body2"
+                            sx={{ display: "block", fontWeight: 600, color: "text.primary" }}
+                        >
                             {feature.label}
                         </Typography>
-                        <Typography id={descriptionId} component="span" variant="caption" sx={{ color: "text.secondary", display: "block", mt: 0.3 }}>
+                        <Typography
+                            id={descriptionId}
+                            component="span"
+                            variant="caption"
+                            sx={{ color: "text.secondary", display: "block", mt: 0.3 }}
+                        >
                             {feature.description}
                         </Typography>
                     </Box>

@@ -29,9 +29,7 @@ export const AutomationSimulator: FC = () => {
                 sx={{
                     py: { xs: 8, md: 12 },
                     backgroundColor: (theme: Theme) =>
-                        theme.palette.mode === "dark"
-                            ? "rgba(10, 15, 29, 0.75)"
-                            : "rgba(241, 245, 249, 0.65)",
+                        theme.palette.mode === "dark" ? "rgba(10, 15, 29, 0.75)" : "rgba(241, 245, 249, 0.65)",
                     borderTop: (theme: Theme) =>
                         theme.palette.mode === "dark"
                             ? "1px solid rgba(255, 255, 255, 0.06)"
@@ -72,8 +70,8 @@ export const AutomationSimulator: FC = () => {
                                 variant="body1"
                                 sx={{ color: "text.secondary", maxWidth: 680, mx: "auto", fontSize: "1.02rem" }}
                             >
-                                Comprueba de forma interactiva cómo orquesto APIs, agentes de IA,
-                                flujos en n8n y bases de datos para responder a eventos en menos de 500ms.
+                                Comprueba de forma interactiva cómo orquesto APIs, agentes de IA, flujos en n8n y bases
+                                de datos para responder a eventos en menos de 500ms.
                             </Typography>
                         </Box>
                     </Reveal>
@@ -82,11 +80,20 @@ export const AutomationSimulator: FC = () => {
                     <Stack
                         direction={{ xs: "column", sm: "row" }}
                         spacing={1.5}
-                        justifyContent="space-between"
-                        alignItems="center"
-                        sx={{ mb: 4 }}
+                        sx={{
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            mb: 4,
+                        }}
                     >
-                        <Stack direction="row" spacing={1} flexWrap="wrap" gap={1}>
+                        <Stack
+                            direction="row"
+                            spacing={1}
+                            sx={{
+                                flexWrap: "wrap",
+                                gap: 1,
+                            }}
+                        >
                             {SCENARIOS.map((sc, index) => (
                                 <Chip
                                     key={sc.id}
@@ -138,11 +145,7 @@ export const AutomationSimulator: FC = () => {
                         stepIntervalMs={STEP_INTERVAL_MS}
                     />
 
-                    <TerminalConsole
-                        logs={scenario.logs}
-                        visibleLogCount={visibleLogCount}
-                        isRunning={isRunning}
-                    />
+                    <TerminalConsole logs={scenario.logs} visibleLogCount={visibleLogCount} isRunning={isRunning} />
                 </Container>
             </Box>
         </ThemeRegistry>

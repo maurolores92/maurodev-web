@@ -16,9 +16,7 @@ export const FAQBanner: FC = () => {
                 sx={{
                     py: { xs: 6, md: 8 },
                     backgroundColor: (theme: Theme) =>
-                        theme.palette.mode === "dark"
-                            ? "rgba(10, 15, 29, 0.6)"
-                            : "rgba(241, 245, 249, 0.5)",
+                        theme.palette.mode === "dark" ? "rgba(10, 15, 29, 0.6)" : "rgba(241, 245, 249, 0.5)",
                 }}
             >
                 <Container maxWidth="lg">
@@ -43,18 +41,34 @@ export const FAQBanner: FC = () => {
                         }}
                     >
                         <Box sx={{ maxWidth: 620 }}>
-                            <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
+                            <Stack
+                                direction="row"
+                                spacing={1}
+                                sx={{
+                                    alignItems: "center",
+                                    mb: 1,
+                                }}
+                            >
                                 <HelpOutlineRoundedIcon sx={{ fontSize: 20, color: "primary.main" }} />
-                                <Typography variant="overline" sx={{ color: "primary.main", fontWeight: 700, letterSpacing: 1.2 }}>
+                                <Typography
+                                    variant="overline"
+                                    sx={{ color: "primary.main", fontWeight: 700, letterSpacing: 1.2 }}
+                                >
                                     Transparencia & Confianza
                                 </Typography>
                             </Stack>
-                            <Typography variant="h4" sx={{ fontWeight: 800, fontSize: { xs: "1.4rem", md: "1.8rem" }, mb: 1 }}>
+                            <Typography
+                                variant="h4"
+                                sx={{ fontWeight: 800, fontSize: { xs: "1.4rem", md: "1.8rem" }, mb: 1 }}
+                            >
                                 ¿Tienes dudas sobre tiempos, costos o propiedad del código?
                             </Typography>
-                            <Typography variant="body2" sx={{ color: "text.secondary", fontSize: "0.95rem", lineHeight: 1.6 }}>
-                                Respondo las preguntas habituales de mis clientes: cómo trabajo,
-                                integración con tus sistemas actuales y soporte continuo.
+                            <Typography
+                                variant="body2"
+                                sx={{ color: "text.secondary", fontSize: "0.95rem", lineHeight: 1.6 }}
+                            >
+                                Respondo las preguntas habituales de mis clientes: cómo trabajo, integración con tus
+                                sistemas actuales y soporte continuo.
                             </Typography>
                         </Box>
 

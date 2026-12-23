@@ -28,7 +28,14 @@ export const ProjectTypeSelector: FC<ProjectTypeSelectorProps> = ({ selectedType
             const isSelected = selectedTypeId === type.id;
 
             return (
-                <Grid item xs={12} sm={6} md={3} key={type.id}>
+                <Grid
+                    key={type.id}
+                    size={{
+                        xs: 12,
+                        sm: 6,
+                        md: 3,
+                    }}
+                >
                     <ButtonBase
                         role="radio"
                         aria-checked={isSelected}
@@ -42,7 +49,9 @@ export const ProjectTypeSelector: FC<ProjectTypeSelectorProps> = ({ selectedType
                             textAlign: "left",
                             borderRadius: 3,
                             border: (theme: Theme) =>
-                                isSelected ? `2px solid ${theme.palette.secondary.main}` : `1px solid ${theme.palette.divider}`,
+                                isSelected
+                                    ? `2px solid ${theme.palette.secondary.main}`
+                                    : `1px solid ${theme.palette.divider}`,
                             backgroundColor: (theme: Theme) =>
                                 isSelected
                                     ? alpha(theme.palette.secondary.main, theme.palette.mode === "dark" ? 0.12 : 0.06)
@@ -54,10 +63,18 @@ export const ProjectTypeSelector: FC<ProjectTypeSelectorProps> = ({ selectedType
                         <Box sx={{ mb: 1.5 }} aria-hidden="true">
                             {TYPE_ICONS[type.icon] ?? TYPE_ICONS.rocket}
                         </Box>
-                        <Typography component="span" variant="subtitle1" sx={{ display: "block", fontWeight: 700, mb: 0.5, fontSize: "0.98rem" }}>
+                        <Typography
+                            component="span"
+                            variant="subtitle1"
+                            sx={{ display: "block", fontWeight: 700, mb: 0.5, fontSize: "0.98rem" }}
+                        >
                             {type.title}
                         </Typography>
-                        <Typography component="span" variant="caption" sx={{ color: "text.secondary", lineHeight: 1.4, display: "block" }}>
+                        <Typography
+                            component="span"
+                            variant="caption"
+                            sx={{ color: "text.secondary", lineHeight: 1.4, display: "block" }}
+                        >
                             {type.subtitle}
                         </Typography>
                     </ButtonBase>

@@ -54,24 +54,23 @@ export const ChatMessageItem: FC<ChatMessageItemProps> = ({ message }) => {
         <Stack
             direction="row"
             spacing={1.2}
-            justifyContent={isBot ? "flex-start" : "flex-end"}
-            alignItems="flex-start"
-            sx={{ width: "100%", mb: 1.5 }}
+            sx={{
+                justifyContent: isBot ? "flex-start" : "flex-end",
+                alignItems: "flex-start",
+                width: "100%",
+                mb: 1.5,
+            }}
         >
             {isBot && (
                 <Avatar
                     sx={{
                         width: 32,
                         height: 32,
-                        bgcolor: (theme: Theme) =>
-                            theme.palette.mode === "dark" ? "#1E293B" : "#E2E8F0",
-                        color: (theme: Theme) =>
-                            theme.palette.mode === "dark" ? "#60A5FA" : "#1F4E79",
+                        bgcolor: (theme: Theme) => (theme.palette.mode === "dark" ? "#1E293B" : "#E2E8F0"),
+                        color: (theme: Theme) => (theme.palette.mode === "dark" ? "#60A5FA" : "#1F4E79"),
                         border: "1px solid",
                         borderColor: (theme: Theme) =>
-                            theme.palette.mode === "dark"
-                                ? "rgba(96, 165, 250, 0.3)"
-                                : "rgba(31, 78, 121, 0.2)",
+                            theme.palette.mode === "dark" ? "rgba(96, 165, 250, 0.3)" : "rgba(31, 78, 121, 0.2)",
                     }}
                 >
                     <SmartToyRoundedIcon sx={{ fontSize: 18 }} />
@@ -87,13 +86,9 @@ export const ChatMessageItem: FC<ChatMessageItemProps> = ({ message }) => {
                     borderTopRightRadius: !isBot ? 1 : 2.5,
                     backgroundColor: (theme: Theme) => {
                         if (!isBot) {
-                            return theme.palette.mode === "dark"
-                                ? "#2563EB"
-                                : "#1F4E79";
+                            return theme.palette.mode === "dark" ? "#2563EB" : "#1F4E79";
                         }
-                        return theme.palette.mode === "dark"
-                            ? "rgba(30, 41, 59, 0.85)"
-                            : "#F1F5F9";
+                        return theme.palette.mode === "dark" ? "rgba(30, 41, 59, 0.85)" : "#F1F5F9";
                     },
                     color: (theme: Theme) => {
                         if (!isBot) return "#FFFFFF";

@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const contactSchema = z.object({
     name: z.string().trim().min(2, { message: "El nombre debe tener al menos 2 caracteres." }),
-    email: z.string().trim().email({ message: "Por favor, ingresa un correo electrónico válido." }),
+    email: z.string().trim().pipe(z.email({ message: "Por favor, ingresa un correo electrónico válido." })),
     message: z
         .string()
         .trim()

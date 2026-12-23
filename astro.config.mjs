@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
-import CompressionPlugin from "vite-plugin-compression";
+import { gzipAssets } from "./integrations/gzip.mjs";
 
 const fromSrc = (path) => fileURLToPath(new URL(`./src/${path}`, import.meta.url));
 
@@ -10,29 +10,6 @@ const fromSrc = (path) => fileURLToPath(new URL(`./src/${path}`, import.meta.url
 const projectAliases = ["components", "modules", "styles", "layouts", "pages", "static", "utils", "data"].map(
     (folder) => ({ find: new RegExp(`^@${folder}/`), replacement: `${fromSrc(folder)}/` })
 );
-
-/** MUI packages that publish CommonJS at the root and ESM under /esm. */
-const MUI_ESM_PACKAGE = /^@mui\/(system|utils|icons-material)(?:\/(?!esm\/)(.+))?$/;
-
-/**
- * Server render only: load the ESM build of those MUI packages, because their root CommonJS
- * breaks Vite's dev SSR (`require is not defined`). The browser keeps Vite's normal
- * resolution; redirecting there too loads MUI twice and components lose the theme.
- * (The dev-only dark-theme repaint lives in src/components/ThemeRegistry.)
- */
-const muiServerRender = () => ({
-    name: "mui-server-render",
-    enforce: "pre",
-    async resolveId(id, importer, options) {
-        if (!options?.ssr) return null;
-
-        const muiMatch = id.match(MUI_ESM_PACKAGE);
-        if (!muiMatch) return null;
-
-        const [, pkg, subpath] = muiMatch;
-        return this.resolve(`@mui/${pkg}/esm/${subpath ?? "index.js"}`, importer, { ...options, skipSelf: true });
-    },
-});
 
 // https://astro.build/config
 export default defineConfig({
@@ -46,9 +23,9 @@ export default defineConfig({
             changefreq: "monthly",
             priority: 0.7,
         }),
+        gzipAssets(),
     ],
     vite: {
-        plugins: [muiServerRender(), CompressionPlugin({ filter: /\.(js|css|html|svg|xml)$/i })],
         resolve: {
             alias: projectAliases,
         },

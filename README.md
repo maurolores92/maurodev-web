@@ -6,10 +6,10 @@ Mi portfolio: proyectos, servicios y contacto.
 
 ## Tecnologías
 
-- **Astro 4** (sitio estático) + **React 18** como islas renderizadas en el servidor
+- **Astro 7** (sitio estático) + **React 19** como islas renderizadas en el servidor
 - **TypeScript** estricto
-- **Material UI 5** + **Emotion**
-- **GSAP** (animaciones al hacer scroll) y **Swiper**
+- **Material UI 9** + **Emotion**
+- **GSAP** (animaciones al hacer scroll)
 - **React Hook Form** + **Zod** (formulario de contacto vía EmailJS)
 - **@astrojs/sitemap**, `astro:assets` (imágenes WebP responsive)
 - **pnpm** como gestor de paquetes
@@ -41,6 +41,8 @@ src/
 Para agregar un proyecto: suma la captura en `src/static/images/`, expórtala en `src/static/images/index.tsx` y agrega el objeto en `src/data/projects.ts`. La página del caso de estudio se genera sola.
 
 ## Instalación y uso
+
+Necesitas Node.js 24 y pnpm.
 
 ```bash
 git clone https://github.com/maurolores92/maurodev-web.git

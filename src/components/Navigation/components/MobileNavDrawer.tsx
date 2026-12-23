@@ -23,14 +23,15 @@ export const MobileNavDrawer: FC<MobileNavDrawerProps> = ({ open, currentPath, o
         anchor="right"
         open={open}
         onClose={onClose}
-        PaperProps={{
-            sx: {
-                width: "280px",
-                backgroundColor: (theme: Theme) =>
-                    alpha(theme.palette.background.default, 0.95),
-                backdropFilter: "blur(20px)",
-                p: 2.5,
-                borderLeft: (theme: Theme) => `1px solid ${theme.palette.divider}`,
+        slotProps={{
+            paper: {
+                sx: {
+                    width: "280px",
+                    backgroundColor: (theme: Theme) => alpha(theme.palette.background.default, 0.95),
+                    backdropFilter: "blur(20px)",
+                    p: 2.5,
+                    borderLeft: (theme: Theme) => `1px solid ${theme.palette.divider}`,
+                },
             },
         }}
     >
@@ -57,8 +58,7 @@ export const MobileNavDrawer: FC<MobileNavDrawerProps> = ({ open, currentPath, o
                                     borderRadius: "8px",
                                     py: 1.2,
                                     "&:hover, &.Mui-selected": {
-                                        backgroundColor: (theme: Theme) =>
-                                            alpha(theme.palette.primary.main, 0.12),
+                                        backgroundColor: (theme: Theme) => alpha(theme.palette.primary.main, 0.12),
                                         color: "primary.main",
                                     },
                                 }}
@@ -68,7 +68,9 @@ export const MobileNavDrawer: FC<MobileNavDrawerProps> = ({ open, currentPath, o
                                 </ListItemIcon>
                                 <ListItemText
                                     primary={item.title}
-                                    primaryTypographyProps={{ fontWeight: 600, fontSize: "1rem" }}
+                                    slotProps={{
+                                        primary: { sx: { fontWeight: 600, fontSize: "1rem" } },
+                                    }}
                                 />
                             </ListItemButton>
                         </ListItem>

@@ -18,6 +18,7 @@ export const FAQAccordionItem: FC<FAQAccordionItemProps> = ({ item, isOpen, onTo
         expanded={isOpen}
         onChange={(_event, isExpanded) => onToggle(item.id, isExpanded)}
         disableGutters
+        slotProps={{ heading: { component: "h2" } }}
         sx={{
             borderRadius: "14px !important",
             overflow: "hidden",
@@ -39,7 +40,7 @@ export const FAQAccordionItem: FC<FAQAccordionItemProps> = ({ item, isOpen, onTo
             expandIcon={<ExpandMoreRoundedIcon sx={{ color: isOpen ? "primary.main" : "text.secondary" }} />}
             sx={{ px: 3, py: 1.5 }}
         >
-            <Typography component="h2" variant="subtitle1" sx={{ fontWeight: 700, fontSize: "1.02rem" }}>
+            <Typography component="span" variant="subtitle1" sx={{ fontWeight: 700, fontSize: "1.02rem" }}>
                 {item.question}
             </Typography>
         </AccordionSummary>

@@ -41,15 +41,17 @@ export const ContactTextField: FC<ContactTextFieldProps> = ({
                 minRows={multiline ? 4 : undefined}
                 error={Boolean(fieldState.error)}
                 helperText={fieldState.error?.message}
-                InputProps={{
-                    startAdornment: (
-                        <InputAdornment
-                            position="start"
-                            sx={multiline ? { alignSelf: "flex-start", mt: 1.5 } : undefined}
-                        >
-                            {icon}
-                        </InputAdornment>
-                    ),
+                slotProps={{
+                    input: {
+                        startAdornment: (
+                            <InputAdornment
+                                position="start"
+                                sx={multiline ? { alignSelf: "flex-start", mt: 1.5 } : undefined}
+                            >
+                                {icon}
+                            </InputAdornment>
+                        ),
+                    },
                 }}
             />
         )}

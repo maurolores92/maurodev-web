@@ -48,7 +48,13 @@ export const TerminalConsole: FC<TerminalConsoleProps> = ({ logs, visibleLogCoun
                     borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
                 }}
             >
-                <Stack direction="row" spacing={1} alignItems="center">
+                <Stack
+                    direction="row"
+                    spacing={1}
+                    sx={{
+                        alignItems: "center",
+                    }}
+                >
                     <Box sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: "#EF4444" }} />
                     <Box sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: "#F59E0B" }} />
                     <Box sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: "#10B981" }} />
@@ -64,12 +70,23 @@ export const TerminalConsole: FC<TerminalConsoleProps> = ({ logs, visibleLogCoun
                         pipeline-telemetry.log
                     </Typography>
                 </Stack>
-                <Stack direction="row" spacing={0.8} alignItems="center">
+                <Stack
+                    direction="row"
+                    spacing={0.8}
+                    sx={{
+                        alignItems: "center",
+                    }}
+                >
                     <TerminalRoundedIcon sx={{ fontSize: 16, color: "#60A5FA" }} />
                     <Typography
                         variant="caption"
                         aria-live="off"
-                        sx={{ color: "#60A5FA", fontFamily: "monospace", fontSize: "0.72rem", fontVariantNumeric: "tabular-nums" }}
+                        sx={{
+                            color: "#60A5FA",
+                            fontFamily: "monospace",
+                            fontSize: "0.72rem",
+                            fontVariantNumeric: "tabular-nums",
+                        }}
                     >
                         {lastLog ? `LATENCIA ${toLatencyLabel(lastLog.time)}` : "STREAM ACTIVO"}
                     </Typography>

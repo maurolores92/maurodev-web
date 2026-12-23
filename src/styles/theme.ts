@@ -46,17 +46,6 @@ export const getMuiTheme = (mode: "light" | "dark") =>
                         textTransform: "none",
                         transition: "all 0.2s ease-in-out",
                     },
-                    containedPrimary: {
-                        background:
-                            mode === "dark"
-                                ? "linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%)"
-                                : "linear-gradient(135deg, #1F4E79 0%, #0F2D4A 100%)",
-                        boxShadow: "0 4px 14px rgba(31, 78, 121, 0.25)",
-                        "&:hover": {
-                            boxShadow: "0 6px 20px rgba(31, 78, 121, 0.4)",
-                            transform: "translateY(-1px)",
-                        },
-                    },
                     outlined: {
                         borderWidth: "1.5px",
                         "&:hover": {
@@ -64,6 +53,22 @@ export const getMuiTheme = (mode: "light" | "dark") =>
                         },
                     },
                 },
+                variants: [
+                    {
+                        props: { variant: "contained", color: "primary" },
+                        style: {
+                            background:
+                                mode === "dark"
+                                    ? "linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%)"
+                                    : "linear-gradient(135deg, #1F4E79 0%, #0F2D4A 100%)",
+                            boxShadow: "0 4px 14px rgba(31, 78, 121, 0.25)",
+                            "&:hover": {
+                                boxShadow: "0 6px 20px rgba(31, 78, 121, 0.4)",
+                                transform: "translateY(-1px)",
+                            },
+                        },
+                    },
+                ],
             },
             MuiCard: {
                 styleOverrides: {

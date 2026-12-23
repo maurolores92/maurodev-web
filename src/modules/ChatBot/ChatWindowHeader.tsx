@@ -36,7 +36,13 @@ export const ChatWindowHeader: FC<ChatWindowHeaderProps> = ({ titleId, onClose, 
                     : "linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%)",
         }}
     >
-        <Stack direction="row" spacing={1.5} alignItems="center">
+        <Stack
+            direction="row"
+            spacing={1.5}
+            sx={{
+                alignItems: "center",
+            }}
+        >
             <Avatar
                 aria-hidden="true"
                 sx={{
@@ -50,12 +56,30 @@ export const ChatWindowHeader: FC<ChatWindowHeaderProps> = ({ titleId, onClose, 
                 <SmartToyRoundedIcon sx={{ fontSize: 22 }} />
             </Avatar>
             <Box>
-                <Typography id={titleId} component="h2" variant="subtitle2" sx={{ fontWeight: 700, fontSize: "0.92rem", lineHeight: 1.2 }}>
+                <Typography
+                    id={titleId}
+                    component="h2"
+                    variant="subtitle2"
+                    sx={{ fontWeight: 700, fontSize: "0.92rem", lineHeight: 1.2 }}
+                >
                     Asistente de MauroDev
                 </Typography>
-                <Stack direction="row" spacing={0.8} alignItems="center" sx={{ mt: 0.3 }}>
-                    <Box aria-hidden="true" sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: "success.main" }} />
-                    <Typography variant="caption" sx={{ fontSize: "0.72rem", color: "text.secondary", fontWeight: 500 }}>
+                <Stack
+                    direction="row"
+                    spacing={0.8}
+                    sx={{
+                        alignItems: "center",
+                        mt: 0.3,
+                    }}
+                >
+                    <Box
+                        aria-hidden="true"
+                        sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: "success.main" }}
+                    />
+                    <Typography
+                        variant="caption"
+                        sx={{ fontSize: "0.72rem", color: "text.secondary", fontWeight: 500 }}
+                    >
                         En línea • Respuestas instantáneas
                     </Typography>
                 </Stack>

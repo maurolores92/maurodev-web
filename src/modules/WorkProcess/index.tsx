@@ -51,8 +51,8 @@ export const WorkProcess: FC = () => (
                             variant="body1"
                             sx={{ color: "text.secondary", maxWidth: 660, mx: "auto", fontSize: "1.02rem" }}
                         >
-                            Proceso transparente, predecible y sin burocracia de agencias.
-                            Comunicación directa y entregas continuas cada semana.
+                            Proceso transparente, predecible y sin burocracia de agencias. Comunicación directa y
+                            entregas continuas cada semana.
                         </Typography>
                     </Box>
                 </Reveal>
@@ -62,7 +62,14 @@ export const WorkProcess: FC = () => (
                 <Reveal variant="up" stagger={GRID_ITEMS}>
                     <Grid container spacing={3}>
                         {PROCESS_STEPS.map((step) => (
-                            <Grid item xs={12} sm={6} lg={3} key={step.number}>
+                            <Grid
+                                key={step.number}
+                                size={{
+                                    xs: 12,
+                                    sm: 6,
+                                    lg: 3,
+                                }}
+                            >
                                 <ProcessCard step={step} />
                             </Grid>
                         ))}

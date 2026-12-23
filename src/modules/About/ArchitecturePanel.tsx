@@ -83,7 +83,13 @@ export const ArchitecturePanel: FC = () => {
                     {/* Metrics Grid */}
                     <Grid container spacing={2.5} sx={{ mb: 3.5 }}>
                         {metrics.map((m, idx) => (
-                            <Grid item xs={12} sm={6} key={idx}>
+                            <Grid
+                                key={idx}
+                                size={{
+                                    xs: 12,
+                                    sm: 6,
+                                }}
+                            >
                                 <Box
                                     sx={{
                                         p: 2,
@@ -105,11 +111,17 @@ export const ArchitecturePanel: FC = () => {
                                 >
                                     <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 0.5 }}>
                                         <m.icon sx={{ fontSize: "1.2rem", color: m.color }} />
-                                        <Typography variant="h6" sx={{ fontWeight: 800, fontSize: "1.2rem", color: m.color }}>
+                                        <Typography
+                                            variant="h6"
+                                            sx={{ fontWeight: 800, fontSize: "1.2rem", color: m.color }}
+                                        >
                                             {m.value}
                                         </Typography>
                                     </Box>
-                                    <Typography variant="body2" sx={{ color: "text.secondary", fontSize: "0.85rem", lineHeight: 1.4 }}>
+                                    <Typography
+                                        variant="body2"
+                                        sx={{ color: "text.secondary", fontSize: "0.85rem", lineHeight: 1.4 }}
+                                    >
                                         {m.label}
                                     </Typography>
                                 </Box>
@@ -119,7 +131,17 @@ export const ArchitecturePanel: FC = () => {
 
                     {/* Tech Pills */}
                     <Box sx={{ pt: 2, borderTop: (theme: Theme) => `1px solid ${theme.palette.divider}` }}>
-                        <Typography variant="caption" sx={{ display: "block", color: "text.secondary", fontWeight: 600, mb: 1.5, letterSpacing: "0.05em", textTransform: "uppercase" }}>
+                        <Typography
+                            variant="caption"
+                            sx={{
+                                display: "block",
+                                color: "text.secondary",
+                                fontWeight: 600,
+                                mb: 1.5,
+                                letterSpacing: "0.05em",
+                                textTransform: "uppercase",
+                            }}
+                        >
                             Ecosistema de Tecnologías
                         </Typography>
                         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>

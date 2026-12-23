@@ -1,4 +1,9 @@
 allowBuilds:
   esbuild: true
   sharp: true
-  styled-components: true
+
+# Parches de seguridad en dependencias de svgo (pnpm audit)
+overrides:
+  css-select: ^7.0.0
+  css-what: ^8.1.0
+  domutils: ^4.1.0
