@@ -20,8 +20,8 @@ const metrics = [
     },
     {
         icon: SpeedRoundedIcon,
-        value: "100%",
-        label: "Optimización Core Web Vitals & SEO",
+        value: "Velocidad y SEO",
+        label: "Cuidados desde el Diseño",
         color: "#5BAE7E",
     },
     {

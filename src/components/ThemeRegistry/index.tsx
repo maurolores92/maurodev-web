@@ -24,9 +24,8 @@ const useDevThemeRepaint = () => {
 };
 
 /**
- * Keeps a real box (no `display: contents`). Islands use `client:load` / `client:idle`
- * (never `client:visible`): an island that waits to be scrolled into view would stay hidden
- * here until it hydrates.
+ * Keeps a real box (no `display: contents`), so islands with `client:visible` still detect when
+ * they get close to the viewport.
  */
 const devHiddenStyle = { visibility: "hidden" } as const;
 

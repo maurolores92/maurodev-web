@@ -10,12 +10,8 @@ import LocationOnRoundedIcon from "@mui/icons-material/LocationOnRounded";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import { Button } from "@components/Button";
 import { SITE, SOCIAL_LINKS } from "@data/site";
+import { AuthorPhoto } from "@static/images";
 import { AUTHOR_COMMITMENTS } from "./data";
-
-const AUTHOR_INITIALS = SITE.author.name
-    .split(" ")
-    .map((part) => part[0])
-    .join("");
 
 /** "Who is behind the site": builds trust by putting a real person in front of the services. */
 export const AuthorIntro: FC = () => (
@@ -34,22 +30,22 @@ export const AuthorIntro: FC = () => (
         }}
     >
         <Box
-            aria-hidden="true"
+            component="img"
+            src={AuthorPhoto.src}
+            alt={`Foto de ${SITE.author.name}`}
+            width={132}
+            height={132}
+            loading="lazy"
+            decoding="async"
             sx={{
-                width: 88,
-                height: 88,
+                width: { xs: 104, md: 132 },
+                height: { xs: 104, md: 132 },
                 borderRadius: "50%",
-                display: "grid",
-                placeItems: "center",
-                fontSize: "2rem",
-                fontWeight: 800,
-                color: "#FFFFFF",
-                background: "linear-gradient(135deg, #3B82F6 0%, #1F4E79 100%)",
+                objectFit: "cover",
+                border: (theme: Theme) => `3px solid ${alpha(theme.palette.primary.main, 0.6)}`,
                 boxShadow: (theme: Theme) => `0 12px 30px ${alpha(theme.palette.primary.main, 0.35)}`,
             }}
-        >
-            {AUTHOR_INITIALS}
-        </Box>
+        />
 
         <Box>
             <Typography component="p" variant="overline" sx={{ color: "primary.main", fontWeight: 700, letterSpacing: 1.4 }}>

@@ -1,5 +1,6 @@
 import { type FC, type ImgHTMLAttributes } from "react";
 import Preview from "./preview.webp";
+import AuthorPhoto from "./mauricio-lores.webp";
 import TECHapp from "./TECHapp.webp";
 import thewinenation from "./thewinenation.webp";
 import Sagcomstore from "./Sagcomstore.webp";
@@ -35,6 +36,7 @@ export const Image: FC<ImageProps> = ({ src, alt, loading = "lazy", ...rest }) =
 
 export {
     Preview,
+    AuthorPhoto,
     TECHapp,
     thewinenation,
     Sagcomstore,
