@@ -76,7 +76,7 @@ export const About: FC<AboutProps> = ({ hideEcosystemLink = false }) => (
 
                             {!hideEcosystemLink && (
                                 <Box sx={{ mt: 3 }}>
-                                    <Button link="/about" variant="outlined" endIcon={<ArrowForwardRoundedIcon />}>
+                                    <Button link="/about/" variant="outlined" endIcon={<ArrowForwardRoundedIcon />}>
                                         Conocer Más del Ecosistema Técnico
                                     </Button>
                                 </Box>

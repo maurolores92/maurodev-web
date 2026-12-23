@@ -80,7 +80,7 @@ export const MobileNavDrawer: FC<MobileNavDrawerProps> = ({ open, currentPath, o
         </Box>
 
         <Box sx={{ mt: "auto", pt: 3 }}>
-            <Button link="/contact" variant="contained" fullWidth onClick={onClose}>
+            <Button link="/contact/" variant="contained" fullWidth onClick={onClose}>
                 Iniciar Proyecto
             </Button>
         </Box>

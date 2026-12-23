@@ -74,7 +74,7 @@ export const FAQBanner: FC = () => {
 
                         <Button
                             component="a"
-                            href="/faq"
+                            href="/faq/"
                             variant="contained"
                             color="primary"
                             endIcon={<ArrowForwardRoundedIcon />}

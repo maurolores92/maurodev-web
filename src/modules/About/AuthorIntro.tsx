@@ -80,7 +80,7 @@ export const AuthorIntro: FC = () => (
         </Box>
 
         <Box sx={{ display: "flex", flexDirection: { xs: "row", md: "column" }, gap: 1.5, alignItems: { md: "flex-end" } }}>
-            <Button link="/contact" variant="contained">
+            <Button link="/contact/" variant="contained">
                 Hablemos
             </Button>
             <Box sx={{ display: "flex", gap: 1 }}>

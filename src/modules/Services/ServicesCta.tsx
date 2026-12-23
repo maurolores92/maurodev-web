@@ -36,10 +36,10 @@ export const ServicesCta: FC = () => (
         </Typography>
 
         <Box sx={{ display: "flex", justifyContent: "center", gap: 2, flexWrap: "wrap" }}>
-            <Button link="/contact" variant="contained" size="large" endIcon={<ArrowForwardRoundedIcon />}>
+            <Button link="/contact/" variant="contained" size="large" endIcon={<ArrowForwardRoundedIcon />}>
                 Iniciar Consulta de Proyecto
             </Button>
-            <Button link="/projects" variant="outlined" size="large">
+            <Button link="/projects/" variant="outlined" size="large">
                 Ver Casos de Éxito
             </Button>
         </Box>

@@ -15,7 +15,8 @@ const projectAliases = ["components", "modules", "styles", "layouts", "pages", "
 export default defineConfig({
     site: "https://codewithmauricio.tech",
     output: "static",
-    trailingSlash: "never",
+    // The hosting serves each page from its folder and redirects /about to /about/.
+    trailingSlash: "always",
     integrations: [
         react(),
         sitemap({

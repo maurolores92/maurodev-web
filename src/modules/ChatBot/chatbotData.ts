@@ -114,7 +114,7 @@ export const CHAT_NODES: Record<string, ChatNode> = {
         options: [
             {
                 label: "📂 Explorar Proyectos en la web",
-                url: "/projects",
+                url: "/projects/",
                 variant: "secondary",
                 iconType: "web",
             },
@@ -143,7 +143,7 @@ export const CHAT_NODES: Record<string, ChatNode> = {
         options: [
             {
                 label: "📂 Ver Proyectos Web",
-                url: "/projects",
+                url: "/projects/",
                 variant: "secondary",
                 iconType: "web",
             },
@@ -241,7 +241,7 @@ export const CHAT_NODES: Record<string, ChatNode> = {
         options: [
             {
                 label: "📄 Conocer Especialización Técnica",
-                url: "/about",
+                url: "/about/",
                 variant: "secondary",
                 iconType: "web",
             },
@@ -277,7 +277,7 @@ export const CHAT_NODES: Record<string, ChatNode> = {
             },
             {
                 label: "✉️ Completar formulario en la web",
-                url: "/contact",
+                url: "/contact/",
                 variant: "secondary",
                 iconType: "web",
             },

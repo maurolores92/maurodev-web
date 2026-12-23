@@ -23,7 +23,7 @@ export const Navigation: FC<NavigationProps> = ({ currentPath }) => {
                 <ThemeToggleButton />
 
                 <Box sx={{ display: { xs: "none", lg: "block" } }}>
-                    <Button link="/contact" variant="contained" size="small">
+                    <Button link="/contact/" variant="contained" size="small">
                         Iniciar Proyecto
                     </Button>
                 </Box>

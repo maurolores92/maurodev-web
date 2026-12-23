@@ -26,7 +26,7 @@ export const ProjectsCta: FC = () => (
             Trabajemos juntos para llevar tu plataforma digital al siguiente nivel con tecnologías
             modernas y código mantenible.
         </Typography>
-        <Button link="/contact" variant="contained" size="large">
+        <Button link="/contact/" variant="contained" size="large">
             Cotizar o Iniciar Proyecto
         </Button>
     </Box>

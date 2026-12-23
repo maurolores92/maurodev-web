@@ -22,7 +22,7 @@ type ProjectCardProps = {
 };
 
 export const ProjectCard: FC<ProjectCardProps> = ({ project, titleComponent = "h3" }) => {
-    const caseStudyUrl = `/projects/${project.slug}`;
+    const caseStudyUrl = `/projects/${project.slug}/`;
     const visibleStack = project.stack.slice(0, MAX_VISIBLE_STACK);
     const hiddenStackCount = project.stack.length - visibleStack.length;
 

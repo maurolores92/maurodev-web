@@ -68,7 +68,7 @@ export const Projects: FC<ProjectsProps> = ({
                     {showAllLink && (
                         <Box sx={{ display: "flex", justifyContent: "center", mt: 5 }}>
                             <Button
-                                link="/projects"
+                                link="/projects/"
                                 variant="outlined"
                                 size="large"
                                 endIcon={<ArrowForwardRoundedIcon />}

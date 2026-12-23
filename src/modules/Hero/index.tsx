@@ -66,7 +66,7 @@ export const Hero: FC = () => {
                         <CodeShowcase />
 
                         <Box sx={{ display: "flex", gap: 2, justifyContent: "center", alignItems: "center", flexWrap: "wrap", mb: 3 }}>
-                            <Button link="/contact" variant="contained" size="large" startIcon={<RocketLaunchRoundedIcon />}>
+                            <Button link="/contact/" variant="contained" size="large" startIcon={<RocketLaunchRoundedIcon />}>
                                 Iniciar Proyecto
                             </Button>
                             <Button

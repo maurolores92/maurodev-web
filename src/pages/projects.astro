@@ -12,13 +12,13 @@ const schema = [
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         name: "Proyectos & Casos de Éxito",
-        url: `${SITE.url}/projects`,
+        url: `${SITE.url}/projects/`,
         mainEntity: {
             "@type": "ItemList",
             itemListElement: PROJECTS.map((project, index) => ({
                 "@type": "ListItem",
                 position: index + 1,
-                url: `${SITE.url}/projects/${project.slug}`,
+                url: `${SITE.url}/projects/${project.slug}/`,
                 name: project.title,
             })),
         },

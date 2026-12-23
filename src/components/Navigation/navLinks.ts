@@ -13,15 +13,12 @@ export type NavLink = {
 
 export const NAV_LINKS: NavLink[] = [
     { title: "Inicio", path: "/", icon: HomeRoundedIcon },
-    { title: "Soluciones & Stack", path: "/about", icon: LayersRoundedIcon },
-    { title: "Proyectos", path: "/projects", icon: CodeRoundedIcon },
-    { title: "FAQ", path: "/faq", icon: HelpOutlineRoundedIcon },
-    { title: "Contacto", path: "/contact", icon: EmailRoundedIcon },
+    { title: "Soluciones & Stack", path: "/about/", icon: LayersRoundedIcon },
+    { title: "Proyectos", path: "/projects/", icon: CodeRoundedIcon },
+    { title: "FAQ", path: "/faq/", icon: HelpOutlineRoundedIcon },
+    { title: "Contacto", path: "/contact/", icon: EmailRoundedIcon },
 ];
 
-/** A link is active on its own page and, except for home, on its sub-pages. */
-export const isActivePath = (linkPath: string, currentPath = "/") => {
-    const normalized = currentPath.replace(/\/+$/, "") || "/";
-    if (linkPath === "/") return normalized === "/";
-    return normalized === linkPath || normalized.startsWith(`${linkPath}/`);
-};
+/** A link is active on its own page and, except for home, on its sub-pages. Paths end in "/". */
+export const isActivePath = (linkPath: string, currentPath = "/") =>
+    linkPath === "/" ? currentPath === "/" : currentPath.startsWith(linkPath);

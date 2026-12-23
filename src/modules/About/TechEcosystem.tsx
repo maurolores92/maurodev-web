@@ -98,7 +98,7 @@ export const TechEcosystem: FC = () => (
                         Explora las soluciones que implementé con arquitecturas limpias, alto rendimiento y diseño
                         centrado en el usuario.
                     </Typography>
-                    <Button link="/projects" variant="contained" endIcon={<ArrowForwardRoundedIcon />}>
+                    <Button link="/projects/" variant="contained" endIcon={<ArrowForwardRoundedIcon />}>
                         Ver Portafolio de Proyectos
                     </Button>
                 </Box>
