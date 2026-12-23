@@ -1,10 +1,11 @@
-import { type FC, useEffect, useId, useRef } from "react";
+import { type FC, useEffect, useId } from "react";
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import { alpha, type Theme } from "@mui/material/styles";
-import { ChatMessageItem } from "./ChatMessageItem";
+import { AI_NOTICE } from "./chatbotData";
 import { ChatInput } from "./ChatInput";
+import { ChatLog } from "./ChatLog";
 import { ChatOptions } from "./ChatOptions";
 import { ChatWindowHeader } from "./ChatWindowHeader";
 import type { MessageItem, ChatOption } from "./types";
@@ -30,12 +31,6 @@ export const ChatWindow: FC<ChatWindowProps> = ({
     onAsk,
 }) => {
     const titleId = useId();
-    const messagesEndRef = useRef<HTMLDivElement | null>(null);
-
-    useEffect(() => {
-        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        messagesEndRef.current?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "nearest" });
-    }, [messages, currentOptions, isTyping]);
 
     // Close with Escape, like any other dialog.
     useEffect(() => {
@@ -70,34 +65,9 @@ export const ChatWindow: FC<ChatWindowProps> = ({
         >
             <ChatWindowHeader titleId={titleId} onClose={onClose} onReset={onReset} />
 
-            <Box
-                role="log"
-                aria-live="polite"
-                aria-label="Conversación"
-                sx={{
-                    flex: 1,
-                    overflowY: "auto",
-                    overscrollBehavior: "contain",
-                    p: 2,
-                    display: "flex",
-                    flexDirection: "column",
-                    scrollbarWidth: "thin",
-                }}
-            >
-                {messages.map((message) => (
-                    <ChatMessageItem key={message.id} message={message} />
-                ))}
-
-                {isTyping && (
-                    <Typography variant="caption" sx={{ fontStyle: "italic", color: "text.secondary", ml: 5, mb: 1 }}>
-                        Escribiendo...
-                    </Typography>
-                )}
-
+            <ChatLog messages={messages} isTyping={isTyping} sx={{ flex: 1, p: 2 }}>
                 <ChatOptions options={currentOptions} onSelectOption={onSelectOption} />
-
-                <div ref={messagesEndRef} />
-            </Box>
+            </ChatLog>
 
             <Box
                 sx={{
@@ -114,7 +84,7 @@ export const ChatWindow: FC<ChatWindowProps> = ({
                     sx={{ display: "block", mt: onAsk ? 0.75 : 0, fontSize: "0.68rem", lineHeight: 1.4, color: "text.secondary" }}
                 >
                     {onAsk
-                        ? "Responde una IA de Google y puede equivocarse. No escribas datos personales."
+                        ? AI_NOTICE
                         : "MauroDev • Soluciones de Software, Automatizaciones & IA"}
                 </Typography>
             </Box>

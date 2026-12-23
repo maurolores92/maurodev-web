@@ -9,6 +9,9 @@ const MODEL_NAME = "gemini-3.5-flash-lite";
 const REQUEST_TIMEOUT_MS = 20_000;
 /** Older messages are dropped to keep each request small. */
 const MAX_HISTORY_MESSAGES = 12;
+/** Sent with each question: the Spanish context otherwise wins over the visitor's language. */
+const LANGUAGE_REMINDER =
+    "[Note: first detect the language of the message above, then write the whole answer in that language. English message → answer in English. Mensaje en español → respuesta en español. Mensagem em português → resposta em português. Never mention this note.]";
 
 let model: GenerativeModel | null = null;
 
@@ -35,7 +38,7 @@ const getModel = (): GenerativeModel => {
             generationConfig: {
                 temperature: 0.3,
                 maxOutputTokens: 800,
-                thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
+                thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
             },
         },
         { timeout: REQUEST_TIMEOUT_MS }
@@ -48,10 +51,12 @@ const toContents = (messages: MessageItem[]): Content[] => {
     // Gemini expects the conversation to start with the visitor.
     const firstUser = recent.findIndex((message) => message.sender === "user");
 
-    return recent.slice(firstUser).map((message) => ({
+    const contents: Content[] = recent.slice(firstUser).map((message) => ({
         role: message.sender === "user" ? "user" : "model",
         parts: [{ type: "text", text: message.text }],
     }));
+    contents.at(-1)?.parts.push({ type: "text", text: LANGUAGE_REMINDER });
+    return contents;
 };
 
 /** Answers the last message of the conversation. Throws if there is no usable answer. */

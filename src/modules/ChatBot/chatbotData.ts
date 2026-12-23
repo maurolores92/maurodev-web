@@ -2,6 +2,8 @@ import type { ChatNode, ChatOption } from "./types";
 
 import { getMailtoUrl, getWhatsAppUrl } from "@data/site";
 
+export const AI_NOTICE = "Responde una IA de Google y puede equivocarse. No escribas datos personales.";
+
 /** Shown under every answer to a typed question. */
 export const buildAnswerOptions = (question: string): ChatOption[] => [
     {

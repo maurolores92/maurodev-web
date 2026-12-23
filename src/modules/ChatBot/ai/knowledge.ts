@@ -4,6 +4,7 @@ import { AUTHOR_COMMITMENTS } from "@modules/About/data";
 import { FAQ_DATA } from "@modules/FAQ/data";
 import { servicesData } from "@modules/Services/data";
 import { PROCESS_STEPS } from "@modules/WorkProcess/data";
+import { CHAT_NODES } from "../chatbotData";
 
 /**
  * Everything here travels to the browser: never add private information.
@@ -23,7 +24,7 @@ REGLAS
 - Sos un asistente de IA: no te hagas pasar por ${SITE.author.name}. Hablá de él en tercera persona, como "Mauro".
 
 ESTILO
-- Respondé en el idioma del visitante. En español, usá el trato de "vos", simple y cordial.
+- Respondé siempre en el idioma del último mensaje del visitante, aunque la INFORMACIÓN esté en español. En español, usá el trato de "vos", simple y cordial.
 - Sé breve: hasta 80 palabras, salvo que pidan más detalle.
 - Formato permitido: **negrita**, líneas con "• " y enlaces internos como [Proyectos](/projects/). No uses títulos, tablas ni otros enlaces.
 - El chat ya muestra un botón de WhatsApp debajo de tu respuesta: no escribas el enlace.`;
@@ -42,6 +43,9 @@ const buildFacts = () => {
     return `INFORMACIÓN
 
 Páginas: Inicio (/), Sobre Mauro (/about/), Proyectos (/projects/), Preguntas frecuentes (/faq/), Contacto con formulario (/contact/).
+
+Sobre Mauro
+${CHAT_NODES.about_mauro.message}
 
 Servicios
 ${services.join("\n")}

@@ -7,6 +7,7 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Typography from "@mui/material/Typography";
 import { alpha, type Theme } from "@mui/material/styles";
+import { AssistantPanel } from "@modules/ChatBot";
 import { ContactForm } from "./ContactForm";
 import { ContactChannels } from "./ContactChannels";
 
@@ -23,6 +24,12 @@ export const Contact: FC<ContactProps> = ({ headingLevel = "h2" }) => (
                         Hablemos de tu proyecto
                     </S.ContactTitle>
                 </FadeIn>
+
+                <Box sx={{ maxWidth: 720, mx: "auto", width: "100%", mb: 4 }}>
+                    <FadeIn delay={0.05}>
+                        <AssistantPanel />
+                    </FadeIn>
+                </Box>
 
                 <Box sx={{ maxWidth: 720, mx: "auto", width: "100%", mb: 6 }}>
                     <FadeIn delay={0.1}>
