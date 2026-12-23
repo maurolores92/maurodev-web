@@ -27,7 +27,7 @@ export const CONTACT = {
 
 export const SOCIAL_LINKS = {
     github: "https://github.com/maurolores92",
-    linkedin: "https://www.linkedin.com/in/maurolores92/",
+    linkedin: "https://www.linkedin.com/in/mauriciolores/",
 } as const;
 
 /** Public EmailJS identifiers (safe to ship to the browser). */
