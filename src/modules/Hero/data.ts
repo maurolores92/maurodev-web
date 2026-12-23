@@ -7,8 +7,8 @@ import type { CodeLine } from "./types";
 export const HERO_BADGE = { label: "Software, IA & Automatizaciones", Icon: AutoAwesomeRoundedIcon };
 
 export const HERO_TITLE = {
-    lead: "Desarrollo Full Stack &",
-    highlight: "Soluciones con IA & Automatización",
+    lead: "Conecto los sistemas",
+    highlight: "que tu empresa ya usa",
 };
 
 export const HERO_CAPABILITIES = [
@@ -56,8 +56,8 @@ export const CODE_LINES: CodeLine[] = [
     {
         indent: true,
         tokens: [
-            { text: "performance: ", tone: "key" },
-            { text: '"100% Core Web Vitals & Cloud Ready"', tone: "ok" },
+            { text: "stack: ", tone: "key" },
+            { text: '"TypeScript, de la base de datos a la interfaz"', tone: "ok" },
         ],
     },
     { tokens: [{ text: "};", tone: "punct" }] },

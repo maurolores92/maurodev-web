@@ -525,6 +525,8 @@ export const PROJECTS: Project[] = [
             "Panel para ordenar el seguimiento comercial: cada oportunidad es una tarjeta que avanza por etapas, con su historial de notas, llamadas, reuniones y tareas. Es un proyecto en desarrollo.",
         impact: "En desarrollo",
         stack: ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "Material UI"],
+        url: "https://smart-crm-platform-front.vercel.app",
+        urlLabel: "Ver demo",
         repos: [
             { label: "Código de la interfaz", url: "https://github.com/maurolores92/smart-crm-platform-front" },
             { label: "Código de la API", url: "https://github.com/maurolores92/smart-crm-platform-back" },
@@ -545,6 +547,7 @@ export const PROJECTS: Project[] = [
             "Tareas con prioridad, vencimiento y oportunidad asociada",
         ],
         results: [
+            "Demo pública que funciona en el navegador, con datos inventados y sin registro",
             "Todas las vistas trabajan con datos de la API",
             "Pruebas, control de tipos y compilación en cada cambio",
         ],

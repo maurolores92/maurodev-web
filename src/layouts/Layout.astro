@@ -1,5 +1,6 @@
 ---
 import "@fontsource-variable/inter";
+import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 import { Preview } from "@static/images";
 import { Header } from "@modules/Header";
@@ -47,6 +48,9 @@ const jsonLd = [...buildSiteSchema(), ...schema];
         <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
         <meta name="generator" content={Astro.generator} />
 
+        <!-- Early font download, so the headline does not move when it arrives -->
+        <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+
         <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
@@ -69,8 +73,7 @@ const jsonLd = [...buildSiteSchema(), ...schema];
 
         <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-        <!-- Google Analytics (async, does not block rendering) -->
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.analyticsId}`}></script>
+        <!-- Google Analytics: queued right away, downloaded once the page has loaded and is idle -->
         <script is:inline define:vars={{ analyticsId: SITE.analyticsId }}>
             window.dataLayer = window.dataLayer || [];
             function gtag() {
@@ -78,6 +81,17 @@ const jsonLd = [...buildSiteSchema(), ...schema];
             }
             gtag("js", new Date());
             gtag("config", analyticsId);
+
+            window.addEventListener("load", function () {
+                var loadAnalytics = function () {
+                    var script = document.createElement("script");
+                    script.async = true;
+                    script.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsId;
+                    document.head.appendChild(script);
+                };
+                if ("requestIdleCallback" in window) requestIdleCallback(loadAnalytics, { timeout: 4000 });
+                else setTimeout(loadAnalytics, 1500);
+            });
         </script>
     </head>
     <body data-theme="dark">

@@ -12,6 +12,8 @@ interface CanvasBackgroundProps {
     parentRef?: RefObject<HTMLElement | null>;
 }
 
+const START_DELAY_MS = 1200;
+
 const PARTICLE_COLOR = { dark: "#FFFFFF", light: "#1B263B" } as const;
 
 export const CanvasBackground: FC<CanvasBackgroundProps> = ({ parentRef }) => {
@@ -36,6 +38,7 @@ export const CanvasBackground: FC<CanvasBackgroundProps> = ({ parentRef }) => {
         let animationFrameId = 0;
         let particles: Particle[] = [];
         let isOnScreen = true;
+        let isReady = false;
 
         const renderFrame = () => {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -66,7 +69,7 @@ export const CanvasBackground: FC<CanvasBackgroundProps> = ({ parentRef }) => {
         const stop = () => cancelAnimationFrame(animationFrameId);
         const start = () => {
             stop();
-            if (prefersReducedMotion || !isOnScreen || document.hidden) return;
+            if (!isReady || prefersReducedMotion || !isOnScreen || document.hidden) return;
             animationFrameId = requestAnimationFrame(animate);
         };
 
@@ -98,10 +101,14 @@ export const CanvasBackground: FC<CanvasBackgroundProps> = ({ parentRef }) => {
         parent.addEventListener("mousemove", handleMouseMove, { passive: true });
         parent.addEventListener("mouseleave", handleMouseLeave, { passive: true });
 
-        if (prefersReducedMotion) renderFrame();
-        start();
+        // The background waits until the page is ready, so it never competes with the content.
+        const startTimer = window.setTimeout(() => {
+            isReady = true;
+            start();
+        }, START_DELAY_MS);
 
         return () => {
+            window.clearTimeout(startTimer);
             stop();
             resizeObserver.disconnect();
             visibilityObserver.disconnect();

@@ -11,15 +11,18 @@ import { ProjectEstimator } from "@modules/ProjectEstimator";
 import { FEATURED_PROJECTS } from "@data/projects";
 import { SITE } from "@data/site";
 
+// Below the fold: each section loads its JavaScript shortly before it scrolls into view.
+const NEAR_VIEWPORT = { rootMargin: "300px" };
+
 const featuredProjects = await getProjectCards(FEATURED_PROJECTS);
 ---
 
 <Layout title={SITE.tagline} description={SITE.description}>
     <Hero client:load />
-    <LogosSlider client:idle />
-    <Services client:idle />
-    <AutomationSimulator client:idle />
-    <AuthorSection client:idle />
-    <Projects projects={featuredProjects} showAllLink client:idle />
-    <ProjectEstimator client:idle />
+    <LogosSlider client:visible />
+    <Services client:visible={NEAR_VIEWPORT} />
+    <AutomationSimulator client:visible={NEAR_VIEWPORT} />
+    <AuthorSection client:visible={NEAR_VIEWPORT} />
+    <Projects projects={featuredProjects} showAllLink client:visible={NEAR_VIEWPORT} />
+    <ProjectEstimator client:visible={NEAR_VIEWPORT} />
 </Layout>

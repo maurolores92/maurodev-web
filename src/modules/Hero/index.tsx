@@ -55,9 +55,9 @@ export const Hero: FC = () => {
                             <S.HeroHighlight>{HERO_TITLE.highlight}</S.HeroHighlight>
                         </S.HeroHeadline>
                         <S.HeroLead>
-                            Soy Mauricio Lores. Desarrollo aplicaciones web de alto rendimiento, flujos de
-                            automatización de procesos y agentes inteligentes para WhatsApp con tecnologías
-                            modernas y escalables.
+                            Soy Mauricio Lores, desarrollador full stack. Hago aplicaciones web a medida,
+                            automatizaciones y agentes con IA que unen tu CRM, tu ERP (Tango, Bejerman), los
+                            pagos y WhatsApp, para que nadie cargue lo mismo dos veces.
                         </S.HeroLead>
 
                         <Box sx={{ display: "flex", gap: 2, justifyContent: "center", alignItems: "center", flexWrap: "wrap", mb: 3 }}>
